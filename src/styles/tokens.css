@@ -20,8 +20,9 @@
   --color-white: #fafbff; /* "white" */
   --color-primary: #2668ff; /* "Primary Blue" */
   --color-secondary: #78abff; /* "Secondary Blue" (footer band) */
-  --color-text-soft: #466dff; /* intro paragraph + project labels in Figma */
-  --color-footer-text: var(--color-white);
+  --color-text-soft: #1f5ef0; /* intro + project labels. Figma uses #466dff; darkened for 4.5:1 contrast */
+  --color-footer-navy: #12307a; /* text on the #78abff footer band (5.24:1) */
+  --color-footer-text: var(--color-footer-navy);
 
   /* Type */
   --font-display: "Coolvetica", "Helvetica Neue", Arial, sans-serif;

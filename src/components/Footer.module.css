@@ -91,7 +91,7 @@
 }
 
 .footer :focus-visible {
-  outline-color: var(--color-white);
+  outline-color: var(--color-footer-text);
 }
 
 /* Tablet: slide the face left so the links have room */
