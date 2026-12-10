@@ -1,5 +1,4 @@
-import { NavLink, Link } from "react-router-dom";
-import { navItems, site } from "../data/site";
+import { site } from "../content";
 import avatar from "../assets/icons/avatar.svg";
 import avatarHover from "../assets/icons/avatar-hover.svg";
 import speechBubble from "../assets/icons/speech-bubble.svg";
@@ -10,7 +9,7 @@ export function Sidebar() {
   return (
     <header className={styles.sidebar}>
       {/* Figma "icon no hover" → "icon hover": avatar smiles and a speech bubble appears */}
-      <Link to="/" className={styles.avatarLink} aria-label="natalie kuo, home">
+      <a href="/" className={styles.avatarLink} aria-label="natalie kuo, home">
         <span className={styles.avatar}>
           <img className={styles.avatarDefault} src={avatar} alt="" width={160} height={179} />
           <img className={styles.avatarHover} src={avatarHover} alt="" width={160} height={179} />
@@ -22,24 +21,27 @@ export function Sidebar() {
             <span>{site.hiring.body}</span>
           </span>
         </span>
-      </Link>
+      </a>
 
       <nav aria-label="Main">
         <ul className={styles.menu}>
-          {navItems.map((item) => (
-            <li key={item.to}>
-              <NavLink
-                to={item.to}
-                end
-                className={({ isActive }) =>
-                  [styles.menuItem, isActive ? styles.active : ""].join(" ")
-                }
-              >
-                <span className={styles.star} aria-hidden="true">
-                  <img src={starSelected} alt="" width={17.5} height={17.5} />
-                </span>
-                <span className={styles.menuLabel}>{item.label}</span>
-              </NavLink>
+          {/* "work" is this page. about + playground aren't built yet, so they're
+              plain text for now; turn them into links when those pages exist. */}
+          <li>
+            <a href="/" aria-current="page" className={`${styles.menuItem} ${styles.active}`}>
+              <span className={styles.star} aria-hidden="true">
+                <img src={starSelected} alt="" width={17.5} height={17.5} />
+              </span>
+              <span className={styles.menuLabel}>work</span>
+            </a>
+          </li>
+          {["about", "playground"].map((label) => (
+            <li key={label}>
+              <span className={styles.menuItem}>
+                <span className={styles.star} aria-hidden="true" />
+                <span className={styles.menuLabel}>{label}</span>
+                <span className="visually-hidden"> (coming soon)</span>
+              </span>
             </li>
           ))}
         </ul>

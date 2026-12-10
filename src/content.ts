@@ -1,7 +1,29 @@
-import tccImage from "../assets/projects/tcc.webp";
-import ish28Image from "../assets/projects/28ish.webp";
-import gaugeImage from "../assets/projects/gauge.webp";
-import trustfallImage from "../assets/projects/trustfall.webp";
+/**
+ * All the words and links on the site. Edit text here.
+ */
+import tccImage from "./assets/projects/tcc.webp";
+import ish28Image from "./assets/projects/28ish.webp";
+import gaugeImage from "./assets/projects/gauge.webp";
+import trustfallImage from "./assets/projects/trustfall.webp";
+
+export const site = {
+  name: "natalie",
+  copyright: "nataliekuo@2026",
+  intro:
+    "is an atlanta-based ui/ux designer working between people, product, and experience. Focusing on shaping digital experiences through visual and design systems.",
+  links: {
+    // TODO: your LinkedIn profile URL
+    linkedin: "https://www.linkedin.com/",
+    // TODO: your contact email, e.g. "mailto:you@example.com"
+    email: "mailto:",
+    // TODO: put your resume PDF in public/ (e.g. public/resume.pdf) or paste a link
+    resume: "/resume.pdf",
+  },
+  hiring: {
+    title: "hiring?",
+    body: "looking for full time!",
+  },
+} as const;
 
 export type Project = {
   slug: string;
@@ -17,7 +39,7 @@ export type Project = {
   column: 1 | 2;
 };
 
-// Copy comes straight from the hover states in Figma.
+// Project cards. Copy comes straight from the hover states in Figma.
 export const projects: Project[] = [
   {
     slug: "tennessee-caregiver-coalition",

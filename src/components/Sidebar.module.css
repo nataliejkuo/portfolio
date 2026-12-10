@@ -145,8 +145,8 @@
   transition: text-decoration-color var(--duration) var(--ease);
 }
 
-.menuItem:hover .menuLabel,
-.menuItem:focus-visible .menuLabel {
+a.menuItem:hover .menuLabel,
+a.menuItem:focus-visible .menuLabel {
   text-decoration-color: currentColor;
 }
 

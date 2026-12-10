@@ -1,4 +1,4 @@
-import { site } from "../data/site";
+import { site } from "../content";
 import footerFace from "../assets/icons/footer-face.svg";
 import arrowUp from "../assets/icons/arrow-up.svg";
 import arrowUpRight from "../assets/icons/arrow-up-right.svg";
