@@ -1,0 +1,47 @@
+/* Desktop: 1280 frame, sidebar column (260) + content column */
+.page {
+  display: grid;
+  grid-template-columns: var(--content-left) minmax(0, 1fr);
+  max-width: var(--page-max);
+  margin: 0 auto;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  min-width: 0;
+  padding: var(--content-top) var(--content-right) 70px 0;
+  outline: none;
+}
+
+@media (max-width: 1099px) {
+  .page {
+    display: block;
+  }
+
+  .main {
+    padding-left: var(--content-left);
+    padding-bottom: 40px;
+  }
+}
+
+/* Figma "Frame 315955": [natalie] Coolvetica 50 + Space Mono 16, 10px gap */
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--color-text-soft);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  line-height: normal;
+}
+
+.text {
+  font-family: var(--font-mono);
+  font-size: var(--text-h3);
+  line-height: normal;
+}
