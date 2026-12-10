@@ -1,0 +1,97 @@
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* "01 tennessee caregiver coalition": Space Mono 14 */
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text-body);
+  line-height: normal;
+  color: var(--color-text-soft);
+}
+
+.card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--color-primary);
+}
+
+.item[data-size="tall"] .card {
+  aspect-ratio: 482.82 / 543.17;
+}
+
+.item[data-size="short"] .card {
+  aspect-ratio: 482.69 / 427.04;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px;
+  background: var(--color-primary);
+  border: 4.25px solid var(--color-primary);
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  line-height: normal;
+  opacity: 0;
+  transition: opacity var(--duration) var(--ease);
+}
+
+.description {
+  max-width: 44ch;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.card:hover .overlay,
+.card:focus-visible .overlay {
+  opacity: 1;
+}
+
+.card:focus-visible {
+  outline-offset: 3px;
+}
+
+/* On touch screens there is no hover: show the summary under the image instead. */
+@media (hover: none) and (pointer: coarse) {
+  .card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .item[data-size] .card {
+    aspect-ratio: auto;
+  }
+
+  .item[data-size="tall"] .image {
+    aspect-ratio: 482.82 / 543.17;
+  }
+
+  .item[data-size="short"] .image {
+    aspect-ratio: 482.69 / 427.04;
+  }
+
+  .overlay {
+    position: static;
+    opacity: 1;
+    border: 0;
+  }
+}

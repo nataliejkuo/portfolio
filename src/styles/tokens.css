@@ -1,0 +1,70 @@
+/*
+ * Design tokens taken from the Figma file "another-portfolio-redesign" (home frame).
+ * Change a color here and it updates everywhere.
+ */
+
+@font-face {
+  font-family: "Coolvetica";
+  /* Drop your licensed Coolvetica file into public/fonts/ with this name. */
+  src:
+    url("/fonts/coolvetica.woff2") format("woff2"),
+    url("/fonts/coolvetica.otf") format("opentype"),
+    url("/fonts/coolvetica.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Colors (Figma styles) */
+  --color-white: #fafbff; /* "white" */
+  --color-primary: #2668ff; /* "Primary Blue" */
+  --color-secondary: #78abff; /* "Secondary Blue" (footer band) */
+  --color-text-soft: #466dff; /* intro paragraph + project labels in Figma */
+  --color-footer-text: var(--color-white);
+
+  /* Type */
+  --font-display: "Coolvetica", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --text-display: 50px; /* [natalie] */
+  --text-h1: 32px; /* nav + footer links, Coolvetica 32/32 */
+  --text-h3: 16px; /* intro paragraph, Space Mono 16 */
+  --text-body: 14px; /* labels, Space Mono 14 */
+  --text-small: 12px; /* card descriptions, Space Mono 12 */
+
+  /* Layout (desktop frame is 1280 wide) */
+  --page-max: 1280px;
+  --sidebar-left: 34px;
+  --sidebar-top: 88px;
+  --content-left: 260px;
+  --content-right: 33px;
+  --content-top: 82px;
+  --section-gap: 30px;
+  --column-gap: 21.78px;
+  --card-stack-gap: 24px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration: 220ms;
+}
+
+@media (max-width: 1099px) {
+  :root {
+    --content-left: 32px;
+    --content-right: 32px;
+    --content-top: 32px;
+    --text-display: 44px;
+  }
+}
+
+@media (max-width: 699px) {
+  :root {
+    --content-left: 20px;
+    --content-right: 20px;
+    --content-top: 24px;
+    --text-display: 40px;
+    --text-h1: 28px;
+    --text-h3: 14px;
+    --card-stack-gap: 28px;
+  }
+}

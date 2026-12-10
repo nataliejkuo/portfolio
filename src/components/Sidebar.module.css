@@ -1,0 +1,223 @@
+/* Desktop: fixed column on the left (Figma x=34, y=88). */
+.sidebar {
+  position: sticky;
+  top: var(--sidebar-top);
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  padding-left: var(--sidebar-left);
+  width: var(--content-left);
+  z-index: 10;
+}
+
+/* ---------- Avatar + "hiring?" bubble ---------- */
+
+.avatarLink {
+  position: relative;
+  display: block;
+  width: 160px;
+  height: 179px;
+}
+
+.avatar {
+  position: relative;
+  display: block;
+  width: 160.255px;
+  height: 179px;
+}
+
+.avatar img {
+  position: absolute;
+  /* SVG has a small stroke overflow: Figma inset -0.75% / -0.84% */
+  left: -0.84%;
+  top: -0.75%;
+  width: 101.68%;
+  height: 101.5%;
+  max-width: none;
+  transition: opacity var(--duration) var(--ease);
+}
+
+.avatarHover {
+  opacity: 0;
+}
+
+.bubble {
+  position: absolute;
+  left: 175px;
+  top: 53px;
+  width: 174px;
+  height: 51px;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+  pointer-events: none;
+}
+
+.bubbleShape {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 173px;
+  height: 51px;
+  max-width: none;
+}
+
+.bubbleText {
+  position: absolute;
+  left: 25px;
+  top: 9px;
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: normal;
+}
+
+.bubbleText strong {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.avatarLink:hover .avatarDefault,
+.avatarLink:focus-visible .avatarDefault {
+  opacity: 0;
+}
+
+.avatarLink:hover .avatarHover,
+.avatarLink:focus-visible .avatarHover {
+  opacity: 1;
+}
+
+.avatarLink:hover .bubble,
+.avatarLink:focus-visible .bubble {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Menu ---------- */
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 44px;
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  line-height: 32px;
+  color: var(--color-primary);
+}
+
+.star {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 19px;
+  height: 19px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+}
+
+.active .star {
+  opacity: 1;
+  transform: none;
+}
+
+/* Figma hover variant: underline (10% thickness, from-font position) */
+.menuLabel {
+  text-decoration-line: underline;
+  text-decoration-thickness: 10%;
+  text-underline-position: from-font;
+  text-decoration-color: transparent;
+  transition: text-decoration-color var(--duration) var(--ease);
+}
+
+.menuItem:hover .menuLabel,
+.menuItem:focus-visible .menuLabel {
+  text-decoration-color: currentColor;
+}
+
+/* ---------- Tablet & mobile: compact header across the top ---------- */
+
+@media (max-width: 1099px) {
+  .sidebar {
+    position: static;
+    width: auto;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 32px var(--content-right) 0 var(--content-left);
+  }
+
+  .avatarLink,
+  .avatar {
+    width: 96px;
+    height: 107px;
+  }
+
+  .bubble {
+    left: 104px;
+    top: 26px;
+    transform-origin: left center;
+    scale: 0.85;
+  }
+
+  .menu {
+    flex-direction: row;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 699px) {
+  .sidebar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding-top: 24px;
+  }
+
+  .avatarLink,
+  .avatar {
+    width: 80px;
+    height: 89px;
+  }
+
+  .bubble {
+    left: 88px;
+    top: 18px;
+  }
+
+  .menu {
+    flex-wrap: wrap;
+    gap: 4px 18px;
+  }
+
+  .menuItem {
+    font-size: 26px;
+  }
+
+  .star {
+    width: 14px;
+  }
+}
+
+/* Touch screens have no hover, so show the bubble on tap/focus only. */
+@media (hover: none) and (pointer: coarse) {
+  .avatarLink:hover .bubble {
+    opacity: 0;
+  }
+}
