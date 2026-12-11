@@ -2,14 +2,939 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Natalie Kuo, an Atlanta-based UI/UX and product designer." />
     <meta name="theme-color" content="#FAFBFF" />
     <title>natalie kuo · ui/ux designer</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+    <style>
+      /* =========================================================
+         BASE: colors, fonts, page reset
+         ========================================================= */
+
+      /* Space Mono (body font), saved locally in assets/fonts */
+      @font-face {
+        font-family: "Space Mono";
+        src: url("assets/fonts/space-mono-latin-400-normal.woff2") format("woff2");
+        font-weight: 400;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Space Mono";
+        src: url("assets/fonts/space-mono-latin-700-normal.woff2") format("woff2");
+        font-weight: 700;
+        font-display: swap;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--color-primary);
+        font-family: var(--font-mono);
+        background-color: var(--color-white);
+        /* Recreates the Figma noise texture: fine blue grain over the off-white page. */
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.15 0 0 0 0 0.41 0 0 0 0 1 0 0 0 1.1 -0.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      img,
+      svg {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+        font-weight: 400;
+      }
+
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 4px;
+        border-radius: 2px;
+      }
+
+      .visually-hidden {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: calc(16 * var(--u));
+        top: calc(-60 * var(--u));
+        z-index: 100;
+        padding: calc(8 * var(--u)) calc(12 * var(--u));
+        font-size: var(--text-body);
+        color: var(--color-white);
+        background: var(--color-primary);
+        transition: top var(--duration) var(--ease);
+      }
+
+      .skip-link:focus {
+        top: calc(16 * var(--u));
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+
+      /*
+       * Design tokens taken from the Figma file "another-portfolio-redesign" (home frame).
+       * Change a color here and it updates everywhere.
+       */
+
+      @font-face {
+        font-family: "Coolvetica";
+        /* Drop your licensed Coolvetica file into assets/fonts/ with this name. */
+        src:
+          url("assets/fonts/coolvetica.woff2") format("woff2"),
+          url("assets/fonts/coolvetica.otf") format("opentype"),
+          url("assets/fonts/coolvetica.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      :root {
+        /* ---------- Scaling unit ----------
+           Every size on the page is written as "N * var(--u)", where N is the
+           size in the Figma desktop frame (1280px wide). --u grows and shrinks
+           with the browser width, so text, icons, images and spacing all scale
+           together. The clamp() keeps it from getting too small or too big. */
+        --u: clamp(0.5px, calc(100vw / 1280), 1.35px);
+
+        /* Colors (Figma styles) */
+        --color-white: #fafbff; /* "white" */
+        --color-primary: #2668ff; /* "Primary Blue" */
+        --color-secondary: #78abff; /* "Secondary Blue" (footer band) */
+        --color-text-soft: #1f5ef0; /* intro + project labels. Figma uses #466dff; darkened for 4.5:1 contrast */
+        --color-footer-text: var(--color-white); /* footer text, design-system white */
+        --color-footer-focus: #12307a; /* navy keyboard focus ring in the footer, so it stays visible */
+
+        /* Type */
+        --font-display: "Coolvetica", "Helvetica Neue", Arial, sans-serif;
+        --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+        --text-display: max(36px, calc(50 * var(--u))); /* [natalie] */
+        --text-h1: max(26px, calc(32 * var(--u))); /* nav + footer links, Coolvetica 32/32 */
+        --text-h3: max(14px, calc(16 * var(--u))); /* intro paragraph, Space Mono 16 */
+        --text-body: max(14px, calc(14 * var(--u))); /* labels, Space Mono 14 */
+        --text-small: max(12px, calc(12 * var(--u))); /* card descriptions, Space Mono 12 */
+
+        /* Layout (desktop frame is 1280 wide) */
+        --page-max: calc(1280 * var(--u));
+        --sidebar-left: calc(34 * var(--u));
+        --sidebar-top: calc(88 * var(--u));
+        --content-left: calc(260 * var(--u));
+        --content-right: calc(33 * var(--u));
+        --content-top: calc(82 * var(--u));
+        --section-gap: calc(30 * var(--u));
+        --column-gap: calc(21.78 * var(--u));
+        --card-stack-gap: calc(24 * var(--u));
+
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --duration: 220ms;
+      }
+
+      @media (max-width: 1099px) {
+        :root {
+          --content-left: calc(45.51 * var(--u));
+          --content-right: calc(45.51 * var(--u));
+          --content-top: calc(45.51 * var(--u));
+        }
+      }
+
+      @media (max-width: 699px) {
+        :root {
+          /* On phones the sizes below are based on a 390px-wide screen. */
+          --u: clamp(0.82px, calc(100vw / 390), 1.25px);
+          --content-left: calc(20 * var(--u));
+          --content-right: calc(20 * var(--u));
+          --content-top: calc(24 * var(--u));
+          --text-display: max(34px, calc(40 * var(--u)));
+          --text-h1: max(24px, calc(28 * var(--u)));
+          --text-h3: max(14px, calc(14 * var(--u)));
+          --card-stack-gap: calc(28 * var(--u));
+        }
+      }
+
+      /* =========================================================
+         PAGE LAYOUT + INTRO
+         ========================================================= */
+
+      /* Desktop: 1280 frame, sidebar column (260) + content column */
+      .page {
+        display: grid;
+        grid-template-columns: var(--content-left) minmax(0, 1fr);
+        max-width: var(--page-max);
+        margin: 0 auto;
+      }
+
+      .main {
+        display: flex;
+        flex-direction: column;
+        gap: var(--section-gap);
+        min-width: 0;
+        padding: var(--content-top) var(--content-right) calc(70 * var(--u)) 0;
+        outline: none;
+      }
+
+      @media (max-width: 1099px) {
+        .page {
+          display: block;
+        }
+
+        .main {
+          padding-left: var(--content-left);
+          padding-bottom: calc(56.89 * var(--u));
+        }
+      }
+
+      @media (max-width: 699px) {
+        .main {
+          padding-bottom: calc(40 * var(--u));
+        }
+      }
+
+      /* Figma "Frame 315955": [natalie] Coolvetica 50 + Space Mono 16, calc(10 * var(--u)) gap */
+      .intro {
+        display: flex;
+        flex-direction: column;
+        gap: calc(10 * var(--u));
+        color: var(--color-text-soft);
+      }
+
+      .title {
+        font-family: var(--font-display);
+        font-size: var(--text-display);
+        line-height: normal;
+      }
+
+      .text {
+        font-family: var(--font-mono);
+        font-size: var(--text-h3);
+        line-height: normal;
+      }
+
+      /* =========================================================
+         SIDEBAR: avatar, hiring bubble, menu
+         ========================================================= */
+
+      /* Desktop: fixed column on the left (Figma x=34, y=88). */
+      .sidebar {
+        position: sticky;
+        top: var(--sidebar-top);
+        align-self: start;
+        display: flex;
+        flex-direction: column;
+        gap: calc(50 * var(--u));
+        padding-left: var(--sidebar-left);
+        width: var(--content-left);
+        z-index: 10;
+      }
+
+      /* ---------- Avatar + "hiring?" bubble ---------- */
+
+      .avatar-link {
+        position: relative;
+        display: block;
+        width: calc(160 * var(--u));
+        height: calc(179 * var(--u));
+      }
+
+      .avatar {
+        position: relative;
+        display: block;
+        width: calc(160.25 * var(--u));
+        height: calc(179 * var(--u));
+      }
+
+      .avatar img {
+        position: absolute;
+        /* SVG has a small stroke overflow: Figma inset -0.75% / -0.84% */
+        left: -0.84%;
+        top: -0.75%;
+        width: 101.68%;
+        height: 101.5%;
+        max-width: none;
+        transition: opacity var(--duration) var(--ease);
+      }
+
+      .avatar-hover {
+        opacity: 0;
+      }
+
+      .bubble {
+        --bubble-u: max(var(--u), 0.9px);
+        position: absolute;
+        left: calc(175 * var(--u));
+        top: calc(53 * var(--u));
+        width: calc(174 * var(--bubble-u));
+        height: calc(51 * var(--bubble-u));
+        opacity: 0;
+        transform: translateX(calc(-6 * var(--bubble-u)));
+        transition:
+          opacity var(--duration) var(--ease),
+          transform var(--duration) var(--ease);
+        pointer-events: none;
+      }
+
+      .bubble-shape {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: calc(173 * var(--bubble-u));
+        height: calc(51 * var(--bubble-u));
+        max-width: none;
+      }
+
+      .bubble-text {
+        position: absolute;
+        left: calc(25 * var(--bubble-u));
+        top: calc(9 * var(--bubble-u));
+        display: flex;
+        flex-direction: column;
+        white-space: nowrap;
+        color: var(--color-primary);
+        font-family: var(--font-mono);
+        font-size: calc(10 * var(--bubble-u));
+        line-height: normal;
+      }
+
+      .bubble-text strong {
+        font-size: calc(12 * var(--bubble-u));
+        font-weight: 700;
+      }
+
+      .avatar-link:hover .avatar-default,
+      .avatar-link:focus-visible .avatar-default {
+        opacity: 0;
+      }
+
+      .avatar-link:hover .avatar-hover,
+      .avatar-link:focus-visible .avatar-hover {
+        opacity: 1;
+      }
+
+      .avatar-link:hover .bubble,
+      .avatar-link:focus-visible .bubble {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ---------- Menu ---------- */
+
+      .menu {
+        display: flex;
+        flex-direction: column;
+        gap: calc(10 * var(--u));
+      }
+
+      .menu-item {
+        display: flex;
+        align-items: center;
+        gap: calc(5 * var(--u));
+        min-height: max(44px, calc(44 * var(--u)));
+        font-family: var(--font-display);
+        font-size: var(--text-h1);
+        line-height: calc(32 * var(--u));
+        color: var(--color-primary);
+      }
+
+      .star {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: calc(19 * var(--u));
+        height: calc(19 * var(--u));
+        opacity: 0;
+        transform: scale(0.6);
+        transition:
+          opacity var(--duration) var(--ease),
+          transform var(--duration) var(--ease);
+      }
+
+      .active .star {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* Figma hover variant: underline (10% thickness, from-font position) */
+      .menu-label {
+        text-decoration-line: underline;
+        text-decoration-thickness: 10%;
+        text-underline-position: from-font;
+        text-decoration-color: transparent;
+        transition: text-decoration-color var(--duration) var(--ease);
+      }
+
+      a.menu-item:hover .menu-label,
+      a.menu-item:focus-visible .menu-label {
+        text-decoration-color: currentColor;
+      }
+
+      /* ---------- Tablet & mobile: compact header across the top ---------- */
+
+      @media (max-width: 1099px) {
+        .sidebar {
+          position: static;
+          width: auto;
+          flex-direction: row;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: calc(34.13 * var(--u));
+          padding: calc(45.51 * var(--u)) var(--content-right) 0 var(--content-left);
+        }
+
+        .avatar-link,
+        .avatar {
+          width: calc(136.53 * var(--u));
+          height: calc(152.18 * var(--u));
+        }
+
+        .bubble {
+          left: calc(147.91 * var(--u));
+          top: calc(36.98 * var(--u));
+        }
+
+        .menu {
+          flex-direction: row;
+          gap: calc(34.13 * var(--u));
+        }
+      }
+
+      @media (max-width: 699px) {
+        .sidebar {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: calc(20 * var(--u));
+          padding-top: calc(24 * var(--u));
+        }
+
+        .avatar-link,
+        .avatar {
+          width: calc(80 * var(--u));
+          height: calc(89 * var(--u));
+        }
+
+        .bubble {
+          left: calc(88 * var(--u));
+          top: calc(18 * var(--u));
+        }
+
+        .menu {
+          flex-wrap: wrap;
+          gap: calc(4 * var(--u)) calc(18 * var(--u));
+        }
+
+        .menu-item {
+          font-size: max(24px, calc(26 * var(--u)));
+        }
+
+        .star {
+          width: calc(14 * var(--u));
+        }
+      }
+
+      /* Touch screens have no hover, so show the bubble on tap/focus only. */
+      @media (hover: none) and (pointer: coarse) {
+        .avatar-link:hover .bubble {
+          opacity: 0;
+        }
+      }
+
+      /* =========================================================
+         PROJECT CARDS
+         ========================================================= */
+
+      /* Figma "Frame 86": two calc(482.8 * var(--u)) columns, calc(21.8 * var(--u)) apart */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: var(--column-gap);
+        max-width: calc(987.42 * var(--u));
+      }
+
+      .column {
+        display: flex;
+        flex-direction: column;
+        gap: var(--card-stack-gap);
+      }
+
+      /* Tablet and phone: let the grid use the full width */
+      @media (max-width: 1099px) {
+        .grid {
+          max-width: none;
+        }
+      }
+
+      /* Mobile: single column, cards in number order (01, 02, 03, 04) */
+      @media (max-width: 699px) {
+        .grid {
+          display: flex;
+          flex-direction: column;
+          gap: var(--card-stack-gap);
+        }
+
+        .column {
+          display: contents;
+        }
+      }
+
+      .item {
+        display: flex;
+        flex-direction: column;
+        gap: calc(6 * var(--u));
+      }
+
+      /* "01 tennessee caregiver coalition": Space Mono 14 */
+      .label {
+        font-family: var(--font-mono);
+        font-size: var(--text-body);
+        line-height: normal;
+        color: var(--color-text-soft);
+      }
+
+      .card {
+        position: relative;
+        display: block;
+        overflow: hidden;
+        background: var(--color-primary);
+      }
+
+      .item[data-size="tall"] .card {
+        aspect-ratio: 482.82 / 543.17;
+      }
+
+      .item[data-size="short"] .card {
+        aspect-ratio: 482.69 / 427.04;
+      }
+
+      .image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: calc(16 * var(--u));
+        padding: calc(20 * var(--u));
+        background: var(--color-primary);
+        border: calc(4.25 * var(--u)) solid var(--color-primary);
+        color: var(--color-white);
+        font-family: var(--font-mono);
+        font-size: var(--text-small);
+        line-height: normal;
+        opacity: 0;
+        transition: opacity var(--duration) var(--ease);
+      }
+
+      .description {
+        max-width: 44ch;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: calc(4 * var(--u)) calc(10 * var(--u));
+      }
+
+      .card:hover .overlay {
+        opacity: 1;
+      }
+
+      /* On touch screens there is no hover: show the summary under the image instead. */
+      @media (hover: none) and (pointer: coarse) {
+        .card {
+          display: flex;
+          flex-direction: column;
+        }
+
+        .item[data-size] .card {
+          aspect-ratio: auto;
+        }
+
+        .item[data-size="tall"] .image {
+          aspect-ratio: 482.82 / 543.17;
+        }
+
+        .item[data-size="short"] .image {
+          aspect-ratio: 482.69 / 427.04;
+        }
+
+        .overlay {
+          position: static;
+          opacity: 1;
+          border: 0;
+        }
+      }
+
+      /* =========================================================
+         FOOTER
+         ========================================================= */
+
+      /* Figma "footer": calc(179 * var(--u)) light-blue band, big face peeking in, links bottom-right */
+      .footer {
+        position: relative;
+        height: calc(179 * var(--u));
+        overflow: hidden;
+        background: var(--color-secondary);
+        color: var(--color-footer-text);
+        /* Band runs to the right edge of the page, like the Figma frame */
+        margin-right: calc(var(--content-right) * -1);
+      }
+
+      .face {
+        position: absolute;
+        left: calc(169 * var(--u));
+        top: calc(-138 * var(--u));
+        /* 390.6 × 436.3 frame + stroke overflow (inset -0.75% / -0.84%) */
+        width: calc(397.15 * var(--u));
+        height: calc(442.84 * var(--u));
+        max-width: none;
+        margin: calc(-3.27 * var(--u)) 0 0 calc(-3.28 * var(--u));
+        pointer-events: none;
+      }
+
+      .underline {
+        text-decoration-line: underline;
+        text-decoration-thickness: 10%;
+        text-underline-position: from-font;
+        text-decoration-color: transparent;
+        transition: text-decoration-color var(--duration) var(--ease);
+      }
+
+      .back-to-top,
+      .link {
+        position: relative;
+        z-index: 1;
+      }
+
+      .back-to-top:hover .underline,
+      .back-to-top:focus-visible .underline,
+      .link:hover .underline,
+      .link:focus-visible .underline {
+        text-decoration-color: currentColor;
+      }
+
+      .back-to-top {
+        position: absolute;
+        top: calc(23 * var(--u));
+        right: calc(56 * var(--u));
+        display: flex;
+        align-items: center;
+        gap: calc(5 * var(--u));
+        font-family: var(--font-mono);
+        font-size: var(--text-body);
+        line-height: normal;
+        white-space: pre;
+      }
+
+      .copyright {
+        position: absolute;
+        left: calc(29 * var(--u));
+        top: calc(141 * var(--u));
+        z-index: 1;
+        font-family: var(--font-mono);
+        font-size: var(--text-body);
+        line-height: normal;
+      }
+
+      .links {
+        position: absolute;
+        top: calc(124 * var(--u));
+        right: calc(56 * var(--u));
+        z-index: 1;
+        display: flex;
+        gap: calc(20 * var(--u));
+      }
+
+      .link {
+        display: flex;
+        align-items: flex-start;
+        height: calc(38 * var(--u));
+        font-family: var(--font-display);
+        font-size: var(--text-h1);
+        line-height: calc(32 * var(--u));
+        white-space: nowrap;
+      }
+
+      .arrow {
+        width: calc(16 * var(--u));
+        height: calc(16 * var(--u));
+        margin: calc(15 * var(--u)) 0 0 calc(5 * var(--u));
+      }
+
+      .footer :focus-visible {
+        outline-color: var(--color-footer-focus);
+      }
+
+      /* Tablet: slide the face left so the links have room */
+      @media (max-width: 1099px) {
+        .footer {
+          /* keep the footer band from getting too short on tablets */
+          --u: clamp(0.8px, calc(100vw / 1100), 1px);
+        }
+
+        .face {
+          left: calc(-85.33 * var(--u));
+        }
+      }
+
+      /* Mobile: links stacked on the left, smaller face peeking in from the right */
+      @media (max-width: 699px) {
+        .footer {
+          --u: clamp(0.82px, calc(100vw / 390), 1.25px);
+          height: calc(240 * var(--u));
+        }
+
+        .face {
+          left: auto;
+          right: calc(-60 * var(--u));
+          top: calc(-30 * var(--u));
+          width: calc(238 * var(--u));
+          height: calc(266 * var(--u));
+          margin: 0;
+        }
+
+        .back-to-top {
+          left: calc(20 * var(--u));
+          right: auto;
+          top: calc(20 * var(--u));
+        }
+
+        .links {
+          top: calc(56 * var(--u));
+          left: calc(20 * var(--u));
+          right: auto;
+          flex-direction: column;
+          gap: calc(2 * var(--u));
+        }
+
+        .copyright {
+          top: auto;
+          bottom: calc(20 * var(--u));
+          left: calc(20 * var(--u));
+        }
+      }
+    </style>
   </head>
+
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div class="page">
+      <a class="skip-link" href="#main">skip to content</a>
+
+      <!-- ===================== SIDEBAR ===================== -->
+      <header class="sidebar">
+        <!-- Avatar: smiles and shows the "hiring?" bubble on hover -->
+        <a href="index.html" class="avatar-link" aria-label="natalie kuo, home">
+          <span class="avatar">
+            <img class="avatar-default" src="assets/icons/avatar.svg" alt="" width="160" height="179" />
+            <img class="avatar-hover" src="assets/icons/avatar-hover.svg" alt="" width="160" height="179" />
+          </span>
+          <span class="bubble">
+            <img class="bubble-shape" src="assets/icons/speech-bubble.svg" alt="" width="173" height="51" />
+            <span class="bubble-text">
+              <strong>hiring?</strong>
+              <span>looking for full time!</span>
+            </span>
+          </span>
+        </a>
+
+        <nav aria-label="Main">
+          <ul class="menu">
+            <li>
+              <a href="index.html" aria-current="page" class="menu-item active">
+                <span class="star" aria-hidden="true">
+                  <img src="assets/icons/star-selected.svg" alt="" width="17.5" height="17.5" />
+                </span>
+                <span class="menu-label">work</span>
+              </a>
+            </li>
+            <!-- about + playground aren't built yet. Change these to <a href="about.html" class="menu-item"> when they are. -->
+            <li>
+              <span class="menu-item">
+                <span class="star" aria-hidden="true"></span>
+                <span class="menu-label">about</span>
+                <span class="visually-hidden"> (coming soon)</span>
+              </span>
+            </li>
+            <li>
+              <span class="menu-item">
+                <span class="star" aria-hidden="true"></span>
+                <span class="menu-label">playground</span>
+                <span class="visually-hidden"> (coming soon)</span>
+              </span>
+            </li>
+          </ul>
+        </nav>
+      </header>
+
+      <main id="main" tabindex="-1" class="main">
+        <!-- ===================== INTRO ===================== -->
+        <section class="intro" aria-labelledby="intro-title">
+          <h1 id="intro-title" class="title">[natalie]</h1>
+          <p class="text">
+            is an atlanta-based ui/ux designer working between people, product, and experience. Focusing on shaping digital experiences through visual and design systems.
+          </p>
+        </section>
+
+        <!-- ===================== PROJECTS =====================
+             Two columns on desktop/tablet, one column (in number order) on mobile.
+             Hovering a card shows its summary and tags. -->
+        <section id="work" class="grid" aria-label="selected work">
+          <div class="column">
+            <article class="item" data-size="tall" style="order: 1">
+              <h2 class="label">01 tennessee caregiver coalition</h2>
+              <div class="card">
+                <img class="image" src="assets/projects/tcc.webp" alt="Staff dashboard for the Tennessee Caregiver Coalition web app" loading="eager" decoding="async" />
+                <div class="overlay">
+                  <p class="description">designing a centralized web app for tcc’s volunteer group respite program for their staff, caregivers, and volunteers</p>
+                  <p class="tags"><span>[product designer]</span> <span>[nonprofit]</span></p>
+                </div>
+              </div>
+            </article>
+
+            <article class="item" data-size="short" style="order: 3">
+              <h2 class="label">03 gauge</h2>
+              <div class="card">
+                <img class="image" src="assets/projects/gauge.webp" alt="Four phone screens from the Gauge social app showing a debate post" loading="lazy" decoding="async" />
+                <div class="overlay">
+                  <p class="description">got a hot take? spark debates, build communities, and drive meaningful interaction on this hot social media app</p>
+                  <p class="tags"><span>[ui/ux designer]</span> <span>[developer collaboration]</span></p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="column">
+            <article class="item" data-size="short" style="order: 2">
+              <h2 class="label">02 28ish</h2>
+              <div class="card">
+                <img class="image" src="assets/projects/28ish.webp" alt="Phone screens from the 28ish cycle tracking app" loading="eager" decoding="async" />
+                <div class="overlay">
+                  <p class="description">building a menstrual cycle experience that brings clarity, empowerment, and intuitive insights to users</p>
+                  <p class="tags"><span>[product designer]</span> <span>[developer collaboration]</span></p>
+                </div>
+              </div>
+            </article>
+
+            <article class="item" data-size="tall" style="order: 4">
+              <h2 class="label">04 trustfall marketplace</h2>
+              <div class="card">
+                <img class="image" src="assets/projects/trustfall.webp" alt="Holographic marketplace interface projected from a wrist device in Trustfall" loading="lazy" decoding="async" />
+                <div class="overlay">
+                  <p class="description">in this world, the government is corrupted and money is nonexistent. do you think you can gain others trust and build your way up by trading?</p>
+                  <p class="tags"><span>[3d modeling]</span> <span>[product design]</span> <span>[fantasy world]</span></p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================== FOOTER ===================== -->
+        <footer class="footer">
+          <img class="face" src="assets/icons/footer-face.svg" alt="" width="397" height="443" />
+
+          <button type="button" class="back-to-top" id="back-to-top">
+            <span class="underline">back to top</span>
+            <img src="assets/icons/arrow-up.svg" alt="" width="6.86" height="7.71" />
+          </button>
+
+          <p class="copyright">nataliekuo@2026</p>
+
+          <ul class="links">
+            <!-- TODO: put your real LinkedIn URL here -->
+            <li>
+              <a class="link" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">
+                <span class="underline">linkedin</span>
+                <span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <!-- TODO: add your email after mailto:, e.g. mailto:you@example.com -->
+            <li>
+              <a class="link" href="mailto:">
+                <span class="underline">email</span>
+              </a>
+            </li>
+            <!-- TODO: add resume.pdf next to this file -->
+            <li>
+              <a class="link" href="resume.pdf" target="_blank" rel="noreferrer">
+                <span class="underline">resume</span>
+                <img class="arrow" src="assets/icons/arrow-up-right.svg" alt="" width="16" height="16" />
+                <span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </li>
+          </ul>
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      // "back to top": scroll up and move keyboard focus back to the top of the page.
+      document.getElementById("back-to-top").addEventListener("click", function () {
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+        document.getElementById("main").focus({ preventScroll: true });
+      });
+    </script>
   </body>
 </html>
