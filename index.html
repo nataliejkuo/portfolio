@@ -104,10 +104,10 @@
 
       .skip-link {
         position: absolute;
-        left: 16px;
-        top: -60px;
+        left: calc(16 * var(--u));
+        top: calc(-60 * var(--u));
         z-index: 100;
-        padding: 8px 12px;
+        padding: calc(8 * var(--u)) calc(12 * var(--u));
         font-size: var(--text-body);
         color: var(--color-white);
         background: var(--color-primary);
@@ -115,7 +115,7 @@
       }
 
       .skip-link:focus {
-        top: 16px;
+        top: calc(16 * var(--u));
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -149,6 +149,13 @@
       }
 
       :root {
+        /* ---------- Scaling unit ----------
+           Every size on the page is written as "N * var(--u)", where N is the
+           size in the Figma desktop frame (1280px wide). --u grows and shrinks
+           with the browser width, so text, icons, images and spacing all scale
+           together. The clamp() keeps it from getting too small or too big. */
+        --u: clamp(0.5px, calc(100vw / 1280), 1.35px);
+
         /* Colors (Figma styles) */
         --color-white: #fafbff; /* "white" */
         --color-primary: #2668ff; /* "Primary Blue" */
@@ -161,22 +168,22 @@
         --font-display: "Coolvetica", "Helvetica Neue", Arial, sans-serif;
         --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-        --text-display: 50px; /* [natalie] */
-        --text-h1: 32px; /* nav + footer links, Coolvetica 32/32 */
-        --text-h3: 16px; /* intro paragraph, Space Mono 16 */
-        --text-body: 14px; /* labels, Space Mono 14 */
-        --text-small: 12px; /* card descriptions, Space Mono 12 */
+        --text-display: max(36px, calc(50 * var(--u))); /* [natalie] */
+        --text-h1: max(26px, calc(32 * var(--u))); /* nav + footer links, Coolvetica 32/32 */
+        --text-h3: max(14px, calc(16 * var(--u))); /* intro paragraph, Space Mono 16 */
+        --text-body: max(14px, calc(14 * var(--u))); /* labels, Space Mono 14 */
+        --text-small: max(12px, calc(12 * var(--u))); /* card descriptions, Space Mono 12 */
 
         /* Layout (desktop frame is 1280 wide) */
-        --page-max: 1280px;
-        --sidebar-left: 34px;
-        --sidebar-top: 88px;
-        --content-left: 260px;
-        --content-right: 33px;
-        --content-top: 82px;
-        --section-gap: 30px;
-        --column-gap: 21.78px;
-        --card-stack-gap: 24px;
+        --page-max: calc(1280 * var(--u));
+        --sidebar-left: calc(34 * var(--u));
+        --sidebar-top: calc(88 * var(--u));
+        --content-left: calc(260 * var(--u));
+        --content-right: calc(33 * var(--u));
+        --content-top: calc(82 * var(--u));
+        --section-gap: calc(30 * var(--u));
+        --column-gap: calc(21.78 * var(--u));
+        --card-stack-gap: calc(24 * var(--u));
 
         --ease: cubic-bezier(0.22, 1, 0.36, 1);
         --duration: 220ms;
@@ -184,22 +191,23 @@
 
       @media (max-width: 1099px) {
         :root {
-          --content-left: 32px;
-          --content-right: 32px;
-          --content-top: 32px;
-          --text-display: 44px;
+          --content-left: calc(45.51 * var(--u));
+          --content-right: calc(45.51 * var(--u));
+          --content-top: calc(45.51 * var(--u));
         }
       }
 
       @media (max-width: 699px) {
         :root {
-          --content-left: 20px;
-          --content-right: 20px;
-          --content-top: 24px;
-          --text-display: 40px;
-          --text-h1: 28px;
-          --text-h3: 14px;
-          --card-stack-gap: 28px;
+          /* On phones the sizes below are based on a 390px-wide screen. */
+          --u: clamp(0.82px, calc(100vw / 390), 1.25px);
+          --content-left: calc(20 * var(--u));
+          --content-right: calc(20 * var(--u));
+          --content-top: calc(24 * var(--u));
+          --text-display: max(34px, calc(40 * var(--u)));
+          --text-h1: max(24px, calc(28 * var(--u)));
+          --text-h3: max(14px, calc(14 * var(--u)));
+          --card-stack-gap: calc(28 * var(--u));
         }
       }
 
@@ -220,7 +228,7 @@
         flex-direction: column;
         gap: var(--section-gap);
         min-width: 0;
-        padding: var(--content-top) var(--content-right) 70px 0;
+        padding: var(--content-top) var(--content-right) calc(70 * var(--u)) 0;
         outline: none;
       }
 
@@ -231,15 +239,21 @@
 
         .main {
           padding-left: var(--content-left);
-          padding-bottom: 40px;
+          padding-bottom: calc(56.89 * var(--u));
         }
       }
 
-      /* Figma "Frame 315955": [natalie] Coolvetica 50 + Space Mono 16, 10px gap */
+      @media (max-width: 699px) {
+        .main {
+          padding-bottom: calc(40 * var(--u));
+        }
+      }
+
+      /* Figma "Frame 315955": [natalie] Coolvetica 50 + Space Mono 16, calc(10 * var(--u)) gap */
       .intro {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: calc(10 * var(--u));
         color: var(--color-text-soft);
       }
 
@@ -266,7 +280,7 @@
         align-self: start;
         display: flex;
         flex-direction: column;
-        gap: 50px;
+        gap: calc(50 * var(--u));
         padding-left: var(--sidebar-left);
         width: var(--content-left);
         z-index: 10;
@@ -277,15 +291,15 @@
       .avatar-link {
         position: relative;
         display: block;
-        width: 160px;
-        height: 179px;
+        width: calc(160 * var(--u));
+        height: calc(179 * var(--u));
       }
 
       .avatar {
         position: relative;
         display: block;
-        width: 160.255px;
-        height: 179px;
+        width: calc(160.25 * var(--u));
+        height: calc(179 * var(--u));
       }
 
       .avatar img {
@@ -304,13 +318,14 @@
       }
 
       .bubble {
+        --bubble-u: max(var(--u), 0.9px);
         position: absolute;
-        left: 175px;
-        top: 53px;
-        width: 174px;
-        height: 51px;
+        left: calc(175 * var(--u));
+        top: calc(53 * var(--u));
+        width: calc(174 * var(--bubble-u));
+        height: calc(51 * var(--bubble-u));
         opacity: 0;
-        transform: translateX(-6px);
+        transform: translateX(calc(-6 * var(--bubble-u)));
         transition:
           opacity var(--duration) var(--ease),
           transform var(--duration) var(--ease);
@@ -321,26 +336,26 @@
         position: absolute;
         left: 0;
         top: 0;
-        width: 173px;
-        height: 51px;
+        width: calc(173 * var(--bubble-u));
+        height: calc(51 * var(--bubble-u));
         max-width: none;
       }
 
       .bubble-text {
         position: absolute;
-        left: 25px;
-        top: 9px;
+        left: calc(25 * var(--bubble-u));
+        top: calc(9 * var(--bubble-u));
         display: flex;
         flex-direction: column;
         white-space: nowrap;
         color: var(--color-primary);
         font-family: var(--font-mono);
-        font-size: 10px;
+        font-size: calc(10 * var(--bubble-u));
         line-height: normal;
       }
 
       .bubble-text strong {
-        font-size: 12px;
+        font-size: calc(12 * var(--bubble-u));
         font-weight: 700;
       }
 
@@ -365,17 +380,17 @@
       .menu {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: calc(10 * var(--u));
       }
 
       .menu-item {
         display: flex;
         align-items: center;
-        gap: 5px;
-        height: 44px;
+        gap: calc(5 * var(--u));
+        min-height: max(44px, calc(44 * var(--u)));
         font-family: var(--font-display);
         font-size: var(--text-h1);
-        line-height: 32px;
+        line-height: calc(32 * var(--u));
         color: var(--color-primary);
       }
 
@@ -383,8 +398,8 @@
         display: grid;
         place-items: center;
         flex: none;
-        width: 19px;
-        height: 19px;
+        width: calc(19 * var(--u));
+        height: calc(19 * var(--u));
         opacity: 0;
         transform: scale(0.6);
         transition:
@@ -420,26 +435,24 @@
           flex-direction: row;
           align-items: flex-end;
           justify-content: space-between;
-          gap: 24px;
-          padding: 32px var(--content-right) 0 var(--content-left);
+          gap: calc(34.13 * var(--u));
+          padding: calc(45.51 * var(--u)) var(--content-right) 0 var(--content-left);
         }
 
         .avatar-link,
         .avatar {
-          width: 96px;
-          height: 107px;
+          width: calc(136.53 * var(--u));
+          height: calc(152.18 * var(--u));
         }
 
         .bubble {
-          left: 104px;
-          top: 26px;
-          transform-origin: left center;
-          scale: 0.85;
+          left: calc(147.91 * var(--u));
+          top: calc(36.98 * var(--u));
         }
 
         .menu {
           flex-direction: row;
-          gap: 24px;
+          gap: calc(34.13 * var(--u));
         }
       }
 
@@ -447,32 +460,32 @@
         .sidebar {
           flex-direction: column;
           align-items: flex-start;
-          gap: 20px;
-          padding-top: 24px;
+          gap: calc(20 * var(--u));
+          padding-top: calc(24 * var(--u));
         }
 
         .avatar-link,
         .avatar {
-          width: 80px;
-          height: 89px;
+          width: calc(80 * var(--u));
+          height: calc(89 * var(--u));
         }
 
         .bubble {
-          left: 88px;
-          top: 18px;
+          left: calc(88 * var(--u));
+          top: calc(18 * var(--u));
         }
 
         .menu {
           flex-wrap: wrap;
-          gap: 4px 18px;
+          gap: calc(4 * var(--u)) calc(18 * var(--u));
         }
 
         .menu-item {
-          font-size: 26px;
+          font-size: max(24px, calc(26 * var(--u)));
         }
 
         .star {
-          width: 14px;
+          width: calc(14 * var(--u));
         }
       }
 
@@ -487,18 +500,25 @@
          PROJECT CARDS
          ========================================================= */
 
-      /* Figma "Frame 86": two 482.8px columns, 21.8px apart */
+      /* Figma "Frame 86": two calc(482.8 * var(--u)) columns, calc(21.8 * var(--u)) apart */
       .grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         column-gap: var(--column-gap);
-        max-width: 987.42px;
+        max-width: calc(987.42 * var(--u));
       }
 
       .column {
         display: flex;
         flex-direction: column;
         gap: var(--card-stack-gap);
+      }
+
+      /* Tablet and phone: let the grid use the full width */
+      @media (max-width: 1099px) {
+        .grid {
+          max-width: none;
+        }
       }
 
       /* Mobile: single column, cards in number order (01, 02, 03, 04) */
@@ -517,7 +537,7 @@
       .item {
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: calc(6 * var(--u));
       }
 
       /* "01 tennessee caregiver coalition": Space Mono 14 */
@@ -555,10 +575,10 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 16px;
-        padding: 20px;
+        gap: calc(16 * var(--u));
+        padding: calc(20 * var(--u));
         background: var(--color-primary);
-        border: 4.25px solid var(--color-primary);
+        border: calc(4.25 * var(--u)) solid var(--color-primary);
         color: var(--color-white);
         font-family: var(--font-mono);
         font-size: var(--text-small);
@@ -574,7 +594,7 @@
       .tags {
         display: flex;
         flex-wrap: wrap;
-        gap: 4px 10px;
+        gap: calc(4 * var(--u)) calc(10 * var(--u));
       }
 
       .card:hover .overlay {
@@ -611,10 +631,10 @@
          FOOTER
          ========================================================= */
 
-      /* Figma "footer": 179px light-blue band, big face peeking in, links bottom-right */
+      /* Figma "footer": calc(179 * var(--u)) light-blue band, big face peeking in, links bottom-right */
       .footer {
         position: relative;
-        height: 179px;
+        height: calc(179 * var(--u));
         overflow: hidden;
         background: var(--color-secondary);
         color: var(--color-footer-text);
@@ -624,13 +644,13 @@
 
       .face {
         position: absolute;
-        left: 169px;
-        top: -138px;
+        left: calc(169 * var(--u));
+        top: calc(-138 * var(--u));
         /* 390.6 × 436.3 frame + stroke overflow (inset -0.75% / -0.84%) */
-        width: 397.15px;
-        height: 442.84px;
+        width: calc(397.15 * var(--u));
+        height: calc(442.84 * var(--u));
         max-width: none;
-        margin: -3.27px 0 0 -3.28px;
+        margin: calc(-3.27 * var(--u)) 0 0 calc(-3.28 * var(--u));
         pointer-events: none;
       }
 
@@ -657,11 +677,11 @@
 
       .back-to-top {
         position: absolute;
-        top: 23px;
-        right: 56px;
+        top: calc(23 * var(--u));
+        right: calc(56 * var(--u));
         display: flex;
         align-items: center;
-        gap: 5px;
+        gap: calc(5 * var(--u));
         font-family: var(--font-mono);
         font-size: var(--text-body);
         line-height: normal;
@@ -670,8 +690,8 @@
 
       .copyright {
         position: absolute;
-        left: 29px;
-        top: 141px;
+        left: calc(29 * var(--u));
+        top: calc(141 * var(--u));
         z-index: 1;
         font-family: var(--font-mono);
         font-size: var(--text-body);
@@ -680,27 +700,27 @@
 
       .links {
         position: absolute;
-        top: 124px;
-        right: 56px;
+        top: calc(124 * var(--u));
+        right: calc(56 * var(--u));
         z-index: 1;
         display: flex;
-        gap: 20px;
+        gap: calc(20 * var(--u));
       }
 
       .link {
         display: flex;
         align-items: flex-start;
-        height: 38px;
+        height: calc(38 * var(--u));
         font-family: var(--font-display);
         font-size: var(--text-h1);
-        line-height: 32px;
+        line-height: calc(32 * var(--u));
         white-space: nowrap;
       }
 
       .arrow {
-        width: 16px;
-        height: 16px;
-        margin: 15px 0 0 5px;
+        width: calc(16 * var(--u));
+        height: calc(16 * var(--u));
+        margin: calc(15 * var(--u)) 0 0 calc(5 * var(--u));
       }
 
       .footer :focus-visible {
@@ -709,44 +729,50 @@
 
       /* Tablet: slide the face left so the links have room */
       @media (max-width: 1099px) {
+        .footer {
+          /* keep the footer band from getting too short on tablets */
+          --u: clamp(0.8px, calc(100vw / 1100), 1px);
+        }
+
         .face {
-          left: -60px;
+          left: calc(-85.33 * var(--u));
         }
       }
 
       /* Mobile: links stacked on the left, smaller face peeking in from the right */
       @media (max-width: 699px) {
         .footer {
-          height: 240px;
+          --u: clamp(0.82px, calc(100vw / 390), 1.25px);
+          height: calc(240 * var(--u));
         }
 
         .face {
           left: auto;
-          right: -60px;
-          top: -30px;
-          width: 238px;
-          height: 266px;
+          right: calc(-60 * var(--u));
+          top: calc(-30 * var(--u));
+          width: calc(238 * var(--u));
+          height: calc(266 * var(--u));
           margin: 0;
         }
 
         .back-to-top {
-          left: 20px;
+          left: calc(20 * var(--u));
           right: auto;
-          top: 20px;
+          top: calc(20 * var(--u));
         }
 
         .links {
-          top: 56px;
-          left: 20px;
+          top: calc(56 * var(--u));
+          left: calc(20 * var(--u));
           right: auto;
           flex-direction: column;
-          gap: 2px;
+          gap: calc(2 * var(--u));
         }
 
         .copyright {
           top: auto;
-          bottom: 20px;
-          left: 20px;
+          bottom: calc(20 * var(--u));
+          left: calc(20 * var(--u));
         }
       }
     </style>
