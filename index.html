@@ -126,19 +126,17 @@
         -moz-osx-font-smoothing: grayscale;
       }
 
-      /* Custom cursor everywhere (mouse/trackpad only) */
-      @media (hover: hover) and (pointer: fine) {
-        html,
-        html * {
-          cursor: var(--cursor), auto;
-        }
+      /* Custom cursor on every element from the first paint (phones simply don't show one) */
+      html,
+      html * {
+        cursor: var(--cursor), auto;
+      }
 
-        html a,
-        html a *,
-        html button,
-        html button * {
-          cursor: var(--cursor), pointer;
-        }
+      html a,
+      html a *,
+      html button,
+      html button * {
+        cursor: var(--cursor), pointer;
       }
 
       img,
@@ -251,16 +249,14 @@
         will-change: transform;
       }
 
-      @media (hover: hover) and (pointer: fine) {
-        html .piece,
-        html .piece * {
-          cursor: var(--cursor-grab), grab;
-        }
+      html .piece,
+      html .piece * {
+        cursor: var(--cursor-grab), grab;
+      }
 
-        html .piece.is-held,
-        html .piece.is-held * {
-          cursor: var(--cursor-grabbing), grabbing;
-        }
+      html .piece.is-held,
+      html .piece.is-held * {
+        cursor: var(--cursor-grabbing), grabbing;
       }
 
       .piece img {
