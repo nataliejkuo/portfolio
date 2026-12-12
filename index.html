@@ -520,7 +520,7 @@
       }
 
       .project-image.tcc .t-box img,
-      .t-box video {
+      .project-image.tcc .t-video {
         position: absolute;
         inset: 0;
         width: 100%;
@@ -531,9 +531,11 @@
         transform: none;
       }
 
-      .t-box video {
+      /* full-card video: the dashboard window sits at the hover box spot, then the
+         camera zooms on the whole window (like the phones on gauge and 28ish) */
+      .t-video {
         opacity: 0;
-        transition: opacity 0.3s cubic-bezier(0, 0, 0.58, 1);
+        transition: opacity 0.2s ease-out;
       }
 
       .tcc.is-playing .t-box {
@@ -542,8 +544,9 @@
         width: 65.59%;
       }
 
-      .tcc.is-playing .t-box video {
+      .project-image.tcc.is-playing .t-video {
         opacity: 1;
+        transition: opacity 0.25s ease-out 0.28s;
       }
 
       /* ---------- 28ish card: phone shrinks into the demo video (same format as gauge) ----------
@@ -1252,8 +1255,8 @@
               <div class="project-image tcc">
                 <span class="t-box">
                   <img src="assets/projects/tcc-dash-blue.webp" alt="Staff dashboard for the Tennessee Caregiver Coalition web app" decoding="async" />
-                  <video src="assets/projects/tcc-demo.mp4" muted playsinline loop preload="auto" aria-hidden="true" tabindex="-1"></video>
                 </span>
+                <video class="t-video" src="assets/projects/tcc-demo.mp4" muted playsinline loop preload="auto" aria-hidden="true" tabindex="-1"></video>
               </div>
             </article>
 
