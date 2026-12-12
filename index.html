@@ -448,6 +448,33 @@
         border-top: 1px solid var(--color-secondary);
       }
 
+      /* Projects with a case study page: the title link covers the whole row,
+         so clicking or tapping anywhere on the card opens the page. */
+      .project.has-link {
+        position: relative;
+      }
+
+      .project-link::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+      }
+
+      .project-link:focus-visible {
+        outline: none;
+      }
+
+      .project.has-link:has(.project-link:focus-visible) {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 4px;
+      }
+
+      .project.has-link:hover .project-link .underline,
+      .project-link:focus-visible .underline {
+        text-decoration-color: currentColor;
+      }
+
       .project-text {
         display: flex;
         flex-direction: column;
@@ -481,8 +508,8 @@
       }
 
       /* Image zooms in slightly on hover.
-         When a case study page exists, change the <div class="project-image">
-         into <a class="project-image" href="tcc.html">. */
+         To link another project to its case study page, copy the tcc row:
+         add "has-link" to the <article> and wrap the title in <a class="project-link">. */
       .project-image {
         position: relative;
         display: block;
@@ -1246,9 +1273,11 @@
 
           <!-- ===================== PROJECTS ===================== -->
           <section aria-label="selected work">
-            <article class="project">
+            <article class="project has-link">
               <div class="project-text">
-                <h2 class="project-title">01. tennessee caregiver coalition</h2>
+                <h2 class="project-title">
+                  <a href="tcc.html" class="project-link"><span class="underline">01. tennessee caregiver coalition</span><span class="visually-hidden">, view case study</span></a>
+                </h2>
                 <p class="tags"><span>product designer</span><span>nonprofit</span></p>
                 <p class="project-desc">designing a centralized website for tcc’s volunteer group respite program for their staff, caregivers, and volunteers</p>
               </div>
@@ -1743,7 +1772,9 @@
         var HIT = 0; // time the bubble hits the icon
         var END = 0; // time the drop is over
         var lastT = null;
-        var skipped = false;
+        // arriving from a case study's "back" link (index.html#home) skips the intro
+        var fromPage = location.hash === "#home";
+        var skipped = fromPage;
         var held = null;
         var z = 10;
         var loop = false;
@@ -1985,7 +2016,7 @@
           if (scrolled) return;
           scrolled = true;
           unlock();
-          home.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+          home.scrollIntoView({ behavior: reduceMotion || fromPage ? "auto" : "smooth", block: "start" });
         }
 
         // ---------- after the drop: live physics + dragging ----------
