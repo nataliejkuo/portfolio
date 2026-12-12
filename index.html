@@ -10,7 +10,7 @@
 
     <style>
       /* =========================================================
-         BASE: colors, fonts, page reset
+         FONTS
          ========================================================= */
 
       /* Space Mono (body font), saved locally in assets/fonts */
@@ -27,6 +27,76 @@
         font-weight: 700;
         font-display: swap;
       }
+
+      @font-face {
+        font-family: "Coolvetica";
+        /* Drop your licensed Coolvetica file into assets/fonts/ with this name. */
+        src:
+          url("assets/fonts/coolvetica.woff2") format("woff2"),
+          url("assets/fonts/coolvetica.otf") format("opentype"),
+          url("assets/fonts/coolvetica.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      /* =========================================================
+         DESIGN TOKENS
+         Colors + type from the design system. Change a value here
+         and it updates everywhere.
+         ========================================================= */
+
+      :root {
+        /* ---------- Scaling unit ----------
+           Desktop sizes are written as "N * var(--u)", where N is the size
+           in the 1280px-wide design. --u grows and shrinks with the browser
+           width, so text, icons, images and spacing scale together. */
+        --u: clamp(0.7px, calc(100vw / 1280), 1.3px);
+
+        /* Colors */
+        --color-white: #fafbff; /* neutral */
+        --color-primary: #2668ff; /* primary blue */
+        --color-secondary: #78abff; /* secondary blue: lines, footer band */
+        --color-text-soft: #1f5ef0; /* tags + descriptions (4.5:1 on white) */
+        --color-footer-focus: #12307a; /* keyboard focus ring in the footer */
+
+        /* Type */
+        --font-display: "Coolvetica", "Helvetica Neue", Arial, sans-serif;
+        --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+        /* Recreates the Figma noise texture: fine blue grain over the off-white page */
+        --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.15 0 0 0 0 0.41 0 0 0 0 1 0 0 0 1.1 -0.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --duration: 220ms;
+
+        /* Custom cursor: arrow with a white fill and blue outline */
+        --cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2230%22%20height%3D%2235%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M2%202%20L2%2020.5%20L6.6%2016.3%20L9.7%2023.4%20L13%2022%20L9.9%2015%20L16.2%2015%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 3 3;
+      }
+
+      /* Cursor size follows screen size: 24px small, 30px default, 36px / 44px on big screens */
+      @media (max-width: 1024px) {
+        :root {
+          --cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2228%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M2%202%20L2%2020.5%20L6.6%2016.3%20L9.7%2023.4%20L13%2022%20L9.9%2015%20L16.2%2015%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 2 2;
+        }
+      }
+
+      @media (min-width: 1600px) {
+        :root {
+          --cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2236%22%20height%3D%2242%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M2%202%20L2%2020.5%20L6.6%2016.3%20L9.7%2023.4%20L13%2022%20L9.9%2015%20L16.2%2015%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 4 4;
+        }
+      }
+
+      @media (min-width: 2200px) {
+        :root {
+          --cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2244%22%20height%3D%2251%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M2%202%20L2%2020.5%20L6.6%2016.3%20L9.7%2023.4%20L13%2022%20L9.9%2015%20L16.2%2015%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 5 5;
+        }
+      }
+
+      /* =========================================================
+         BASE
+         ========================================================= */
+
       *,
       *::before,
       *::after {
@@ -35,19 +105,31 @@
 
       html {
         -webkit-text-size-adjust: 100%;
-        scroll-behavior: smooth;
       }
 
       body {
         margin: 0;
-        min-height: 100vh;
         color: var(--color-primary);
         font-family: var(--font-mono);
         background-color: var(--color-white);
-        /* Recreates the Figma noise texture: fine blue grain over the off-white page. */
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.15 0 0 0 0 0.41 0 0 0 0 1 0 0 0 1.1 -0.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        background-image: var(--noise);
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* Custom cursor everywhere (mouse/trackpad only) */
+      @media (hover: hover) and (pointer: fine) {
+        html,
+        html * {
+          cursor: var(--cursor), auto;
+        }
+
+        html a,
+        html a *,
+        html button,
+        html button * {
+          cursor: var(--cursor), pointer;
+        }
       }
 
       img,
@@ -67,12 +149,10 @@
         background: none;
         border: 0;
         padding: 0;
-        cursor: pointer;
       }
 
       h1,
       h2,
-      h3,
       p {
         margin: 0;
         font-weight: 400;
@@ -103,557 +183,22 @@
       }
 
       .skip-link {
-        position: absolute;
-        left: calc(16 * var(--u));
-        top: calc(-60 * var(--u));
+        position: fixed;
+        left: 16px;
+        top: -60px;
         z-index: 100;
-        padding: calc(8 * var(--u)) calc(12 * var(--u));
-        font-size: var(--text-body);
+        padding: 8px 12px;
+        font-size: 14px;
         color: var(--color-white);
         background: var(--color-primary);
         transition: top var(--duration) var(--ease);
       }
 
       .skip-link:focus {
-        top: calc(16 * var(--u));
+        top: 16px;
       }
 
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-
-        *,
-        *::before,
-        *::after {
-          transition-duration: 0.01ms !important;
-          animation-duration: 0.01ms !important;
-        }
-      }
-
-      /*
-       * Design tokens taken from the Figma file "another-portfolio-redesign" (home frame).
-       * Change a color here and it updates everywhere.
-       */
-
-      @font-face {
-        font-family: "Coolvetica";
-        /* Drop your licensed Coolvetica file into assets/fonts/ with this name. */
-        src:
-          url("assets/fonts/coolvetica.woff2") format("woff2"),
-          url("assets/fonts/coolvetica.otf") format("opentype"),
-          url("assets/fonts/coolvetica.ttf") format("truetype");
-        font-weight: 400;
-        font-style: normal;
-        font-display: swap;
-      }
-
-      :root {
-        /* ---------- Scaling unit ----------
-           Every size on the page is written as "N * var(--u)", where N is the
-           size in the Figma desktop frame (1280px wide). --u grows and shrinks
-           with the browser width, so text, icons, images and spacing all scale
-           together. The clamp() keeps it from getting too small or too big. */
-        --u: clamp(0.5px, calc(100vw / 1280), 1.35px);
-
-        /* Colors (Figma styles) */
-        --color-white: #fafbff; /* "white" */
-        --color-primary: #2668ff; /* "Primary Blue" */
-        --color-secondary: #78abff; /* "Secondary Blue" (footer band) */
-        --color-text-soft: #1f5ef0; /* intro + project labels. Figma uses #466dff; darkened for 4.5:1 contrast */
-        --color-footer-text: var(--color-white); /* footer text, design-system white */
-        --color-footer-focus: #12307a; /* navy keyboard focus ring in the footer, so it stays visible */
-
-        /* Type */
-        --font-display: "Coolvetica", "Helvetica Neue", Arial, sans-serif;
-        --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-
-        --text-display: max(36px, calc(50 * var(--u))); /* [natalie] */
-        --text-h1: max(26px, calc(32 * var(--u))); /* nav + footer links, Coolvetica 32/32 */
-        --text-h3: max(14px, calc(16 * var(--u))); /* intro paragraph, Space Mono 16 */
-        --text-body: max(14px, calc(14 * var(--u))); /* labels, Space Mono 14 */
-        --text-small: max(12px, calc(12 * var(--u))); /* card descriptions, Space Mono 12 */
-
-        /* Layout (desktop frame is 1280 wide) */
-        --page-max: calc(1280 * var(--u));
-        --sidebar-left: calc(34 * var(--u));
-        --sidebar-top: calc(88 * var(--u));
-        --content-left: calc(260 * var(--u));
-        --content-right: calc(33 * var(--u));
-        --content-top: calc(82 * var(--u));
-        --section-gap: calc(30 * var(--u));
-        --column-gap: calc(21.78 * var(--u));
-        --card-stack-gap: calc(24 * var(--u));
-
-        --ease: cubic-bezier(0.22, 1, 0.36, 1);
-        --duration: 220ms;
-      }
-
-      @media (max-width: 1099px) {
-        :root {
-          --content-left: calc(45.51 * var(--u));
-          --content-right: calc(45.51 * var(--u));
-          --content-top: calc(45.51 * var(--u));
-        }
-      }
-
-      @media (max-width: 699px) {
-        :root {
-          /* On phones the sizes below are based on a 390px-wide screen. */
-          --u: clamp(0.82px, calc(100vw / 390), 1.25px);
-          --content-left: calc(20 * var(--u));
-          --content-right: calc(20 * var(--u));
-          --content-top: calc(24 * var(--u));
-          --text-display: max(34px, calc(40 * var(--u)));
-          --text-h1: max(24px, calc(28 * var(--u)));
-          --text-h3: max(14px, calc(14 * var(--u)));
-          --card-stack-gap: calc(28 * var(--u));
-        }
-      }
-
-      /* =========================================================
-         PAGE LAYOUT + INTRO
-         ========================================================= */
-
-      /* Desktop: 1280 frame, sidebar column (260) + content column */
-      .page {
-        display: grid;
-        grid-template-columns: var(--content-left) minmax(0, 1fr);
-        max-width: var(--page-max);
-        margin: 0 auto;
-      }
-
-      .main {
-        display: flex;
-        flex-direction: column;
-        gap: var(--section-gap);
-        min-width: 0;
-        padding: var(--content-top) var(--content-right) calc(70 * var(--u)) 0;
-        outline: none;
-      }
-
-      @media (max-width: 1099px) {
-        .page {
-          display: block;
-        }
-
-        .main {
-          padding-left: var(--content-left);
-          padding-bottom: calc(56.89 * var(--u));
-        }
-      }
-
-      @media (max-width: 699px) {
-        .main {
-          padding-bottom: calc(40 * var(--u));
-        }
-      }
-
-      /* Figma "Frame 315955": [natalie] Coolvetica 50 + Space Mono 16, calc(10 * var(--u)) gap */
-      .intro {
-        display: flex;
-        flex-direction: column;
-        gap: calc(10 * var(--u));
-        color: var(--color-text-soft);
-      }
-
-      .title {
-        font-family: var(--font-display);
-        font-size: var(--text-display);
-        line-height: normal;
-      }
-
-      .text {
-        font-family: var(--font-mono);
-        font-size: var(--text-h3);
-        line-height: normal;
-      }
-
-      /* =========================================================
-         SIDEBAR: avatar, hiring bubble, menu
-         ========================================================= */
-
-      /* Desktop: fixed column on the left (Figma x=34, y=88). */
-      .sidebar {
-        position: sticky;
-        top: var(--sidebar-top);
-        align-self: start;
-        display: flex;
-        flex-direction: column;
-        gap: calc(50 * var(--u));
-        padding-left: var(--sidebar-left);
-        width: var(--content-left);
-        z-index: 10;
-      }
-
-      /* ---------- Avatar + "hiring?" bubble ---------- */
-
-      .avatar-link {
-        position: relative;
-        display: block;
-        width: calc(160 * var(--u));
-        height: calc(179 * var(--u));
-      }
-
-      .avatar {
-        position: relative;
-        display: block;
-        width: calc(160.25 * var(--u));
-        height: calc(179 * var(--u));
-      }
-
-      .avatar img {
-        position: absolute;
-        /* SVG has a small stroke overflow: Figma inset -0.75% / -0.84% */
-        left: -0.84%;
-        top: -0.75%;
-        width: 101.68%;
-        height: 101.5%;
-        max-width: none;
-        transition: opacity var(--duration) var(--ease);
-      }
-
-      .avatar-hover {
-        opacity: 0;
-      }
-
-      .bubble {
-        --bubble-u: max(var(--u), 0.9px);
-        position: absolute;
-        left: calc(175 * var(--u));
-        top: calc(53 * var(--u));
-        width: calc(174 * var(--bubble-u));
-        height: calc(51 * var(--bubble-u));
-        opacity: 0;
-        transform: translateX(calc(-6 * var(--bubble-u)));
-        transition:
-          opacity var(--duration) var(--ease),
-          transform var(--duration) var(--ease);
-        pointer-events: none;
-      }
-
-      .bubble-shape {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: calc(173 * var(--bubble-u));
-        height: calc(51 * var(--bubble-u));
-        max-width: none;
-      }
-
-      .bubble-text {
-        position: absolute;
-        left: calc(25 * var(--bubble-u));
-        top: calc(9 * var(--bubble-u));
-        display: flex;
-        flex-direction: column;
-        white-space: nowrap;
-        color: var(--color-primary);
-        font-family: var(--font-mono);
-        font-size: calc(10 * var(--bubble-u));
-        line-height: normal;
-      }
-
-      .bubble-text strong {
-        font-size: calc(12 * var(--bubble-u));
-        font-weight: 700;
-      }
-
-      .avatar-link:hover .avatar-default,
-      .avatar-link:focus-visible .avatar-default {
-        opacity: 0;
-      }
-
-      .avatar-link:hover .avatar-hover,
-      .avatar-link:focus-visible .avatar-hover {
-        opacity: 1;
-      }
-
-      .avatar-link:hover .bubble,
-      .avatar-link:focus-visible .bubble {
-        opacity: 1;
-        transform: none;
-      }
-
-      /* ---------- Menu ---------- */
-
-      .menu {
-        display: flex;
-        flex-direction: column;
-        gap: calc(10 * var(--u));
-      }
-
-      .menu-item {
-        display: flex;
-        align-items: center;
-        gap: calc(5 * var(--u));
-        min-height: max(44px, calc(44 * var(--u)));
-        font-family: var(--font-display);
-        font-size: var(--text-h1);
-        line-height: calc(32 * var(--u));
-        color: var(--color-primary);
-      }
-
-      .star {
-        display: grid;
-        place-items: center;
-        flex: none;
-        width: calc(19 * var(--u));
-        height: calc(19 * var(--u));
-        opacity: 0;
-        transform: scale(0.6);
-        transition:
-          opacity var(--duration) var(--ease),
-          transform var(--duration) var(--ease);
-      }
-
-      .active .star {
-        opacity: 1;
-        transform: none;
-      }
-
-      /* Figma hover variant: underline (10% thickness, from-font position) */
-      .menu-label {
-        text-decoration-line: underline;
-        text-decoration-thickness: 10%;
-        text-underline-position: from-font;
-        text-decoration-color: transparent;
-        transition: text-decoration-color var(--duration) var(--ease);
-      }
-
-      a.menu-item:hover .menu-label,
-      a.menu-item:focus-visible .menu-label {
-        text-decoration-color: currentColor;
-      }
-
-      /* ---------- Tablet & mobile: compact header across the top ---------- */
-
-      @media (max-width: 1099px) {
-        .sidebar {
-          position: static;
-          width: auto;
-          flex-direction: row;
-          align-items: flex-end;
-          justify-content: space-between;
-          gap: calc(34.13 * var(--u));
-          padding: calc(45.51 * var(--u)) var(--content-right) 0 var(--content-left);
-        }
-
-        .avatar-link,
-        .avatar {
-          width: calc(136.53 * var(--u));
-          height: calc(152.18 * var(--u));
-        }
-
-        .bubble {
-          left: calc(147.91 * var(--u));
-          top: calc(36.98 * var(--u));
-        }
-
-        .menu {
-          flex-direction: row;
-          gap: calc(34.13 * var(--u));
-        }
-      }
-
-      @media (max-width: 699px) {
-        .sidebar {
-          flex-direction: column;
-          align-items: flex-start;
-          gap: calc(20 * var(--u));
-          padding-top: calc(24 * var(--u));
-        }
-
-        .avatar-link,
-        .avatar {
-          width: calc(80 * var(--u));
-          height: calc(89 * var(--u));
-        }
-
-        .bubble {
-          left: calc(88 * var(--u));
-          top: calc(18 * var(--u));
-        }
-
-        .menu {
-          flex-wrap: wrap;
-          gap: calc(4 * var(--u)) calc(18 * var(--u));
-        }
-
-        .menu-item {
-          font-size: max(24px, calc(26 * var(--u)));
-        }
-
-        .star {
-          width: calc(14 * var(--u));
-        }
-      }
-
-      /* Touch screens have no hover, so show the bubble on tap/focus only. */
-      @media (hover: none) and (pointer: coarse) {
-        .avatar-link:hover .bubble {
-          opacity: 0;
-        }
-      }
-
-      /* =========================================================
-         PROJECT CARDS
-         ========================================================= */
-
-      /* Figma "Frame 86": two calc(482.8 * var(--u)) columns, calc(21.8 * var(--u)) apart */
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: var(--column-gap);
-        max-width: calc(987.42 * var(--u));
-      }
-
-      .column {
-        display: flex;
-        flex-direction: column;
-        gap: var(--card-stack-gap);
-      }
-
-      /* Tablet and phone: let the grid use the full width */
-      @media (max-width: 1099px) {
-        .grid {
-          max-width: none;
-        }
-      }
-
-      /* Mobile: single column, cards in number order (01, 02, 03, 04) */
-      @media (max-width: 699px) {
-        .grid {
-          display: flex;
-          flex-direction: column;
-          gap: var(--card-stack-gap);
-        }
-
-        .column {
-          display: contents;
-        }
-      }
-
-      .item {
-        display: flex;
-        flex-direction: column;
-        gap: calc(6 * var(--u));
-      }
-
-      /* "01 tennessee caregiver coalition": Space Mono 14 */
-      .label {
-        font-family: var(--font-mono);
-        font-size: var(--text-body);
-        line-height: normal;
-        color: var(--color-text-soft);
-      }
-
-      .card {
-        position: relative;
-        display: block;
-        overflow: hidden;
-        background: var(--color-primary);
-      }
-
-      .item[data-size="tall"] .card {
-        aspect-ratio: 482.82 / 543.17;
-      }
-
-      .item[data-size="short"] .card {
-        aspect-ratio: 482.69 / 427.04;
-      }
-
-      .image {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      .overlay {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: calc(16 * var(--u));
-        padding: calc(20 * var(--u));
-        background: var(--color-primary);
-        border: calc(4.25 * var(--u)) solid var(--color-primary);
-        color: var(--color-white);
-        font-family: var(--font-mono);
-        font-size: var(--text-small);
-        line-height: normal;
-        opacity: 0;
-        transition: opacity var(--duration) var(--ease);
-      }
-
-      .description {
-        max-width: 44ch;
-      }
-
-      .tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: calc(4 * var(--u)) calc(10 * var(--u));
-      }
-
-      .card:hover .overlay {
-        opacity: 1;
-      }
-
-      /* On touch screens there is no hover: show the summary under the image instead. */
-      @media (hover: none) and (pointer: coarse) {
-        .card {
-          display: flex;
-          flex-direction: column;
-        }
-
-        .item[data-size] .card {
-          aspect-ratio: auto;
-        }
-
-        .item[data-size="tall"] .image {
-          aspect-ratio: 482.82 / 543.17;
-        }
-
-        .item[data-size="short"] .image {
-          aspect-ratio: 482.69 / 427.04;
-        }
-
-        .overlay {
-          position: static;
-          opacity: 1;
-          border: 0;
-        }
-      }
-
-      /* =========================================================
-         FOOTER
-         ========================================================= */
-
-      /* Figma "footer": calc(179 * var(--u)) light-blue band, big face peeking in, links bottom-right */
-      .footer {
-        position: relative;
-        height: calc(179 * var(--u));
-        overflow: hidden;
-        background: var(--color-secondary);
-        color: var(--color-footer-text);
-        /* Band runs to the right edge of the page, like the Figma frame */
-        margin-right: calc(var(--content-right) * -1);
-      }
-
-      .face {
-        position: absolute;
-        left: calc(169 * var(--u));
-        top: calc(-138 * var(--u));
-        /* 390.6 × 436.3 frame + stroke overflow (inset -0.75% / -0.84%) */
-        width: calc(397.15 * var(--u));
-        height: calc(442.84 * var(--u));
-        max-width: none;
-        margin: calc(-3.27 * var(--u)) 0 0 calc(-3.28 * var(--u));
-        pointer-events: none;
-      }
-
+      /* Hover underline (10% thickness, fades in) used on nav + footer links */
       .underline {
         text-decoration-line: underline;
         text-decoration-thickness: 10%;
@@ -662,279 +207,2236 @@
         transition: text-decoration-color var(--duration) var(--ease);
       }
 
-      .back-to-top,
-      .link {
-        position: relative;
-        z-index: 1;
+      a:hover .underline,
+      a:focus-visible .underline,
+      button:hover .underline,
+      button:focus-visible .underline {
+        text-decoration-color: currentColor;
       }
 
-      .back-to-top:hover .underline,
-      .back-to-top:focus-visible .underline,
-      .link:hover .underline,
-      .link:focus-visible .underline {
-        text-decoration-color: currentColor;
+      /* =========================================================
+         INTRO: falling name
+         Exactly one screen tall with a 2px blue floor line. The
+         pieces are your Figma vectors (assets/intro). The script at
+         the bottom drops them with gravity, then scrolls to #home.
+         Scroll back up to drag them around.
+         ========================================================= */
+
+      .intro {
+        position: relative;
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+        border-bottom: 2px solid var(--color-primary);
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      .piece {
+        position: absolute;
+        left: 0;
+        top: 0;
+        visibility: hidden;
+        transform-origin: 50% 50%;
+        touch-action: none;
+        will-change: transform;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        html .piece,
+        html .piece * {
+          cursor: grab;
+        }
+
+        html .piece.is-held,
+        html .piece.is-held * {
+          cursor: grabbing;
+        }
+      }
+
+      .piece img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        overflow: visible;
+        pointer-events: none;
+        -webkit-user-drag: none;
+      }
+
+      /* open mouth shows when the speech bubble lands on the icon */
+      .piece .mouth-open {
+        opacity: 0;
+      }
+
+      /* =========================================================
+         HOME: desktop layout (sidebar + project rows)
+         ========================================================= */
+
+      .home {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .layout {
+        flex: 1 0 auto;
+        display: flex;
+        align-items: flex-start;
+        gap: calc(40 * var(--u));
+        padding: calc(30 * var(--u)) calc(30 * var(--u)) calc(48 * var(--u));
+      }
+
+      /* ---------- Sidebar: avatar + train-line nav ---------- */
+
+      .sidebar {
+        flex: 0 0 calc(170 * var(--u));
+        position: sticky;
+        top: calc(30 * var(--u));
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        gap: calc(16 * var(--u));
+      }
+
+      /* Avatar: smiles and shows the "hiring?" bubble on hover */
+      .avatar-link {
+        position: relative;
+        display: block;
+        width: calc(88 * var(--u));
+        height: calc(98 * var(--u));
+        margin-top: calc(24 * var(--u));
+      }
+
+      .avatar-link > img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transition: opacity var(--duration);
+      }
+
+      .avatar-hover,
+      .bubble {
+        opacity: 0;
+        transition: opacity var(--duration);
+      }
+
+      .avatar-link:hover .avatar-hover,
+      .avatar-link:focus-visible .avatar-hover,
+      .avatar-link:hover .bubble,
+      .avatar-link:focus-visible .bubble {
+        opacity: 1;
+      }
+
+      .avatar-link:hover .avatar-default,
+      .avatar-link:focus-visible .avatar-default {
+        opacity: 0;
+      }
+
+      .bubble {
+        position: absolute;
+        left: calc(98 * var(--u));
+        top: calc(20 * var(--u));
+        z-index: 2;
+        width: calc(174 * var(--u));
+        height: calc(51 * var(--u));
+        transform: scale(0.85);
+        transform-origin: 0 0;
+        pointer-events: none;
+      }
+
+      .bubble img {
+        position: absolute;
+        inset: 0;
+        width: calc(173 * var(--u));
+        height: calc(51 * var(--u));
+        max-width: none;
+      }
+
+      .bubble-text {
+        position: absolute;
+        left: calc(25 * var(--u));
+        top: calc(9 * var(--u));
+        display: flex;
+        flex-direction: column;
+        white-space: nowrap;
+        font-size: calc(10 * var(--u));
+      }
+
+      .bubble-text strong {
+        font-size: calc(12 * var(--u));
+      }
+
+      /* Train-line nav: thin track, hollow stops, star = current page */
+      .train {
+        position: relative;
+      }
+
+      .track {
+        position: absolute;
+        left: calc(4.5 * var(--u));
+        top: calc(12 * var(--u));
+        bottom: calc(12 * var(--u));
+        width: 1px;
+        background: var(--color-secondary);
+      }
+
+      .train ul {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: calc(6 * var(--u));
+        font-size: max(12px, calc(14 * var(--u)));
+        line-height: calc(18 * var(--u));
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: calc(8 * var(--u));
+        min-height: max(24px, calc(24 * var(--u))); /* 24px minimum tap/click target */
+      }
+
+      .stop {
+        flex: none;
+        position: relative;
+        z-index: 1;
+        width: calc(7 * var(--u));
+        height: calc(7 * var(--u));
+        margin: 0 calc(1.5 * var(--u));
+        border: 1px solid var(--color-primary);
+        border-radius: 50%;
+        background: var(--color-white);
+        transition: transform var(--duration);
+      }
+
+      a.nav-item:hover .stop,
+      a.nav-item:focus-visible .stop {
+        transform: scale(1.3);
+      }
+
+      .here {
+        flex: none;
+        position: relative;
+        z-index: 1;
+        width: calc(10 * var(--u));
+        height: calc(10 * var(--u));
+      }
+
+      .nav-arrow {
+        flex: none;
+        width: calc(9 * var(--u));
+        height: calc(9 * var(--u));
+        margin-left: calc(4 * var(--u));
+      }
+
+      /* ---------- Main column ---------- */
+
+      .main {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: calc(32 * var(--u));
+        outline: none;
+      }
+
+      .title {
+        font-family: var(--font-display);
+        font-size: max(32px, calc(50 * var(--u)));
+        line-height: 1.2;
+      }
+
+      .lead {
+        font-size: max(14px, calc(16 * var(--u)));
+        line-height: 1.5;
+      }
+
+      /* ---------- Project rows: text left, image right ---------- */
+
+      .project {
+        display: grid;
+        grid-template-columns: minmax(0, 415fr) minmax(0, 551fr);
+        gap: calc(32 * var(--u)) calc(44 * var(--u));
+        padding: calc(24 * var(--u)) 0;
+        border-top: 1px solid var(--color-secondary);
+      }
+
+      .project-text {
+        display: flex;
+        flex-direction: column;
+        gap: calc(12 * var(--u));
+      }
+
+      .project-title {
+        font-family: var(--font-display);
+        font-size: max(20px, calc(26 * var(--u)));
+        line-height: 1.1;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: calc(6 * var(--u));
+        font-size: max(11px, calc(11 * var(--u)));
+        color: var(--color-text-soft);
+      }
+
+      .tags span {
+        border: 1px solid var(--color-primary);
+        padding: calc(2 * var(--u)) calc(8 * var(--u));
+      }
+
+      .project-desc {
+        margin-top: auto;
+        font-size: max(12px, calc(12 * var(--u)));
+        line-height: 1.6;
+        color: var(--color-text-soft);
+      }
+
+      /* Image zooms in slightly on hover.
+         When a case study page exists, change the <div class="project-image">
+         into <a class="project-image" href="tcc.html">. */
+      .project-image {
+        position: relative;
+        display: block;
+        aspect-ratio: 551 / 275;
+        overflow: hidden;
+        background: var(--color-primary);
+      }
+
+      .project-image img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 400ms var(--ease);
+      }
+
+      .project-image:not(.gauge):not(.tcc):not(.trustfall):not(.app28):hover img {
+        transform: scale(1.03);
+      }
+
+      /* ---------- tcc card: dashboard demo video on hover ----------
+         At rest the blue dashboard is zoomed in (Figma frame 1). On hover it
+         zooms out (frame 2) and the color video loops until you move away. */
+      .t-box {
+        position: absolute;
+        left: 15.79%;
+        top: 26.18%;
+        width: 103.36%;
+        aspect-ratio: 569.5 / 405;
+        border-radius: 2.29% / 3.22%;
+        overflow: hidden;
+        background: var(--color-white);
+        transition: left 0.3s cubic-bezier(0, 0, 0.58, 1), top 0.3s cubic-bezier(0, 0, 0.58, 1), width 0.3s cubic-bezier(0, 0, 0.58, 1);
+      }
+
+      .project-image.tcc .t-box img,
+      .t-box video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        display: block;
+        object-fit: cover;
+        transform: none;
+      }
+
+      .t-box video {
+        opacity: 0;
+        transition: opacity 0.3s cubic-bezier(0, 0, 0.58, 1);
+      }
+
+      .tcc.is-playing .t-box {
+        left: 18.15%;
+        top: 3.27%;
+        width: 65.59%;
+      }
+
+      .tcc.is-playing .t-box video {
+        opacity: 1;
+      }
+
+      /* ---------- 28ish card: phone shrinks into the demo video (same format as gauge) ----------
+         The cover is taller than the card, so the card crops it. On hover it
+         scales down to exactly where the phone sits in the video, then the
+         video fades in on top. */
+      .app28 {
+        container-type: inline-size;
+      }
+
+      .project-image.app28 .e-cover {
+        position: absolute;
+        inset: auto;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: auto;
+        max-width: none;
+        transform-origin: 50% -2.642%;
+        transition: transform 0.3s cubic-bezier(0, 0, 0.58, 1);
+      }
+
+      .project-image.app28 .e-video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 0.15s linear;
+      }
+
+      .app28.is-playing .e-cover {
+        transform: scale(0.4896);
+      }
+
+      .project-image.app28.is-playing .e-video {
+        opacity: 1;
+        transition: opacity 0.2s linear 0.28s;
+      }
+
+      /* captions: one at a time, switched by the script as the video plays */
+      .e-text {
+        position: absolute;
+        top: 50%;
+        width: 26%;
+        font-family: var(--font-display);
+        font-size: 5cqw;
+        line-height: 1.05;
+        color: var(--color-white);
+        text-align: center;
+        opacity: 0;
+        transform: translateY(-30%);
+        transition: opacity 0.3s cubic-bezier(0, 0, 0.58, 1), transform 0.3s cubic-bezier(0, 0, 0.58, 1);
+      }
+
+      .e-left {
+        left: 3%;
+      }
+
+      .e-right {
+        right: 3%;
+      }
+
+      .app28.is-playing.cap-1 .e-cap-1,
+      .app28.is-playing.cap-2 .e-cap-2,
+      .app28.is-playing.cap-3 .e-cap-3,
+      .app28.is-playing.cap-4 .e-cap-4,
+      .app28.is-playing.cap-5 .e-cap-5 {
+        opacity: 1;
+        transform: translateY(-50%);
+      }
+
+      /* ---------- trustfall card: cover fades to the color demo on hover ----------
+         Layers: video (fills the card), color hand on top, blue cover on top of both. */
+      .project-image.trustfall .f-video,
+      .project-image.trustfall .f-cover {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: cover;
+      }
+
+      .project-image.trustfall .f-hand {
+        position: absolute;
+        left: 0;
+        top: 80.9%;
+        width: 55%;
+        height: auto;
+        max-width: none;
+      }
+
+      .trustfall .f-video,
+      .trustfall .f-hand {
+        opacity: 0;
+        transition: opacity 0.3s cubic-bezier(0, 0, 0.58, 1);
+      }
+
+      .trustfall .f-cover {
+        opacity: 1;
+        transition: opacity 0.3s cubic-bezier(0, 0, 0.58, 1);
+      }
+
+      .trustfall.is-playing .f-video,
+      .trustfall.is-playing .f-hand {
+        opacity: 1;
+      }
+
+      .trustfall.is-playing .f-cover {
+        opacity: 0;
+      }
+
+      /* ---------- gauge card: plays the app demo video on hover ----------
+         The phone shrinks, the video fades in over the cover image, and the
+         captions slide in at set times in the video (see the GAUGE script).
+         Sizes are % of the card and the text uses cqw (card width), so it all
+         scales with the card. */
+      .gauge {
+        container-type: inline-size;
+      }
+
+      .g-box {
+        position: absolute;
+        left: 25.41%;
+        top: 7.27%;
+        width: 49%;
+        aspect-ratio: 556 / 1084;
+        transition: left 0.3s cubic-bezier(0, 0, 0.58, 1), top 0.3s cubic-bezier(0, 0, 0.58, 1), width 0.3s cubic-bezier(0, 0, 0.58, 1);
+      }
+
+      .project-image.gauge .g-box img,
+      .g-box video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        display: block;
+        object-fit: cover;
+        transform: none;
+      }
+
+      .g-video {
+        opacity: 0;
+        /* clip the video to the phone's outline so no blue box shows around it */
+        clip-path: inset(1.23% 3.35% 1.47% 2.87% round 14.4% / 7.4%);
+        transition: opacity 0.3s cubic-bezier(0, 0, 0.58, 1);
+      }
+
+      .gauge.is-playing .g-box {
+        left: 37.93%;
+        top: 1.45%;
+        width: 25.23%;
+      }
+
+      .gauge.is-playing .g-video {
+        opacity: 1;
+      }
+
+      .g-text {
+        position: absolute;
+        font-family: var(--font-display);
+        font-size: 5.808cqw;
+        line-height: 1;
+        color: var(--color-white);
+        text-align: center;
+        white-space: nowrap;
+        transition: left 0.3s cubic-bezier(0, 0, 0.58, 1), top 0.3s cubic-bezier(0, 0, 0.58, 1), opacity 0.3s cubic-bezier(0, 0, 0.58, 1);
+      }
+
+      .g-swipe {
+        left: -30%;
+        top: 60.73%;
+      }
+
+      .g-slide {
+        left: 7.44%;
+        top: 102.55%;
+      }
+
+      .g-stand {
+        left: 73.87%;
+        top: 25.82%;
+        width: 15.97%;
+        white-space: normal;
+        opacity: 0;
+      }
+
+      /* caption steps, switched on by the script as the video plays */
+      .gauge.step-1 .g-swipe {
+        left: 9.98%;
+        top: 57.09%;
+      }
+
+      .gauge.step-1 .g-slide {
+        left: 9.98%;
+        top: 101.45%;
+      }
+
+      .gauge.step-2 .g-slide {
+        left: 9.98%;
+        top: 70.91%;
+      }
+
+      .gauge.step-3 .g-stand {
+        opacity: 1;
+      }
+
+      /* =========================================================
+         FOOTER
+         ========================================================= */
+
+      .footer {
+        position: relative;
+        height: calc(179 * var(--u));
+        overflow: hidden;
+        background: var(--color-secondary);
+        color: var(--color-white);
+        font-size: max(12px, calc(12 * var(--u)));
+      }
+
+      .face {
+        position: absolute;
+        left: calc(202 * var(--u));
+        top: calc(-224 * var(--u));
+        width: calc(542.4 * var(--u));
+        height: calc(572 * var(--u));
+        max-width: none;
+        pointer-events: none;
       }
 
       .back-to-top {
         position: absolute;
-        top: calc(23 * var(--u));
-        right: calc(56 * var(--u));
+        top: calc(30 * var(--u));
+        right: calc(30 * var(--u));
         display: flex;
         align-items: center;
         gap: calc(5 * var(--u));
-        font-family: var(--font-mono);
-        font-size: var(--text-body);
-        line-height: normal;
-        white-space: pre;
+        min-height: 24px;
+      }
+
+      .back-to-top img {
+        width: calc(7 * var(--u));
+        height: calc(8 * var(--u));
+      }
+
+      /* Bottom row: copyright on the left, links on the right, always sharing
+         one baseline. Gaps and text only shrink when the row runs out of space. */
+      .footer-row {
+        position: absolute;
+        left: calc(30 * var(--u));
+        right: calc(30 * var(--u));
+        bottom: calc(30 * var(--u));
+        container-type: inline-size;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: clamp(8px, 3cqw, 24px);
       }
 
       .copyright {
-        position: absolute;
-        left: calc(29 * var(--u));
-        top: calc(141 * var(--u));
-        z-index: 1;
-        font-family: var(--font-mono);
-        font-size: var(--text-body);
-        line-height: normal;
-      }
-
-      .links {
-        position: absolute;
-        top: calc(124 * var(--u));
-        right: calc(56 * var(--u));
-        z-index: 1;
-        display: flex;
-        gap: calc(20 * var(--u));
-      }
-
-      .link {
-        display: flex;
-        align-items: flex-start;
-        height: calc(38 * var(--u));
-        font-family: var(--font-display);
-        font-size: var(--text-h1);
-        line-height: calc(32 * var(--u));
+        font-size: clamp(10px, 3.4cqw, 12px);
         white-space: nowrap;
       }
 
-      .arrow {
-        width: calc(16 * var(--u));
-        height: calc(16 * var(--u));
-        margin: calc(15 * var(--u)) 0 0 calc(5 * var(--u));
+      .links {
+        display: flex;
+        align-items: baseline;
+        gap: clamp(8px, 3cqw, 14px);
+        font-family: var(--font-display);
+        font-size: clamp(12px, calc((100cqw - 130px) / 10.5), max(22px, calc(32 * var(--u))));
+        line-height: 1;
+        white-space: nowrap;
+      }
+
+      .links a {
+        display: inline-flex;
+        align-items: flex-start;
+        padding-top: 6px; /* bigger click target without moving the baseline */
+      }
+
+      .links .arrow {
+        width: 0.5em;
+        height: 0.5em;
+        margin: 0.4em 0 0 0.15em;
       }
 
       .footer :focus-visible {
         outline-color: var(--color-footer-focus);
       }
 
-      /* Tablet: slide the face left so the links have room */
-      @media (max-width: 1099px) {
-        .footer {
-          /* keep the footer band from getting too short on tablets */
-          --u: clamp(0.8px, calc(100vw / 1100), 1px);
-        }
+      /* =========================================================
+         SPARKLES: slow star trail behind the cursor + click burst
+         ========================================================= */
 
-        .face {
-          left: calc(-85.33 * var(--u));
+      .sparkles {
+        position: absolute;
+        inset: 0;
+        z-index: 50;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .spark {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        margin: -4px 0 0 -4px;
+        opacity: 0;
+        animation: twinkle 1300ms ease-out forwards;
+      }
+
+      @keyframes twinkle {
+        0% {
+          opacity: 0.6;
+          transform: translate(6px, 8px) scale(1) rotate(0);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(6px, 18px) scale(0.3) rotate(60deg);
         }
       }
 
-      /* Mobile: links stacked on the left, smaller face peeking in from the right */
-      @media (max-width: 699px) {
+      .flare {
+        position: absolute;
+        width: 7px;
+        height: 7px;
+        margin: -3.5px 0 0 -3.5px;
+        animation: flare 900ms var(--ease) forwards;
+      }
+
+      @keyframes flare {
+        0% {
+          opacity: 0.75;
+          transform: rotate(var(--a)) translateY(0) scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: rotate(var(--a)) translateY(-24px) scale(0.4);
+        }
+      }
+
+      /* =========================================================
+         MOBILE + SMALL TABLET (860px and below)
+         Sticky top bar with a horizontal train line, image above text.
+         ========================================================= */
+
+      .mobile-bar {
+        display: none;
+      }
+
+      @media (max-width: 860px) {
+        .layout {
+          display: block;
+          padding: 0;
+        }
+
+        .sidebar {
+          display: none;
+        }
+
+        /* Sticky top bar */
+        .mobile-bar {
+          position: sticky;
+          top: 0;
+          z-index: 3;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding: 12px 20px 8px;
+          border-bottom: 1px solid var(--color-secondary);
+          background-color: var(--color-white);
+          background-image: var(--noise);
+        }
+
+        .mobile-avatar {
+          flex: none;
+          width: 32px;
+          height: 36px;
+        }
+
+        .mobile-avatar img {
+          width: 32px;
+          height: 36px;
+        }
+
+        .mobile-bar .train {
+          flex: 1;
+          min-width: 0;
+        }
+
+        .mobile-bar .track {
+          left: 12.5%;
+          right: 12.5%;
+          top: 7px;
+          bottom: auto;
+          width: auto;
+          height: 1px;
+        }
+
+        .mobile-bar .train ul {
+          flex-direction: row;
+          gap: 0;
+          font-size: clamp(12px, 3.2vw, 13px);
+          line-height: 16px;
+        }
+
+        .mobile-bar li {
+          flex: 1 1 0;
+          display: flex;
+          justify-content: center;
+        }
+
+        /* very small phones: items size to their text so labels never touch */
+        @media (max-width: 374px) {
+          .mobile-bar {
+            gap: 10px;
+            padding-left: 14px;
+            padding-right: 14px;
+          }
+
+          .mobile-bar li {
+            flex: 1 1 auto;
+          }
+        }
+
+        .mobile-bar .nav-item {
+          flex-direction: column;
+          gap: 6px;
+          min-height: 44px;
+          padding-top: 2px;
+        }
+
+        .mobile-bar .marker {
+          height: 10px;
+          display: flex;
+          align-items: center;
+        }
+
+        .mobile-bar .stop {
+          width: 7px;
+          height: 7px;
+          margin: 0 1.5px;
+        }
+
+        .mobile-bar .here {
+          width: 10px;
+          height: 10px;
+        }
+
+        .mobile-bar .label {
+          display: flex;
+          align-items: flex-end;
+        }
+
+        .mobile-bar .nav-arrow {
+          width: 8px;
+          height: 8px;
+          margin: 0 0 3px 3px;
+        }
+
+        .main {
+          gap: 20px;
+          padding: 28px 20px 40px;
+        }
+
+        .title {
+          font-size: clamp(32px, 9vw, 40px);
+          line-height: 1.1;
+        }
+
+        .lead {
+          font-size: clamp(15px, 4.1vw, 17px);
+          line-height: 1.6;
+        }
+
+        .project {
+          display: flex;
+          flex-direction: column-reverse;
+          justify-content: flex-end;
+          gap: 10px;
+          padding: 20px 0;
+        }
+
+        .project-text {
+          gap: 10px;
+        }
+
+        .project-title {
+          margin-top: 6px;
+          font-size: clamp(22px, 6.2vw, 26px);
+          line-height: 1.2;
+        }
+
+        .tags {
+          gap: 6px;
+          font-size: 12px;
+          line-height: 18px;
+        }
+
+        .tags span {
+          padding: 2px 8px;
+        }
+
+        .project-desc {
+          margin-top: 0;
+          font-size: clamp(14px, 3.8vw, 16px);
+          line-height: 1.65;
+        }
+
         .footer {
-          --u: clamp(0.82px, calc(100vw / 390), 1.25px);
-          height: calc(240 * var(--u));
+          height: 175px;
+          font-size: 12px;
         }
 
         .face {
-          left: auto;
-          right: calc(-60 * var(--u));
-          top: calc(-30 * var(--u));
-          width: calc(238 * var(--u));
-          height: calc(266 * var(--u));
-          margin: 0;
+          left: -9px;
+          top: -128px;
+          width: 409px;
+          height: 432px;
         }
 
         .back-to-top {
-          left: calc(20 * var(--u));
-          right: auto;
-          top: calc(20 * var(--u));
+          top: -7px;
+          right: 20px; /* same 20px side margin as the page */
+          min-height: 44px;
+          gap: 5px;
+        }
+
+        .back-to-top img {
+          width: 7px;
+          height: 8px;
+        }
+
+        .footer-row {
+          left: 20px; /* same 20px side margins as the page */
+          right: 20px;
+          bottom: 20px;
         }
 
         .links {
-          top: calc(56 * var(--u));
-          left: calc(20 * var(--u));
-          right: auto;
-          flex-direction: column;
-          gap: calc(2 * var(--u));
+          gap: clamp(8px, 3cqw, 20px);
+          font-size: clamp(12px, calc((100cqw - 130px) / 10.5), 18px);
         }
 
-        .copyright {
-          top: auto;
-          bottom: calc(20 * var(--u));
-          left: calc(20 * var(--u));
+        .links a {
+          padding-top: 26px; /* 44px tall tap target, baseline stays put */
+        }
+      }
+
+      /* =========================================================
+         REDUCED MOTION: no sparkles, no zoom, instant transitions
+         ========================================================= */
+
+      @media (prefers-reduced-motion: reduce) {
+        .spark,
+        .flare {
+          display: none;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
         }
       }
     </style>
   </head>
 
   <body>
-    <div class="page">
-      <a class="skip-link" href="#main">skip to content</a>
+    <a class="skip-link" href="#main">skip to content</a>
 
-      <!-- ===================== SIDEBAR ===================== -->
-      <header class="sidebar">
-        <!-- Avatar: smiles and shows the "hiring?" bubble on hover -->
-        <a href="index.html" class="avatar-link" aria-label="natalie kuo, home">
-          <span class="avatar">
-            <img class="avatar-default" src="assets/icons/avatar.svg" alt="" width="160" height="179" />
-            <img class="avatar-hover" src="assets/icons/avatar-hover.svg" alt="" width="160" height="179" />
-          </span>
-          <span class="bubble">
-            <img class="bubble-shape" src="assets/icons/speech-bubble.svg" alt="" width="173" height="51" />
-            <span class="bubble-text">
-              <strong>hiring?</strong>
-              <span>looking for full time!</span>
-            </span>
-          </span>
+    <!-- ===================== INTRO: falling name =====================
+         Click, tap, or press Escape / Enter / Tab to skip. Pieces are draggable afterwards. -->
+    <section class="intro" id="intro" aria-label="intro animation: natalie kuo, hiring? looking for full time! Drag the pieces around. Press escape to skip.">
+      <div class="piece" data-k="natalie" aria-hidden="true">
+        <img src="assets/intro/natalie.svg" alt="" />
+      </div>
+      <div class="piece" data-k="kuo" aria-hidden="true">
+        <img src="assets/intro/kuo.svg" alt="" />
+      </div>
+      <div class="piece" data-k="icon" aria-hidden="true">
+        <img src="assets/intro/icon.svg" alt="" />
+        <img class="mouth-open" src="assets/intro/icon-mouth-open.svg" alt="" />
+      </div>
+      <div class="piece" data-k="speech" aria-hidden="true">
+        <img src="assets/intro/speech.svg" alt="" />
+      </div>
+    </section>
+
+    <!-- ===================== HOME ===================== -->
+    <div class="home" id="home">
+      <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+      <!-- Mobile only: sticky top bar with horizontal train-line nav -->
+      <header class="mobile-bar">
+        <a href="index.html" class="mobile-avatar" aria-label="natalie kuo, home">
+          <img src="assets/icons/avatar.svg" alt="" width="32" height="36" />
         </a>
-
-        <nav aria-label="Main">
-          <ul class="menu">
+        <nav aria-label="Main" class="train">
+          <span class="track" aria-hidden="true"></span>
+          <ul>
             <li>
-              <a href="index.html" aria-current="page" class="menu-item active">
-                <span class="star" aria-hidden="true">
-                  <img src="assets/icons/star-selected.svg" alt="" width="17.5" height="17.5" />
-                </span>
-                <span class="menu-label">work</span>
+              <a href="index.html" aria-current="page" class="nav-item">
+                <span class="marker"><img class="here" src="assets/icons/star-selected.svg" alt="" /></span>
+                <span class="label"><span class="underline">work</span></span>
               </a>
             </li>
-            <!-- about + playground aren't built yet. Change these to <a href="about.html" class="menu-item"> when they are. -->
+            <!-- about + playground aren't built yet. Change these to <a href="about.html" class="nav-item"> when they are. -->
             <li>
-              <span class="menu-item">
-                <span class="star" aria-hidden="true"></span>
-                <span class="menu-label">about</span>
-                <span class="visually-hidden"> (coming soon)</span>
+              <span class="nav-item">
+                <span class="marker"><span class="stop" aria-hidden="true"></span></span>
+                <span class="label"><span class="underline">about</span><span class="visually-hidden"> (coming soon)</span></span>
               </span>
             </li>
             <li>
-              <span class="menu-item">
-                <span class="star" aria-hidden="true"></span>
-                <span class="menu-label">playground</span>
-                <span class="visually-hidden"> (coming soon)</span>
+              <span class="nav-item">
+                <span class="marker"><span class="stop" aria-hidden="true"></span></span>
+                <span class="label"><span class="underline">playground</span><span class="visually-hidden"> (coming soon)</span></span>
               </span>
+            </li>
+            <li>
+              <!-- TODO: add resume.pdf next to this file -->
+              <a href="resume.pdf" target="_blank" rel="noreferrer" class="nav-item">
+                <span class="marker"><span class="stop" aria-hidden="true"></span></span>
+                <span class="label">
+                  <span class="underline">resume</span>
+                  <svg class="nav-arrow" aria-hidden="true" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="square"><path d="M1 8 8 1M2.5 1H8v5.5" /></svg>
+                  <span class="visually-hidden"> (opens in a new tab)</span>
+                </span>
+              </a>
             </li>
           </ul>
         </nav>
       </header>
 
-      <main id="main" tabindex="-1" class="main">
-        <!-- ===================== INTRO ===================== -->
-        <section class="intro" aria-labelledby="intro-title">
-          <h1 id="intro-title" class="title">[natalie]</h1>
-          <p class="text">
+      <div class="layout">
+        <!-- Desktop sidebar: avatar + vertical train-line nav -->
+        <header class="sidebar">
+          <a href="index.html" class="avatar-link" aria-label="natalie kuo, home">
+            <img class="avatar-default" src="assets/icons/avatar.svg" alt="" width="88" height="98" />
+            <img class="avatar-hover" src="assets/icons/avatar-hover.svg" alt="" width="88" height="98" />
+            <span class="bubble">
+              <img src="assets/icons/speech-bubble.svg" alt="" width="173" height="51" />
+              <span class="bubble-text">
+                <strong>hiring?</strong>
+                <span>looking for full time!</span>
+              </span>
+            </span>
+          </a>
+
+          <nav aria-label="Main" class="train">
+            <span class="track" aria-hidden="true"></span>
+            <ul>
+              <li>
+                <a href="index.html" aria-current="page" class="nav-item">
+                  <img class="here" src="assets/icons/star-selected.svg" alt="" />
+                  <span class="underline">work</span>
+                </a>
+              </li>
+              <!-- about + playground aren't built yet. Change these to <a href="about.html" class="nav-item"> when they are. -->
+              <li>
+                <span class="nav-item">
+                  <span class="stop" aria-hidden="true"></span>
+                  <span class="underline">about</span>
+                  <span class="visually-hidden"> (coming soon)</span>
+                </span>
+              </li>
+              <li>
+                <span class="nav-item">
+                  <span class="stop" aria-hidden="true"></span>
+                  <span class="underline">playground</span>
+                  <span class="visually-hidden"> (coming soon)</span>
+                </span>
+              </li>
+              <li>
+                <!-- TODO: add resume.pdf next to this file -->
+                <a href="resume.pdf" target="_blank" rel="noreferrer" class="nav-item">
+                  <span class="stop" aria-hidden="true"></span>
+                  <span class="underline">resume</span>
+                  <svg class="nav-arrow" aria-hidden="true" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="square"><path d="M1 8 8 1M2.5 1H8v5.5" /></svg>
+                  <span class="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </header>
+
+        <main id="main" tabindex="-1" class="main">
+          <h1 class="title">[natalie kuo]</h1>
+          <p class="lead">
             is an atlanta-based ui/ux designer working between people, product, and experience. Focusing on shaping digital experiences through visual and design systems.
           </p>
-        </section>
 
-        <!-- ===================== PROJECTS =====================
-             Two columns on desktop/tablet, one column (in number order) on mobile.
-             Hovering a card shows its summary and tags. -->
-        <section id="work" class="grid" aria-label="selected work">
-          <div class="column">
-            <article class="item" data-size="tall" style="order: 1">
-              <h2 class="label">01 tennessee caregiver coalition</h2>
-              <div class="card">
-                <img class="image" src="assets/projects/tcc.webp" alt="Staff dashboard for the Tennessee Caregiver Coalition web app" loading="eager" decoding="async" />
-                <div class="overlay">
-                  <p class="description">designing a centralized web app for tcc’s volunteer group respite program for their staff, caregivers, and volunteers</p>
-                  <p class="tags"><span>[product designer]</span> <span>[nonprofit]</span></p>
-                </div>
+          <!-- ===================== PROJECTS ===================== -->
+          <section aria-label="selected work">
+            <article class="project">
+              <div class="project-text">
+                <h2 class="project-title">01. tennessee caregiver coalition</h2>
+                <p class="tags"><span>product designer</span><span>nonprofit</span></p>
+                <p class="project-desc">designing a centralized website for tcc’s volunteer group respite program for their staff, caregivers, and volunteers</p>
+              </div>
+              <div class="project-image tcc">
+                <span class="t-box">
+                  <img src="assets/projects/tcc-dash-blue.webp" alt="Staff dashboard for the Tennessee Caregiver Coalition web app" decoding="async" />
+                  <video src="assets/projects/tcc-demo.mp4" muted playsinline loop preload="auto" aria-hidden="true" tabindex="-1"></video>
+                </span>
               </div>
             </article>
 
-            <article class="item" data-size="short" style="order: 3">
-              <h2 class="label">03 gauge</h2>
-              <div class="card">
-                <img class="image" src="assets/projects/gauge.webp" alt="Four phone screens from the Gauge social app showing a debate post" loading="lazy" decoding="async" />
-                <div class="overlay">
-                  <p class="description">got a hot take? spark debates, build communities, and drive meaningful interaction on this hot social media app</p>
-                  <p class="tags"><span>[ui/ux designer]</span> <span>[developer collaboration]</span></p>
-                </div>
+            <article class="project">
+              <div class="project-text">
+                <h2 class="project-title">02. 28ish</h2>
+                <p class="tags"><span>product designer</span><span>developer collaboration</span></p>
+                <p class="project-desc">building a menstrual cycle experience that brings clarity, empowerment, and intuitive insights to users</p>
               </div>
-            </article>
-          </div>
-
-          <div class="column">
-            <article class="item" data-size="short" style="order: 2">
-              <h2 class="label">02 28ish</h2>
-              <div class="card">
-                <img class="image" src="assets/projects/28ish.webp" alt="Phone screens from the 28ish cycle tracking app" loading="eager" decoding="async" />
-                <div class="overlay">
-                  <p class="description">building a menstrual cycle experience that brings clarity, empowerment, and intuitive insights to users</p>
-                  <p class="tags"><span>[product designer]</span> <span>[developer collaboration]</span></p>
-                </div>
+              <div class="project-image app28">
+                <img class="e-cover" src="assets/projects/28ish-cover.webp" alt="28ish app: easy daily check-ins, meaningful insights, PDF export, data deletion and adding friends" decoding="async" />
+                <video class="e-video" src="assets/projects/28ish-demo.mp4" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+                <span class="e-text e-left e-cap-1" aria-hidden="true">easy daily check-in.</span>
+                <span class="e-text e-right e-cap-2" aria-hidden="true">meaningful insights.</span>
+                <span class="e-text e-left e-cap-3" aria-hidden="true">pdf export.</span>
+                <span class="e-text e-right e-cap-4" aria-hidden="true">data deletion.</span>
+                <span class="e-text e-left e-cap-5" aria-hidden="true">add friends!</span>
               </div>
             </article>
 
-            <article class="item" data-size="tall" style="order: 4">
-              <h2 class="label">04 trustfall marketplace</h2>
-              <div class="card">
-                <img class="image" src="assets/projects/trustfall.webp" alt="Holographic marketplace interface projected from a wrist device in Trustfall" loading="lazy" decoding="async" />
-                <div class="overlay">
-                  <p class="description">in this world, the government is corrupted and money is nonexistent. do you think you can gain others trust and build your way up by trading?</p>
-                  <p class="tags"><span>[3d modeling]</span> <span>[product design]</span> <span>[fantasy world]</span></p>
-                </div>
+            <article class="project">
+              <div class="project-text">
+                <h2 class="project-title">03. gauge</h2>
+                <p class="tags"><span>ui/ux designer</span><span>developer collaboration</span></p>
+                <p class="project-desc">got a hot take? spark debates, build communities, and drive meaningful interaction on this hot social media app</p>
+              </div>
+              <div class="project-image gauge">
+                <span class="g-box">
+                  <img src="assets/projects/gauge-phone.webp" alt="Gauge app: swipe yes or no on a hot take, slide up to vote, then see the results" loading="lazy" decoding="async" />
+                  <video class="g-video" src="assets/projects/gauge-demo.mp4" muted playsinline loop preload="auto" aria-hidden="true" tabindex="-1"></video>
+                </span>
+                <span class="g-text g-swipe" aria-hidden="true">swipe.</span>
+                <span class="g-text g-slide" aria-hidden="true">slide up.</span>
+                <span class="g-text g-stand" aria-hidden="true">and see where you stand!</span>
               </div>
             </article>
-          </div>
-        </section>
 
-        <!-- ===================== FOOTER ===================== -->
-        <footer class="footer">
-          <img class="face" src="assets/icons/footer-face.svg" alt="" width="397" height="443" />
+            <article class="project">
+              <div class="project-text">
+                <h2 class="project-title">04. trustfall marketplace</h2>
+                <p class="tags"><span>3d modeling</span><span>product designer</span><span>fantasy world</span></p>
+                <p class="project-desc">in this world, the government is corrupted and money is nonexistent. do you think you can gain others trust and build your way up by trading?</p>
+              </div>
+              <div class="project-image trustfall">
+                <video class="f-video" src="assets/projects/tf-demo.mp4" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+                <img class="f-hand" src="assets/projects/tf-hand.webp" alt="" loading="lazy" decoding="async" />
+                <img class="f-cover" src="assets/projects/tf-cover.webp" alt="Holographic marketplace interface projected from a wrist device in Trustfall" loading="lazy" decoding="async" />
+              </div>
+            </article>
+          </section>
+        </main>
+      </div>
 
-          <button type="button" class="back-to-top" id="back-to-top">
-            <span class="underline">back to top</span>
-            <img src="assets/icons/arrow-up.svg" alt="" width="6.86" height="7.71" />
-          </button>
+      <!-- ===================== FOOTER ===================== -->
+      <footer class="footer">
+        <img class="face" src="assets/icons/footer-face.svg" alt="" width="542" height="572" />
 
+        <button type="button" class="back-to-top" id="back-to-top">
+          <span class="underline">back to top</span>
+          <img src="assets/icons/arrow-up.svg" alt="" width="7" height="8" />
+        </button>
+
+        <div class="footer-row">
           <p class="copyright">nataliekuo@2026</p>
 
           <ul class="links">
-            <!-- TODO: put your real LinkedIn URL here -->
-            <li>
-              <a class="link" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">
-                <span class="underline">linkedin</span>
-                <span class="visually-hidden"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <!-- TODO: add your email after mailto:, e.g. mailto:you@example.com -->
-            <li>
-              <a class="link" href="mailto:">
-                <span class="underline">email</span>
-              </a>
-            </li>
-            <!-- TODO: add resume.pdf next to this file -->
-            <li>
-              <a class="link" href="resume.pdf" target="_blank" rel="noreferrer">
-                <span class="underline">resume</span>
-                <img class="arrow" src="assets/icons/arrow-up-right.svg" alt="" width="16" height="16" />
-                <span class="visually-hidden"> (opens in a new tab)</span>
-              </a>
-            </li>
+          <!-- TODO: put your real LinkedIn URL here -->
+          <li>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">
+              <span class="underline">linkedin</span>
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+          <!-- TODO: add your email after mailto:, e.g. mailto:you@example.com -->
+          <li>
+            <a href="mailto:"><span class="underline">email</span></a>
+          </li>
+          <!-- TODO: add resume.pdf next to this file -->
+          <li>
+            <a href="resume.pdf" target="_blank" rel="noreferrer">
+              <span class="underline">resume</span>
+              <img class="arrow" src="assets/icons/arrow-up-right.svg" alt="" width="16" height="16" />
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
           </ul>
-        </footer>
-      </main>
+        </div>
+      </footer>
     </div>
 
     <script>
-      // "back to top": scroll up and move keyboard focus back to the top of the page.
+      /* =========================================================
+         TRAIN LINE: stretch each nav's track from the first stop to the last
+         ========================================================= */
+      function fitTracks() {
+        document.querySelectorAll(".train").forEach(function (nav) {
+          var track = nav.querySelector(".track");
+          var marks = nav.querySelectorAll(".here, .stop");
+          if (!track || marks.length < 2 || !nav.offsetParent) return;
+          var box = nav.getBoundingClientRect();
+          var a = marks[0].getBoundingClientRect();
+          var b = marks[marks.length - 1].getBoundingClientRect();
+          if (nav.closest(".mobile-bar")) {
+            track.style.left = a.left + a.width / 2 - box.left + "px";
+            track.style.right = box.right - (b.left + b.width / 2) + "px";
+          } else {
+            track.style.top = a.top + a.height / 2 - box.top + "px";
+            track.style.bottom = box.bottom - (b.top + b.height / 2) + "px";
+          }
+        });
+      }
+      window.addEventListener("resize", fitTracks);
+      window.addEventListener("load", fitTracks);
+      if (document.fonts) document.fonts.ready.then(fitTracks);
+      fitTracks();
+
+      /* =========================================================
+         SMALL HELPERS
+         ========================================================= */
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // "back to top": scroll to the top of the home section (just below the intro)
       document.getElementById("back-to-top").addEventListener("click", function () {
-        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+        document.getElementById("home").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
         document.getElementById("main").focus({ preventScroll: true });
       });
+
+      /* =========================================================
+         PROJECT VIDEOS (tcc, 28ish, gauge, trustfall): play while you hover the project,
+         or while the card is on screen on touch devices. Off for reduced motion.
+         ========================================================= */
+      (function () {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var touch = window.matchMedia("(hover: none)").matches && "IntersectionObserver" in window;
+
+        // start/stop a card on hover, or when it scrolls into view on touch screens
+        function bind(card, play, stop) {
+          if (touch) {
+            new IntersectionObserver(
+              function (entries) {
+                entries.forEach(function (e) {
+                  (e.isIntersecting ? play : stop)();
+                });
+              },
+              { threshold: 0.5 }
+            ).observe(card);
+          } else {
+            var project = card.closest(".project") || card;
+            project.addEventListener("mouseenter", play);
+            project.addEventListener("mouseleave", stop);
+          }
+        }
+        function startVideo(video) {
+          try {
+            video.currentTime = 0;
+          } catch (e) {}
+          var p = video.play();
+          if (p && p.catch) p.catch(function () {});
+        }
+        function resetVideo(video) {
+          video.pause();
+          try {
+            video.currentTime = 0;
+          } catch (e) {}
+        }
+
+        // ---- gauge: loops; captions step in at 0.4s, 3.0s and 3.5s of the video ----
+        var gauge = document.querySelector(".gauge");
+        if (gauge) {
+          var gv = gauge.querySelector("video");
+          var cues = [
+            [0.4, "step-1"],
+            [3.0, "step-2"],
+            [3.5, "step-3"],
+          ];
+          var gOn = false,
+            raf = 0;
+          function tick() {
+            if (!gOn) return;
+            var t = gv.currentTime;
+            cues.forEach(function (c) {
+              gauge.classList.toggle(c[1], t >= c[0]);
+            });
+            raf = requestAnimationFrame(tick);
+          }
+          bind(
+            gauge,
+            function () {
+              if (gOn) return;
+              gOn = true;
+              gauge.classList.add("is-playing");
+              startVideo(gv);
+              raf = requestAnimationFrame(tick);
+            },
+            function () {
+              gOn = false;
+              cancelAnimationFrame(raf);
+              resetVideo(gv);
+              gauge.classList.remove("is-playing", "step-1", "step-2", "step-3");
+            }
+          );
+        }
+
+        // ---- 28ish: phone shrinks into the looping demo video ----
+        var app28 = document.querySelector(".app28");
+        if (app28) {
+          var ev = app28.querySelector("video");
+          // caption n shows from its start time until the next caption starts
+          var capStarts = [0.3, 4.2, 11.7, 16.45, 22.7];
+          var eOn = false,
+            eRaf = 0;
+          function clearCaps() {
+            for (var i = 1; i <= 5; i++) app28.classList.remove("cap-" + i);
+          }
+          function eTick() {
+            if (!eOn) return;
+            var t = ev.currentTime,
+              active = 0;
+            capStarts.forEach(function (start, i) {
+              if (t >= start) active = i + 1;
+            });
+            for (var i = 1; i <= 5; i++) app28.classList.toggle("cap-" + i, i === active);
+            eRaf = requestAnimationFrame(eTick);
+          }
+          bind(
+            app28,
+            function () {
+              if (eOn) return;
+              eOn = true;
+              app28.classList.add("is-playing");
+              startVideo(ev);
+              eRaf = requestAnimationFrame(eTick);
+            },
+            function () {
+              eOn = false;
+              cancelAnimationFrame(eRaf);
+              resetVideo(ev);
+              app28.classList.remove("is-playing");
+              clearCaps();
+            }
+          );
+        }
+
+        // ---- trustfall: fade from the cover to the looping color demo ----
+        var tf = document.querySelector(".trustfall");
+        if (tf) {
+          var fv = tf.querySelector("video");
+          bind(
+            tf,
+            function () {
+              tf.classList.add("is-playing");
+              startVideo(fv);
+            },
+            function () {
+              resetVideo(fv);
+              tf.classList.remove("is-playing");
+            }
+          );
+        }
+
+        // ---- tcc: zoom out and loop the video; back to the blue cover when you leave ----
+        var tcc = document.querySelector(".tcc");
+        if (tcc) {
+          var tv = tcc.querySelector("video");
+          bind(
+            tcc,
+            function () {
+              tcc.classList.add("is-playing");
+              startVideo(tv);
+            },
+            function () {
+              resetVideo(tv);
+              tcc.classList.remove("is-playing");
+            }
+          );
+        }
+      })();
+
+      /* =========================================================
+         SPARKLES: star trail behind the cursor + 6-star burst on click
+         (mouse/trackpad only, off for reduced motion)
+         ========================================================= */
+      (function () {
+        if (reduceMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+        var home = document.getElementById("home");
+        var layer = document.getElementById("sparkles");
+        var STAR = "assets/icons/star-selected.svg";
+        var lastTime = 0;
+        var lastX = null;
+        var lastY = null;
+
+        function star(className, x, y, life, angle) {
+          var img = document.createElement("img");
+          img.className = className;
+          img.src = STAR;
+          img.alt = "";
+          img.style.left = x + "px";
+          img.style.top = y + "px";
+          if (angle != null) img.style.setProperty("--a", angle + "deg");
+          layer.appendChild(img);
+          setTimeout(function () {
+            img.remove();
+          }, life);
+        }
+
+        home.addEventListener("mousemove", function (e) {
+          var r = home.getBoundingClientRect();
+          var x = e.clientX - r.left;
+          var y = e.clientY - r.top;
+          var now = Date.now();
+          if (now - lastTime < 90) return;
+          if (lastX !== null && Math.hypot(x - lastX, y - lastY) < 34) return;
+          lastTime = now;
+          lastX = x;
+          lastY = y;
+          star("spark", x, y, 1400);
+        });
+
+        home.addEventListener("click", function (e) {
+          var r = home.getBoundingClientRect();
+          for (var i = 0; i < 6; i++) star("flare", e.clientX - r.left, e.clientY - r.top, 1000, i * 60 + 30);
+        });
+      })();
+    </script>
+
+    <script>
+      /* =========================================================
+         INTRO: falling name physics
+         ---------------------------------------------------------
+         All positions are in "design units" from the 1280 x 832
+         Figma frame. layout() works out the scale for the current
+         screen, so the intro always fits one screen.
+
+         1. build() works out where each piece should come to rest on
+            this screen (natalie in the middle, kuo at the left edge,
+            icon leaning on kuo, bubble next to the icon) and plans a
+            gravity drop for each piece.
+         2. frame() plays that plan. Scrolling is locked meanwhile.
+         3. finish() hands the pieces to a live physics loop and scrolls
+            down to #home. Scroll back up to drag them around.
+         ========================================================= */
+      (function () {
+        // ---- Collision outlines of your vectors (generated from the SVGs, don't edit) ----
+        var PTS = {"natalie":[218.0,-131.5,224.0,-131.5,230.0,-131.5,236.0,-131.5,242.0,-131.5,248.0,-131.5,254.0,-131.5,260.0,-131.5,266.0,-131.5,272.0,-131.5,296.0,-131.5,302.0,-131.5,308.0,-131.5,314.0,-131.5,320.0,-131.5,326.0,-131.5,332.0,-131.5,338.0,-131.5,344.0,-131.5,218.0,-125.5,272.0,-125.5,296.0,-125.5,344.0,-125.5,218.0,-119.5,272.0,-119.5,296.0,-119.5,344.0,-119.5,-154.0,-113.5,-148.0,-113.5,-142.0,-113.5,-136.0,-113.5,-130.0,-113.5,-124.0,-113.5,-118.0,-113.5,-112.0,-113.5,-106.0,-113.5,218.0,-113.5,272.0,-113.5,296.0,-113.5,344.0,-113.5,-154.0,-107.5,-106.0,-107.5,218.0,-107.5,272.0,-107.5,296.0,-107.5,344.0,-107.5,-154.0,-101.5,-106.0,-101.5,218.0,-101.5,272.0,-101.5,296.0,-101.5,344.0,-101.5,-154.0,-95.5,-106.0,-95.5,218.0,-95.5,272.0,-95.5,296.0,-95.5,344.0,-95.5,-154.0,-89.5,-106.0,-89.5,218.0,-89.5,272.0,-89.5,296.0,-89.5,344.0,-89.5,-154.0,-83.5,-106.0,-83.5,218.0,-83.5,272.0,-83.5,296.0,-83.5,302.0,-83.5,308.0,-83.5,314.0,-83.5,320.0,-83.5,326.0,-83.5,332.0,-83.5,338.0,-83.5,344.0,-83.5,-154.0,-77.5,-106.0,-77.5,218.0,-77.5,272.0,-77.5,-154.0,-71.5,-106.0,-71.5,218.0,-71.5,272.0,-71.5,-472.0,-65.5,-466.0,-65.5,-460.0,-65.5,-454.0,-65.5,-448.0,-65.5,-442.0,-65.5,-436.0,-65.5,-430.0,-65.5,-424.0,-65.5,-418.0,-65.5,-412.0,-65.5,-304.0,-65.5,-298.0,-65.5,-292.0,-65.5,-286.0,-65.5,-280.0,-65.5,-274.0,-65.5,-268.0,-65.5,-262.0,-65.5,-256.0,-65.5,-250.0,-65.5,-244.0,-65.5,-238.0,-65.5,-232.0,-65.5,-226.0,-65.5,-154.0,-65.5,-106.0,-65.5,74.0,-65.5,80.0,-65.5,86.0,-65.5,92.0,-65.5,98.0,-65.5,104.0,-65.5,110.0,-65.5,116.0,-65.5,122.0,-65.5,128.0,-65.5,134.0,-65.5,140.0,-65.5,146.0,-65.5,152.0,-65.5,218.0,-65.5,272.0,-65.5,428.0,-65.5,434.0,-65.5,440.0,-65.5,446.0,-65.5,452.0,-65.5,458.0,-65.5,464.0,-65.5,470.0,-65.5,476.0,-65.5,482.0,-65.5,488.0,-65.5,494.0,-65.5,-550.0,-59.5,-544.0,-59.5,-538.0,-59.5,-532.0,-59.5,-526.0,-59.5,-520.0,-59.5,-514.0,-59.5,-508.0,-59.5,-502.0,-59.5,-484.0,-59.5,-478.0,-59.5,-406.0,-59.5,-400.0,-59.5,-316.0,-59.5,-310.0,-59.5,-220.0,-59.5,-214.0,-59.5,-154.0,-59.5,-100.0,-59.5,-94.0,-59.5,-88.0,-59.5,-82.0,-59.5,-76.0,-59.5,-70.0,-59.5,-64.0,-59.5,-58.0,-59.5,-52.0,-59.5,-46.0,-59.5,-40.0,-59.5,-34.0,-59.5,-28.0,-59.5,-22.0,-59.5,-16.0,-59.5,-10.0,-59.5,-4.0,-59.5,2.0,-59.5,56.0,-59.5,62.0,-59.5,68.0,-59.5,158.0,-59.5,164.0,-59.5,218.0,-59.5,272.0,-59.5,296.0,-59.5,302.0,-59.5,308.0,-59.5,314.0,-59.5,320.0,-59.5,326.0,-59.5,332.0,-59.5,338.0,-59.5,344.0,-59.5,410.0,-59.5,416.0,-59.5,422.0,-59.5,500.0,-59.5,506.0,-59.5,-550.0,-53.5,-502.0,-53.5,-490.0,-53.5,-394.0,-53.5,-328.0,-53.5,-322.0,-53.5,-208.0,-53.5,-202.0,-53.5,-154.0,-53.5,2.0,-53.5,50.0,-53.5,170.0,-53.5,218.0,-53.5,272.0,-53.5,296.0,-53.5,344.0,-53.5,404.0,-53.5,512.0,-53.5,518.0,-53.5,-550.0,-47.5,-496.0,-47.5,-388.0,-47.5,-334.0,-47.5,-196.0,-47.5,-154.0,-47.5,2.0,-47.5,44.0,-47.5,176.0,-47.5,218.0,-47.5,272.0,-47.5,296.0,-47.5,344.0,-47.5,392.0,-47.5,398.0,-47.5,524.0,-47.5,-550.0,-41.5,-382.0,-41.5,-340.0,-41.5,-190.0,-41.5,-154.0,-41.5,2.0,-41.5,38.0,-41.5,182.0,-41.5,218.0,-41.5,272.0,-41.5,296.0,-41.5,344.0,-41.5,386.0,-41.5,530.0,-41.5,-550.0,-35.5,-382.0,-35.5,-340.0,-35.5,-190.0,-35.5,-154.0,-35.5,2.0,-35.5,32.0,-35.5,188.0,-35.5,218.0,-35.5,272.0,-35.5,296.0,-35.5,344.0,-35.5,386.0,-35.5,530.0,-35.5,-550.0,-29.5,-376.0,-29.5,-346.0,-29.5,-274.0,-29.5,-268.0,-29.5,-262.0,-29.5,-256.0,-29.5,-184.0,-29.5,-154.0,-29.5,2.0,-29.5,32.0,-29.5,104.0,-29.5,110.0,-29.5,116.0,-29.5,188.0,-29.5,218.0,-29.5,272.0,-29.5,296.0,-29.5,344.0,-29.5,380.0,-29.5,458.0,-29.5,536.0,-29.5,-550.0,-23.5,-472.0,-23.5,-466.0,-23.5,-460.0,-23.5,-454.0,-23.5,-448.0,-23.5,-376.0,-23.5,-346.0,-23.5,-286.0,-23.5,-280.0,-23.5,-250.0,-23.5,-244.0,-23.5,-184.0,-23.5,-154.0,-23.5,-100.0,-23.5,-94.0,-23.5,-88.0,-23.5,-82.0,-23.5,-76.0,-23.5,-70.0,-23.5,-64.0,-23.5,-58.0,-23.5,-52.0,-23.5,-46.0,-23.5,-40.0,-23.5,-34.0,-23.5,-28.0,-23.5,-22.0,-23.5,-16.0,-23.5,-10.0,-23.5,-4.0,-23.5,2.0,-23.5,26.0,-23.5,92.0,-23.5,98.0,-23.5,122.0,-23.5,128.0,-23.5,194.0,-23.5,218.0,-23.5,272.0,-23.5,296.0,-23.5,344.0,-23.5,374.0,-23.5,440.0,-23.5,446.0,-23.5,452.0,-23.5,464.0,-23.5,470.0,-23.5,476.0,-23.5,542.0,-23.5,-550.0,-17.5,-484.0,-17.5,-478.0,-17.5,-442.0,-17.5,-436.0,-17.5,-376.0,-17.5,-346.0,-17.5,-292.0,-17.5,-238.0,-17.5,-184.0,-17.5,-154.0,-17.5,-106.0,-17.5,26.0,-17.5,86.0,-17.5,134.0,-17.5,194.0,-17.5,218.0,-17.5,272.0,-17.5,296.0,-17.5,344.0,-17.5,374.0,-17.5,434.0,-17.5,482.0,-17.5,542.0,-17.5,-550.0,-11.5,-490.0,-11.5,-430.0,-11.5,-376.0,-11.5,-352.0,-11.5,-298.0,-11.5,-232.0,-11.5,-184.0,-11.5,-154.0,-11.5,-106.0,-11.5,26.0,-11.5,80.0,-11.5,140.0,-11.5,194.0,-11.5,218.0,-11.5,272.0,-11.5,296.0,-11.5,344.0,-11.5,374.0,-11.5,428.0,-11.5,488.0,-11.5,542.0,-11.5,-550.0,-5.5,-496.0,-5.5,-430.0,-5.5,-376.0,-5.5,-352.0,-5.5,-298.0,-5.5,-232.0,-5.5,-184.0,-5.5,-154.0,-5.5,-106.0,-5.5,26.0,-5.5,74.0,-5.5,140.0,-5.5,194.0,-5.5,218.0,-5.5,272.0,-5.5,296.0,-5.5,344.0,-5.5,368.0,-5.5,428.0,-5.5,494.0,-5.5,548.0,-5.5,-550.0,0.5,-496.0,0.5,-430.0,0.5,-376.0,0.5,-352.0,0.5,-346.0,0.5,-340.0,0.5,-334.0,0.5,-328.0,0.5,-322.0,0.5,-316.0,0.5,-310.0,0.5,-304.0,0.5,-238.0,0.5,-184.0,0.5,-154.0,0.5,-106.0,0.5,26.0,0.5,32.0,0.5,38.0,0.5,44.0,0.5,50.0,0.5,56.0,0.5,62.0,0.5,68.0,0.5,74.0,0.5,140.0,0.5,194.0,0.5,218.0,0.5,272.0,0.5,296.0,0.5,344.0,0.5,368.0,0.5,422.0,0.5,494.0,0.5,548.0,0.5,-550.0,6.5,-502.0,6.5,-430.0,6.5,-376.0,6.5,-244.0,6.5,-178.0,6.5,-154.0,6.5,-106.0,6.5,-46.0,6.5,-40.0,6.5,-34.0,6.5,-28.0,6.5,-22.0,6.5,-16.0,6.5,-10.0,6.5,-4.0,6.5,2.0,6.5,134.0,6.5,194.0,6.5,218.0,6.5,272.0,6.5,296.0,6.5,344.0,6.5,368.0,6.5,422.0,6.5,500.0,6.5,548.0,6.5,-550.0,12.5,-502.0,12.5,-424.0,12.5,-376.0,12.5,-268.0,12.5,-262.0,12.5,-256.0,12.5,-250.0,12.5,-178.0,12.5,-154.0,12.5,-106.0,12.5,-46.0,12.5,2.0,12.5,110.0,12.5,116.0,12.5,122.0,12.5,128.0,12.5,194.0,12.5,218.0,12.5,272.0,12.5,296.0,12.5,344.0,12.5,368.0,12.5,416.0,12.5,500.0,12.5,548.0,12.5,-550.0,18.5,-502.0,18.5,-424.0,18.5,-376.0,18.5,-304.0,18.5,-298.0,18.5,-292.0,18.5,-286.0,18.5,-280.0,18.5,-274.0,18.5,-178.0,18.5,-154.0,18.5,-106.0,18.5,-46.0,18.5,2.0,18.5,74.0,18.5,80.0,18.5,86.0,18.5,92.0,18.5,98.0,18.5,104.0,18.5,194.0,18.5,218.0,18.5,272.0,18.5,296.0,18.5,344.0,18.5,368.0,18.5,422.0,18.5,428.0,18.5,434.0,18.5,440.0,18.5,446.0,18.5,452.0,18.5,458.0,18.5,464.0,18.5,470.0,18.5,476.0,18.5,482.0,18.5,488.0,18.5,494.0,18.5,548.0,18.5,-550.0,24.5,-502.0,24.5,-424.0,24.5,-376.0,24.5,-322.0,24.5,-316.0,24.5,-310.0,24.5,-178.0,24.5,-154.0,24.5,-106.0,24.5,-46.0,24.5,2.0,24.5,56.0,24.5,62.0,24.5,68.0,24.5,194.0,24.5,218.0,24.5,272.0,24.5,296.0,24.5,344.0,24.5,368.0,24.5,548.0,24.5,-550.0,30.5,-502.0,30.5,-424.0,30.5,-376.0,30.5,-334.0,30.5,-328.0,30.5,-178.0,30.5,-154.0,30.5,-106.0,30.5,-46.0,30.5,2.0,30.5,44.0,30.5,50.0,30.5,194.0,30.5,218.0,30.5,272.0,30.5,296.0,30.5,344.0,30.5,368.0,30.5,554.0,30.5,-550.0,36.5,-502.0,36.5,-424.0,36.5,-376.0,36.5,-340.0,36.5,-178.0,36.5,-154.0,36.5,-106.0,36.5,-46.0,36.5,2.0,36.5,32.0,36.5,38.0,36.5,194.0,36.5,218.0,36.5,272.0,36.5,296.0,36.5,344.0,36.5,368.0,36.5,554.0,36.5,-550.0,42.5,-502.0,42.5,-424.0,42.5,-376.0,42.5,-346.0,42.5,-244.0,42.5,-238.0,42.5,-178.0,42.5,-154.0,42.5,-106.0,42.5,-46.0,42.5,2.0,42.5,32.0,42.5,134.0,42.5,140.0,42.5,194.0,42.5,218.0,42.5,272.0,42.5,296.0,42.5,344.0,42.5,368.0,42.5,554.0,42.5,-550.0,48.5,-502.0,48.5,-424.0,48.5,-376.0,48.5,-352.0,48.5,-274.0,48.5,-268.0,48.5,-262.0,48.5,-256.0,48.5,-250.0,48.5,-232.0,48.5,-178.0,48.5,-154.0,48.5,-106.0,48.5,-46.0,48.5,2.0,48.5,26.0,48.5,104.0,48.5,110.0,48.5,116.0,48.5,122.0,48.5,128.0,48.5,146.0,48.5,194.0,48.5,218.0,48.5,272.0,48.5,296.0,48.5,344.0,48.5,368.0,48.5,422.0,48.5,428.0,48.5,434.0,48.5,440.0,48.5,446.0,48.5,452.0,48.5,458.0,48.5,464.0,48.5,470.0,48.5,476.0,48.5,482.0,48.5,488.0,48.5,494.0,48.5,500.0,48.5,506.0,48.5,512.0,48.5,518.0,48.5,524.0,48.5,530.0,48.5,536.0,48.5,542.0,48.5,548.0,48.5,554.0,48.5,-550.0,54.5,-502.0,54.5,-424.0,54.5,-376.0,54.5,-352.0,54.5,-286.0,54.5,-280.0,54.5,-232.0,54.5,-178.0,54.5,-154.0,54.5,-106.0,54.5,-46.0,54.5,2.0,54.5,26.0,54.5,86.0,54.5,92.0,54.5,98.0,54.5,146.0,54.5,194.0,54.5,218.0,54.5,272.0,54.5,296.0,54.5,344.0,54.5,368.0,54.5,416.0,54.5,-550.0,60.5,-502.0,60.5,-424.0,60.5,-376.0,60.5,-352.0,60.5,-292.0,60.5,-232.0,60.5,-178.0,60.5,-154.0,60.5,-106.0,60.5,-46.0,60.5,2.0,60.5,20.0,60.5,80.0,60.5,146.0,60.5,194.0,60.5,218.0,60.5,272.0,60.5,296.0,60.5,344.0,60.5,368.0,60.5,416.0,60.5,-550.0,66.5,-502.0,66.5,-424.0,66.5,-376.0,66.5,-358.0,66.5,-298.0,66.5,-232.0,66.5,-178.0,66.5,-154.0,66.5,-106.0,66.5,-46.0,66.5,2.0,66.5,20.0,66.5,74.0,66.5,140.0,66.5,194.0,66.5,218.0,66.5,272.0,66.5,296.0,66.5,344.0,66.5,368.0,66.5,422.0,66.5,-550.0,72.5,-502.0,72.5,-424.0,72.5,-376.0,72.5,-358.0,72.5,-304.0,72.5,-238.0,72.5,-178.0,72.5,-154.0,72.5,-106.0,72.5,-46.0,72.5,2.0,72.5,20.0,72.5,74.0,72.5,140.0,72.5,194.0,72.5,218.0,72.5,272.0,72.5,296.0,72.5,344.0,72.5,368.0,72.5,422.0,72.5,-550.0,78.5,-502.0,78.5,-424.0,78.5,-376.0,78.5,-358.0,78.5,-304.0,78.5,-238.0,78.5,-178.0,78.5,-154.0,78.5,-100.0,78.5,-52.0,78.5,2.0,78.5,20.0,78.5,68.0,78.5,134.0,78.5,194.0,78.5,218.0,78.5,272.0,78.5,296.0,78.5,344.0,78.5,368.0,78.5,428.0,78.5,494.0,78.5,500.0,78.5,506.0,78.5,512.0,78.5,518.0,78.5,524.0,78.5,530.0,78.5,536.0,78.5,542.0,78.5,548.0,78.5,-550.0,84.5,-502.0,84.5,-424.0,84.5,-376.0,84.5,-358.0,84.5,-304.0,84.5,-244.0,84.5,-178.0,84.5,-154.0,84.5,-94.0,84.5,-58.0,84.5,2.0,84.5,20.0,84.5,74.0,84.5,134.0,84.5,194.0,84.5,218.0,84.5,272.0,84.5,296.0,84.5,344.0,84.5,374.0,84.5,434.0,84.5,488.0,84.5,548.0,84.5,-550.0,90.5,-502.0,90.5,-424.0,90.5,-376.0,90.5,-358.0,90.5,-304.0,90.5,-250.0,90.5,-178.0,90.5,-154.0,90.5,-88.0,90.5,-64.0,90.5,-4.0,90.5,20.0,90.5,74.0,90.5,128.0,90.5,194.0,90.5,218.0,90.5,272.0,90.5,296.0,90.5,344.0,90.5,374.0,90.5,440.0,90.5,482.0,90.5,542.0,90.5,-550.0,96.5,-502.0,96.5,-424.0,96.5,-376.0,96.5,-358.0,96.5,-298.0,96.5,-262.0,96.5,-256.0,96.5,-178.0,96.5,-154.0,96.5,-82.0,96.5,-76.0,96.5,-70.0,96.5,-4.0,96.5,20.0,96.5,80.0,96.5,116.0,96.5,122.0,96.5,194.0,96.5,218.0,96.5,272.0,96.5,296.0,96.5,344.0,96.5,380.0,96.5,446.0,96.5,452.0,96.5,458.0,96.5,464.0,96.5,470.0,96.5,476.0,96.5,542.0,96.5,-550.0,102.5,-502.0,102.5,-424.0,102.5,-376.0,102.5,-358.0,102.5,-292.0,102.5,-286.0,102.5,-280.0,102.5,-274.0,102.5,-268.0,102.5,-178.0,102.5,-148.0,102.5,-4.0,102.5,20.0,102.5,86.0,102.5,92.0,102.5,98.0,102.5,104.0,102.5,110.0,102.5,194.0,102.5,218.0,102.5,272.0,102.5,296.0,102.5,344.0,102.5,380.0,102.5,536.0,102.5,-550.0,108.5,-502.0,108.5,-424.0,108.5,-376.0,108.5,-352.0,108.5,-178.0,108.5,-148.0,108.5,-10.0,108.5,20.0,108.5,194.0,108.5,218.0,108.5,272.0,108.5,296.0,108.5,344.0,108.5,386.0,108.5,536.0,108.5,-550.0,114.5,-502.0,114.5,-424.0,114.5,-376.0,114.5,-352.0,114.5,-178.0,114.5,-142.0,114.5,-16.0,114.5,26.0,114.5,194.0,114.5,218.0,114.5,272.0,114.5,296.0,114.5,344.0,114.5,392.0,114.5,530.0,114.5,-550.0,120.5,-502.0,120.5,-424.0,120.5,-376.0,120.5,-346.0,120.5,-178.0,120.5,-136.0,120.5,-22.0,120.5,-16.0,120.5,26.0,120.5,140.0,120.5,194.0,120.5,218.0,120.5,272.0,120.5,296.0,120.5,344.0,120.5,398.0,120.5,524.0,120.5,-550.0,126.5,-502.0,126.5,-424.0,126.5,-376.0,126.5,-340.0,126.5,-244.0,126.5,-238.0,126.5,-178.0,126.5,-130.0,126.5,-124.0,126.5,-28.0,126.5,32.0,126.5,38.0,126.5,134.0,126.5,146.0,126.5,194.0,126.5,218.0,126.5,272.0,126.5,296.0,126.5,344.0,126.5,404.0,126.5,410.0,126.5,512.0,126.5,518.0,126.5,-550.0,132.5,-544.0,132.5,-538.0,132.5,-532.0,132.5,-526.0,132.5,-520.0,132.5,-514.0,132.5,-508.0,132.5,-502.0,132.5,-424.0,132.5,-418.0,132.5,-412.0,132.5,-406.0,132.5,-400.0,132.5,-394.0,132.5,-388.0,132.5,-382.0,132.5,-376.0,132.5,-334.0,132.5,-328.0,132.5,-322.0,132.5,-316.0,132.5,-310.0,132.5,-304.0,132.5,-298.0,132.5,-292.0,132.5,-286.0,132.5,-280.0,132.5,-274.0,132.5,-268.0,132.5,-262.0,132.5,-256.0,132.5,-250.0,132.5,-232.0,132.5,-226.0,132.5,-220.0,132.5,-214.0,132.5,-208.0,132.5,-202.0,132.5,-196.0,132.5,-190.0,132.5,-184.0,132.5,-178.0,132.5,-118.0,132.5,-112.0,132.5,-106.0,132.5,-100.0,132.5,-94.0,132.5,-88.0,132.5,-82.0,132.5,-76.0,132.5,-70.0,132.5,-64.0,132.5,-58.0,132.5,-52.0,132.5,-46.0,132.5,-40.0,132.5,-34.0,132.5,44.0,132.5,50.0,132.5,56.0,132.5,62.0,132.5,68.0,132.5,74.0,132.5,80.0,132.5,86.0,132.5,92.0,132.5,98.0,132.5,104.0,132.5,110.0,132.5,116.0,132.5,122.0,132.5,128.0,132.5,146.0,132.5,152.0,132.5,158.0,132.5,164.0,132.5,170.0,132.5,176.0,132.5,182.0,132.5,188.0,132.5,194.0,132.5,218.0,132.5,224.0,132.5,230.0,132.5,236.0,132.5,242.0,132.5,248.0,132.5,254.0,132.5,260.0,132.5,266.0,132.5,272.0,132.5,296.0,132.5,302.0,132.5,308.0,132.5,314.0,132.5,320.0,132.5,326.0,132.5,332.0,132.5,338.0,132.5,344.0,132.5,416.0,132.5,422.0,132.5,428.0,132.5,434.0,132.5,440.0,132.5,446.0,132.5,452.0,132.5,458.0,132.5,464.0,132.5,470.0,132.5,476.0,132.5,482.0,132.5,488.0,132.5,494.0,132.5,500.0,132.5,506.0,132.5],"kuo":[-292.5,-134.0,-286.5,-134.0,-280.5,-134.0,-274.5,-134.0,-268.5,-134.0,-262.5,-134.0,-256.5,-134.0,-250.5,-134.0,-244.5,-134.0,-292.5,-128.0,-244.5,-128.0,-292.5,-122.0,-244.5,-122.0,-292.5,-116.0,-244.5,-116.0,-292.5,-110.0,-244.5,-110.0,-292.5,-104.0,-244.5,-104.0,-292.5,-98.0,-244.5,-98.0,-292.5,-92.0,-244.5,-92.0,-292.5,-86.0,-244.5,-86.0,-292.5,-80.0,-244.5,-80.0,-292.5,-74.0,-244.5,-74.0,-292.5,-68.0,-244.5,-68.0,163.5,-68.0,169.5,-68.0,175.5,-68.0,181.5,-68.0,187.5,-68.0,193.5,-68.0,199.5,-68.0,205.5,-68.0,211.5,-68.0,217.5,-68.0,223.5,-68.0,229.5,-68.0,-292.5,-62.0,-244.5,-62.0,-184.5,-62.0,-178.5,-62.0,-172.5,-62.0,-166.5,-62.0,-160.5,-62.0,-154.5,-62.0,-148.5,-62.0,-142.5,-62.0,-136.5,-62.0,-130.5,-62.0,-124.5,-62.0,-118.5,-62.0,-100.5,-62.0,-94.5,-62.0,-88.5,-62.0,-82.5,-62.0,-76.5,-62.0,-70.5,-62.0,-64.5,-62.0,-58.5,-62.0,-52.5,-62.0,25.5,-62.0,31.5,-62.0,37.5,-62.0,43.5,-62.0,49.5,-62.0,55.5,-62.0,61.5,-62.0,67.5,-62.0,73.5,-62.0,145.5,-62.0,151.5,-62.0,157.5,-62.0,235.5,-62.0,241.5,-62.0,-292.5,-56.0,-244.5,-56.0,-190.5,-56.0,-118.5,-56.0,-100.5,-56.0,-52.5,-56.0,25.5,-56.0,73.5,-56.0,133.5,-56.0,139.5,-56.0,247.5,-56.0,253.5,-56.0,-292.5,-50.0,-244.5,-50.0,-190.5,-50.0,-124.5,-50.0,-100.5,-50.0,-52.5,-50.0,25.5,-50.0,73.5,-50.0,127.5,-50.0,259.5,-50.0,-292.5,-44.0,-244.5,-44.0,-196.5,-44.0,-130.5,-44.0,-100.5,-44.0,-52.5,-44.0,25.5,-44.0,73.5,-44.0,121.5,-44.0,265.5,-44.0,-292.5,-38.0,-244.5,-38.0,-202.5,-38.0,-136.5,-38.0,-100.5,-38.0,-52.5,-38.0,25.5,-38.0,73.5,-38.0,115.5,-38.0,271.5,-38.0,-292.5,-32.0,-244.5,-32.0,-208.5,-32.0,-142.5,-32.0,-100.5,-32.0,-52.5,-32.0,25.5,-32.0,73.5,-32.0,109.5,-32.0,277.5,-32.0,-292.5,-26.0,-244.5,-26.0,-214.5,-26.0,-148.5,-26.0,-100.5,-26.0,-52.5,-26.0,25.5,-26.0,73.5,-26.0,109.5,-26.0,181.5,-26.0,187.5,-26.0,193.5,-26.0,199.5,-26.0,205.5,-26.0,211.5,-26.0,283.5,-26.0,-292.5,-20.0,-244.5,-20.0,-220.5,-20.0,-154.5,-20.0,-100.5,-20.0,-52.5,-20.0,25.5,-20.0,73.5,-20.0,103.5,-20.0,169.5,-20.0,175.5,-20.0,217.5,-20.0,283.5,-20.0,-292.5,-14.0,-244.5,-14.0,-226.5,-14.0,-160.5,-14.0,-100.5,-14.0,-52.5,-14.0,25.5,-14.0,73.5,-14.0,103.5,-14.0,163.5,-14.0,223.5,-14.0,283.5,-14.0,-292.5,-8.0,-244.5,-8.0,-226.5,-8.0,-166.5,-8.0,-100.5,-8.0,-52.5,-8.0,25.5,-8.0,73.5,-8.0,97.5,-8.0,157.5,-8.0,229.5,-8.0,289.5,-8.0,-292.5,-2.0,-244.5,-2.0,-232.5,-2.0,-172.5,-2.0,-100.5,-2.0,-52.5,-2.0,25.5,-2.0,73.5,-2.0,97.5,-2.0,151.5,-2.0,235.5,-2.0,289.5,-2.0,-292.5,4.0,-238.5,4.0,-178.5,4.0,-100.5,4.0,-52.5,4.0,25.5,4.0,73.5,4.0,97.5,4.0,151.5,4.0,235.5,4.0,289.5,4.0,-292.5,10.0,-178.5,10.0,-100.5,10.0,-52.5,10.0,25.5,10.0,73.5,10.0,97.5,10.0,151.5,10.0,241.5,10.0,295.5,10.0,-292.5,16.0,-172.5,16.0,-100.5,16.0,-52.5,16.0,25.5,16.0,73.5,16.0,91.5,16.0,145.5,16.0,241.5,16.0,295.5,16.0,-292.5,22.0,-172.5,22.0,-100.5,22.0,-52.5,22.0,25.5,22.0,73.5,22.0,91.5,22.0,145.5,22.0,241.5,22.0,295.5,22.0,-292.5,28.0,-166.5,28.0,-100.5,28.0,-52.5,28.0,25.5,28.0,73.5,28.0,91.5,28.0,145.5,28.0,241.5,28.0,295.5,28.0,-292.5,34.0,-166.5,34.0,-100.5,34.0,-52.5,34.0,25.5,34.0,73.5,34.0,91.5,34.0,145.5,34.0,241.5,34.0,295.5,34.0,-292.5,40.0,-160.5,40.0,-100.5,40.0,-52.5,40.0,25.5,40.0,73.5,40.0,91.5,40.0,145.5,40.0,241.5,40.0,295.5,40.0,-292.5,46.0,-220.5,46.0,-160.5,46.0,-100.5,46.0,-52.5,46.0,25.5,46.0,73.5,46.0,91.5,46.0,145.5,46.0,241.5,46.0,295.5,46.0,-292.5,52.0,-226.5,52.0,-214.5,52.0,-154.5,52.0,-100.5,52.0,-52.5,52.0,25.5,52.0,73.5,52.0,97.5,52.0,145.5,52.0,241.5,52.0,295.5,52.0,-292.5,58.0,-232.5,58.0,-214.5,58.0,-154.5,58.0,-100.5,58.0,-52.5,58.0,25.5,58.0,73.5,58.0,97.5,58.0,151.5,58.0,241.5,58.0,289.5,58.0,-292.5,64.0,-238.5,64.0,-208.5,64.0,-148.5,64.0,-100.5,64.0,-52.5,64.0,19.5,64.0,73.5,64.0,97.5,64.0,151.5,64.0,235.5,64.0,289.5,64.0,-292.5,70.0,-244.5,70.0,-208.5,70.0,-148.5,70.0,-100.5,70.0,-46.5,70.0,19.5,70.0,73.5,70.0,97.5,70.0,157.5,70.0,235.5,70.0,289.5,70.0,-292.5,76.0,-244.5,76.0,-202.5,76.0,-142.5,76.0,-100.5,76.0,-46.5,76.0,13.5,76.0,73.5,76.0,97.5,76.0,157.5,76.0,229.5,76.0,289.5,76.0,-292.5,82.0,-244.5,82.0,-202.5,82.0,-142.5,82.0,-100.5,82.0,-40.5,82.0,7.5,82.0,73.5,82.0,103.5,82.0,163.5,82.0,223.5,82.0,283.5,82.0,-292.5,88.0,-244.5,88.0,-196.5,88.0,-136.5,88.0,-100.5,88.0,-34.5,88.0,1.5,88.0,73.5,88.0,103.5,88.0,169.5,88.0,175.5,88.0,211.5,88.0,217.5,88.0,283.5,88.0,-292.5,94.0,-244.5,94.0,-196.5,94.0,-136.5,94.0,-100.5,94.0,-28.5,94.0,-22.5,94.0,-16.5,94.0,-10.5,94.0,-4.5,94.0,73.5,94.0,109.5,94.0,181.5,94.0,187.5,94.0,193.5,94.0,199.5,94.0,205.5,94.0,277.5,94.0,-292.5,100.0,-244.5,100.0,-190.5,100.0,-130.5,100.0,-94.5,100.0,73.5,100.0,109.5,100.0,277.5,100.0,-292.5,106.0,-244.5,106.0,-190.5,106.0,-130.5,106.0,-94.5,106.0,73.5,106.0,115.5,106.0,271.5,106.0,-292.5,112.0,-244.5,112.0,-184.5,112.0,-124.5,112.0,-88.5,112.0,73.5,112.0,121.5,112.0,265.5,112.0,-292.5,118.0,-244.5,118.0,-184.5,118.0,-124.5,118.0,-82.5,118.0,19.5,118.0,73.5,118.0,127.5,118.0,133.5,118.0,259.5,118.0,-292.5,124.0,-244.5,124.0,-178.5,124.0,-118.5,124.0,-76.5,124.0,7.5,124.0,13.5,124.0,25.5,124.0,73.5,124.0,139.5,124.0,247.5,124.0,253.5,124.0,-292.5,130.0,-286.5,130.0,-280.5,130.0,-274.5,130.0,-268.5,130.0,-262.5,130.0,-256.5,130.0,-250.5,130.0,-244.5,130.0,-178.5,130.0,-172.5,130.0,-166.5,130.0,-160.5,130.0,-154.5,130.0,-148.5,130.0,-142.5,130.0,-136.5,130.0,-130.5,130.0,-124.5,130.0,-118.5,130.0,-70.5,130.0,-64.5,130.0,-4.5,130.0,1.5,130.0,25.5,130.0,31.5,130.0,37.5,130.0,43.5,130.0,49.5,130.0,55.5,130.0,61.5,130.0,67.5,130.0,73.5,130.0,145.5,130.0,151.5,130.0,157.5,130.0,229.5,130.0,235.5,130.0,241.5,130.0,-58.5,136.0,-52.5,136.0,-46.5,136.0,-40.5,136.0,-34.5,136.0,-28.5,136.0,-22.5,136.0,-16.5,136.0,-10.5,136.0,163.5,136.0,169.5,136.0,175.5,136.0,181.5,136.0,187.5,136.0,193.5,136.0,199.5,136.0,205.5,136.0,211.5,136.0,217.5,136.0,223.5,136.0],"icon":[-120.0,-168.0,-114.0,-168.0,-108.0,-168.0,-102.0,-168.0,-96.0,-168.0,-90.0,-168.0,-84.0,-168.0,-78.0,-168.0,-72.0,-168.0,-66.0,-168.0,72.0,-168.0,78.0,-168.0,84.0,-168.0,90.0,-168.0,96.0,-168.0,102.0,-168.0,108.0,-168.0,114.0,-168.0,120.0,-168.0,126.0,-168.0,-132.0,-162.0,-126.0,-162.0,-60.0,-162.0,-36.0,-162.0,-30.0,-162.0,-24.0,-162.0,-18.0,-162.0,-12.0,-162.0,-6.0,-162.0,0.0,-162.0,6.0,-162.0,12.0,-162.0,18.0,-162.0,24.0,-162.0,30.0,-162.0,36.0,-162.0,42.0,-162.0,48.0,-162.0,60.0,-162.0,66.0,-162.0,132.0,-162.0,-138.0,-156.0,-54.0,-156.0,-48.0,-156.0,-42.0,-156.0,54.0,-156.0,138.0,-156.0,-138.0,-150.0,144.0,-150.0,-144.0,-144.0,144.0,-144.0,-144.0,-138.0,144.0,-138.0,-144.0,-132.0,150.0,-132.0,-150.0,-126.0,150.0,-126.0,-150.0,-120.0,150.0,-120.0,-150.0,-114.0,150.0,-114.0,-144.0,-108.0,150.0,-108.0,-144.0,-102.0,144.0,-102.0,-144.0,-96.0,144.0,-96.0,-138.0,-90.0,138.0,-90.0,-138.0,-84.0,138.0,-84.0,-132.0,-78.0,132.0,-78.0,-132.0,-72.0,138.0,-72.0,-132.0,-66.0,138.0,-66.0,-138.0,-60.0,138.0,-60.0,-138.0,-54.0,138.0,-54.0,-138.0,-48.0,144.0,-48.0,-138.0,-42.0,144.0,-42.0,-138.0,-36.0,144.0,-36.0,-138.0,-30.0,144.0,-30.0,-138.0,-24.0,144.0,-24.0,-138.0,-18.0,144.0,-18.0,-138.0,-12.0,144.0,-12.0,-144.0,-6.0,144.0,-6.0,-150.0,0.0,150.0,0.0,-150.0,6.0,150.0,6.0,-150.0,12.0,150.0,12.0,-150.0,18.0,150.0,18.0,-150.0,24.0,150.0,24.0,-150.0,30.0,150.0,30.0,-144.0,36.0,144.0,36.0,-138.0,42.0,138.0,42.0,-132.0,48.0,138.0,48.0,-132.0,54.0,138.0,54.0,-132.0,60.0,138.0,60.0,-132.0,66.0,138.0,66.0,-132.0,72.0,138.0,72.0,-132.0,78.0,138.0,78.0,-132.0,84.0,138.0,84.0,-132.0,90.0,138.0,90.0,-132.0,96.0,138.0,96.0,-132.0,102.0,138.0,102.0,-126.0,108.0,138.0,108.0,-126.0,114.0,138.0,114.0,-126.0,120.0,138.0,120.0,-126.0,126.0,138.0,126.0,-126.0,132.0,138.0,132.0,-126.0,138.0,138.0,138.0,-126.0,144.0,138.0,144.0,-126.0,150.0,138.0,150.0,-126.0,156.0,138.0,156.0,-126.0,162.0,-120.0,162.0,-114.0,162.0,-108.0,162.0,-102.0,162.0,-96.0,162.0,-90.0,162.0,132.0,162.0,-84.0,168.0,-78.0,168.0,-72.0,168.0,-66.0,168.0,-60.0,168.0,-54.0,168.0,-48.0,168.0,-42.0,168.0,-36.0,168.0,-30.0,168.0,-24.0,168.0,-18.0,168.0,-12.0,168.0,-6.0,168.0,0.0,168.0,6.0,168.0,12.0,168.0,18.0,168.0,24.0,168.0,30.0,168.0,36.0,168.0,42.0,168.0,48.0,168.0,54.0,168.0,60.0,168.0,66.0,168.0,72.0,168.0,78.0,168.0,84.0,168.0,90.0,168.0,96.0,168.0,102.0,168.0,108.0,168.0,114.0,168.0,120.0,168.0,126.0,168.0,132.0,168.0],"speech":[-170.5,-53.0,-164.5,-53.0,-158.5,-53.0,-152.5,-53.0,-146.5,-53.0,-140.5,-53.0,-134.5,-53.0,-128.5,-53.0,-122.5,-53.0,-116.5,-53.0,-110.5,-53.0,-104.5,-53.0,-98.5,-53.0,-92.5,-53.0,-86.5,-53.0,-80.5,-53.0,-74.5,-53.0,-68.5,-53.0,-62.5,-53.0,-56.5,-53.0,-50.5,-53.0,-44.5,-53.0,-38.5,-53.0,-32.5,-53.0,-26.5,-53.0,-20.5,-53.0,-14.5,-53.0,-8.5,-53.0,-2.5,-53.0,3.5,-53.0,9.5,-53.0,15.5,-53.0,21.5,-53.0,27.5,-53.0,33.5,-53.0,39.5,-53.0,45.5,-53.0,51.5,-53.0,57.5,-53.0,63.5,-53.0,69.5,-53.0,75.5,-53.0,81.5,-53.0,87.5,-53.0,93.5,-53.0,99.5,-53.0,105.5,-53.0,111.5,-53.0,117.5,-53.0,123.5,-53.0,129.5,-53.0,135.5,-53.0,141.5,-53.0,147.5,-53.0,153.5,-53.0,159.5,-53.0,165.5,-53.0,171.5,-53.0,-170.5,-47.0,171.5,-47.0,-170.5,-41.0,171.5,-41.0,-170.5,-35.0,171.5,-35.0,-170.5,-29.0,171.5,-29.0,-170.5,-23.0,171.5,-23.0,-170.5,-17.0,171.5,-17.0,-176.5,-11.0,171.5,-11.0,-182.5,-5.0,171.5,-5.0,-182.5,1.0,171.5,1.0,-182.5,7.0,171.5,7.0,-176.5,13.0,171.5,13.0,-170.5,19.0,171.5,19.0,-170.5,25.0,171.5,25.0,-170.5,31.0,171.5,31.0,-170.5,37.0,171.5,37.0,-170.5,43.0,171.5,43.0,-170.5,49.0,171.5,49.0,-170.5,55.0,-164.5,55.0,-158.5,55.0,-152.5,55.0,-146.5,55.0,-140.5,55.0,-134.5,55.0,-128.5,55.0,-122.5,55.0,-116.5,55.0,-110.5,55.0,-104.5,55.0,-98.5,55.0,-92.5,55.0,-86.5,55.0,-80.5,55.0,-74.5,55.0,-68.5,55.0,-62.5,55.0,-56.5,55.0,-50.5,55.0,-44.5,55.0,-38.5,55.0,-32.5,55.0,-26.5,55.0,-20.5,55.0,-14.5,55.0,-8.5,55.0,-2.5,55.0,3.5,55.0,9.5,55.0,15.5,55.0,21.5,55.0,27.5,55.0,33.5,55.0,39.5,55.0,45.5,55.0,51.5,55.0,57.5,55.0,63.5,55.0,69.5,55.0,75.5,55.0,81.5,55.0,87.5,55.0,93.5,55.0,99.5,55.0,105.5,55.0,111.5,55.0,117.5,55.0,123.5,55.0,129.5,55.0,135.5,55.0,141.5,55.0,147.5,55.0,153.5,55.0,159.5,55.0,165.5,55.0]};
+        var MASK = {"natalie":{"cw":185,"ch":45,"W":1106,"H":269,"b":"AAAAAAAAAAAAAAAAAAAAAP/jPwAAAAAAAAAAAAAAAAAAAAAAAAAA/sd/AAAAAAAAAAAAAAAAAAAAAAAAAAD8j/8AAAAAAAAAAAAAAADgPwAAAAAAAPgf/wEAAAAAAAAAAAAAAMB/AAAAAAAA8D/+AwAAAAAAAAAAAAAAgP8AAAAAAADgf/wHAAAAAAAAAAAAAAAA/wEAAAAAAMD/+A8AAAAAAAAAAAAAAAD+AwAAAAAAgP/xHwAAAAAAAAAAAAAAAPwHAAAAAAAA/+M/AAAAAAAAAAAAAAAA+A8AAAAAAAD+BwAAAAAAAAAAAAAAAADwHwAAAAAAAPwPAAAAAAAAAP8HAPD/A+A/AAAA+P8B+B8AAMD/A/Cf/z8A+P8fwP///wH+/w/wP/4D8P8f4L///wD8//+A////A/7/P+B//Afw///A////A/z//wP///8H/v//wP/4D/j//4P///8P/P//D/7//w/+//+D//Ef+P//D////x/4//8f/P//H/7//w//4z/w//8f/v//f/j//3/4//8//P//H/7Hf/D//3/8////8P/w//D//3/8f/x//I//8P/7//n/4P/hf4D/4T8AAPg/4P/4H//h/4D/838A/+N/AP7DfwAA8D+A//E//sP/AP7nfwD+x/8A/If/AADgPwD/43/8x/8B+N//APyP/wD8D/8BAMB/AP7H//iP/wHwv/8A+B8AAPw//gP4DwAA/o//8R//A8B//wHgPwCA/3/8B/AfAMD/H//jP/4DgP/+A8B/APz///gP4D8A/v8//sd//P////0HgP8A////8R/Af4D//3/8j//4////+w8A/4H////jP4D/wP////gf//H/////HwD+g////8d/AP/h////8T/+4/////8/APyH////j/8A/sP////jf/zH/////38A+I////kf/wH8x////Mf/+I///////wDwH/8f8D/+A/iP/w/4j//xH/8BAAD/AeA//g/gf/wH8J//A/Af/+M//gMAAP4DwH/+D8D/+A/gP/8D8D/+x3/8DwAA/AeA//wPwP/xH8B//gfgf/yP//gfAAD4DwD/+R+A/+N/wP/8B+D/+B//8X8A/vcfAP7zP4D/x//B//kfwP/xP/7D/wH+7z8A/Od/gP+P/8f/8T/A/+N//If/B/7PfwD4z//B/x/////j/+D/x//4D/7//5//APCf////P/z//8f///+P//Ef/P//H/8B4D/+//9/+P//h////x//4z/w//8//gPAf/z////g//8H/v//P/7Hf8D//z/8B4D/8P///4H//w/8//9//I//AP//P/gPAP/B////A/7/B/D/v//4H/8B/P8/8B8A/gP/f/4H8P8HgP8///E//gPg/x8A"},"kuo":{"cw":99,"ch":46,"W":591,"H":274,"b":"/wEAAAAAAAAAAAAA+A8AAAAAAAAAAAAAwH8AAAAAAAAAAAAAAP4DAAAAAAAAAAAAAPAfAAAAAAAAAAAAAID/AAAAAAAAAAAAAAD8BwAAAAAAAAAAAADgPwAAAAAAAAAAAAAA/wEAAAAAAAAAAAAA+A8AAAAAAAAAAAAAwH8AAAAAAAAAAAAAAP4DAAAAAAAAAOD/AfAfwP/zHwD+A+D/P4D/AP+f/wDwH8D//wf8B/h//AeA/wD//3/gP+D/4T8A/Af8//8H/4H/B/8B4D/w//9/+A/+H/gPAP/B////x3/4f8B/APgP/v//f/7j/wH+A8B/+P/A//Of/wfwHwD+w/8B/J///B+A/wDwH/8HwP/9938A/AeA//gfAPzv//8B4D8A/Mf/AOB///8PAP8B4D/+BwD+////APgPAP/5HwDw////B8B/APjP/wCA////fwD+A8B//gcA/P///wPwHwD+8z8A4P///z+A/wDwn/8BAP////8B/AeA//wPAPj///0f4D8A/Md/AMD//+f/AP8B4D/+BwD++x/+D/gPgP/xPwD433/wf8D/APyP/wPA//4D/wf+B/B//B8A//cf+D/wf8D/w/8B/J//gP+D/wf/H/4/+P/8B/wf/P///+D////jP8D/wf///wf///8f/wH+D/7//z/w//9/+A/g/+D///8B////wX8A/wf+//8P8P//B/4D8H/g/99/AP7/H/AfgP8D/j/+A+D/PwAAAAAAwH8AAAD4PwAA"},"icon":{"cw":52,"ch":58,"W":306,"H":342,"b":"4H8AAOB/gP+P/7//D/z//////8H//////z/+///////j//////8//v//////9///////f/////////f//////3/+///////n//////8//v//////w///////H/z//////4H//////w/4//////+B//////8f/P//////wf//////H/z//////8P//////z/8///////D//////8//P//////w///////P/z//////+P//////z/////////3//////9/////////9///////f/////////f//////3/+///////D//////8f+P//////gf//////H/j//////4H//////x/4//////+B//////8f+P//////gf//////H/j//////4H//////x/w//////8B//////8f8P//////Af//////H/D//////wH//////x/w//////8B//////8f8P//////Af//////DwD4/////wAAAAAAAAA="},"speech":{"cw":64,"ch":19,"W":383,"H":112,"b":"+P///////x/4////////H/j///////8f+P///////x/4////////H/j///////8f+P///////x/8////////H/7///////8f/v///////x/+////////H/z///////8f+P///////x/4////////H/j///////8f+P///////x/4////////H/j///////8f+P///////w8="}};
+        var KEYS = {"natalie": [[636.41, 697.6, 0]], "kuo": [[647.49, 431.2, 0], [413.58, 416.18, -8.7], [306.48, 473.98, -8.7]], "icon": [[794.3, 393.0, 0], [780.8, 362.8, -15], [746.8, 417.8, -15], [742.6, 425.2, -19.9]], "speech": [[267.0, -30.5, 0], [659.2, 173.0, 0], [949.1, 134.2, 17], [1102.8, 549.7, 19.8]]};
+        var DIM = {"natalie": {"w": 1106.0, "h": 269.0}, "kuo": {"w": 591.0, "h": 274.0}, "icon": {"w": 306, "h": 342}, "speech": {"w": 383.0, "h": 112.0}};
+
+        var G = 5200; // gravity, design units per second²
+
+        function easeInOut(u) {
+          return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+        }
+        function easeOut(u) {
+          return 1 - Math.pow(1 - u, 3);
+        }
+
+        // ---- A planned path for one piece: drops, hops, small settle bounces ----
+        function Mover(x, y, r, s) {
+          this.x = x;
+          this.y = y;
+          this.r = r;
+          this.s = s == null ? 1 : s;
+          this.t = 0;
+          this.segs = [];
+        }
+        Mover.prototype.push = function (sg) {
+          sg.x0 = this.x;
+          sg.y0 = sg.y0 == null ? this.y : sg.y0;
+          sg.r0 = this.r;
+          sg.s0 = this.s;
+          this.segs.push(sg);
+          this.x = sg.x1;
+          this.y = sg.y1;
+          this.r = sg.r1;
+          this.s = sg.s1;
+          this.t = sg.t1;
+        };
+        // wait in place until time t
+        Mover.prototype.at = function (t) {
+          if (t > this.t) this.push({ k: "hold", t0: this.t, t1: t, x1: this.x, y1: this.y, r1: this.r, s1: this.s });
+        };
+        // fall straight down from rest
+        Mover.prototype.drop = function (t0, x, y, r) {
+          this.at(t0);
+          var d = Math.sqrt((2 * Math.max(y - this.y, 1)) / G);
+          this.push({ k: "ball", t0: t0, t1: t0 + d, v0: 0, x1: x, y1: y, r1: r, s1: this.s, xe: 1 });
+        };
+        // bounce up by "peak" and land at x,y
+        Mover.prototype.hop = function (x, y, r, peak, s) {
+          var top = Math.min(this.y, y) - peak;
+          var tu = Math.sqrt((2 * (this.y - top)) / G);
+          var td = Math.sqrt((2 * (y - top)) / G);
+          this.push({ k: "ball", t0: this.t, t1: this.t + tu + td, v0: -G * tu, x1: x, y1: y, r1: r, s1: s == null ? this.s : s, xe: 0 });
+        };
+        // heavy, low bounces that die out quickly
+        Mover.prototype.settle = function (h) {
+          while (h > 2) {
+            var d = Math.sqrt((2 * h) / G);
+            this.push({ k: "ball", t0: this.t, t1: this.t + 2 * d, v0: -G * d, x1: this.x, y1: this.y, r1: this.r, s1: this.s, xe: 0 });
+            h *= 0.22;
+          }
+        };
+        Mover.prototype.ease = function (t0, dur, x, y, r) {
+          this.at(t0);
+          this.push({ k: "ease", t0: t0, t1: t0 + dur, x1: x, y1: y, r1: r, s1: this.s });
+        };
+        Mover.prototype.sample = function (t) {
+          var sg = null;
+          for (var i = 0; i < this.segs.length; i++) {
+            if (t < this.segs[i].t1) {
+              sg = this.segs[i];
+              break;
+            }
+          }
+          if (!sg) return { x: this.x, y: this.y, r: this.r, s: this.s };
+          if (t < sg.t0) t = sg.t0;
+          var d = t - sg.t0;
+          var u = sg.t1 > sg.t0 ? d / (sg.t1 - sg.t0) : 1;
+          if (sg.k === "hold") return { x: sg.x0, y: sg.y0, r: sg.r0, s: sg.s0 };
+          if (sg.k === "ease") {
+            var e = easeOut(u);
+            return { x: sg.x0 + (sg.x1 - sg.x0) * e, y: sg.y0 + (sg.y1 - sg.y0) * e, r: sg.r0 + (sg.r1 - sg.r0) * e, s: sg.s0 };
+          }
+          var xe = sg.xe ? easeInOut(u) : u;
+          var re = easeInOut(u);
+          return {
+            x: sg.x0 + (sg.x1 - sg.x0) * xe,
+            y: sg.y0 + sg.v0 * d + 0.5 * G * d * d,
+            r: sg.r0 + (sg.r1 - sg.r0) * re,
+            s: sg.s0 + (sg.s1 - sg.s0) * re,
+          };
+        };
+
+        // outline points of a piece, moved + rotated into place
+        function worldPoints(b) {
+          var a = (b.r * Math.PI) / 180,
+            c = Math.cos(a),
+            n = Math.sin(a),
+            p = PTS[b.k],
+            o = [];
+          for (var i = 0; i < p.length; i += 2) o.push(b.x + p[i] * c - p[i + 1] * n, b.y + p[i] * n + p[i + 1] * c);
+          return o;
+        }
+        // left/right extent of a piece at rotation r
+        function extent(k, r) {
+          var a = (r * Math.PI) / 180,
+            c = Math.cos(a),
+            n = Math.sin(a),
+            p = PTS[k],
+            lo = 1e9,
+            hi = -1e9;
+          for (var i = 0; i < p.length; i += 2) {
+            var x = p[i] * c - p[i + 1] * n;
+            if (x < lo) lo = x;
+            if (x > hi) hi = x;
+          }
+          return [lo, hi];
+        }
+        function maskOf(k) {
+          var mm = MASK[k];
+          if (!mm.bits) {
+            var s = atob(mm.b);
+            mm.bits = new Uint8Array(s.length);
+            for (var i = 0; i < s.length; i++) mm.bits[i] = s.charCodeAt(i);
+          }
+          return mm;
+        }
+
+        var sec = document.getElementById("intro");
+        var home = document.getElementById("home");
+        var els = {};
+        sec.querySelectorAll(".piece").forEach(function (el) {
+          els[el.dataset.k] = el;
+        });
+        var mouth = sec.querySelector(".mouth-open");
+
+        var S = 1; // px per design unit
+        var Wd = 1280; // screen width in design units
+        var floor = 832; // floor line in design units
+        var mv = null; // planned paths
+        var fin = null; // resting spots
+        var bodies = null; // live pieces after the drop
+        var HIT = 0; // time the bubble hits the icon
+        var END = 0; // time the drop is over
+        var lastT = null;
+        var skipped = false;
+        var held = null;
+        var z = 10;
+        var loop = false;
+        var scrolled = false;
+
+        // ---------- sizing ----------
+        function layout() {
+          var W = sec.clientWidth,
+            H = sec.clientHeight;
+          S = Math.min(W / 1300, H / 832); // 1300 keeps all four pieces side by side on phones
+          Wd = W / S;
+          floor = H / S;
+          for (var k in els) {
+            var f = DIM[k];
+            els[k].style.width = f.w * S + "px";
+            els[k].style.height = f.h * S + "px";
+            els[k].style.marginLeft = (-f.w * S) / 2 + "px";
+            els[k].style.marginTop = (-f.h * S) / 2 + "px";
+          }
+          if (bodies) for (var q in bodies) put(bodies[q]);
+          else if (lastT != null) frame(lastT);
+        }
+        function X(x) {
+          return Wd / 2 + (x - 640);
+        }
+        function Y(y) {
+          return floor - (832 - y);
+        }
+
+        // ---------- collisions (pixel masks of each vector) ----------
+        function inside(o, x, y) {
+          var m = o.m;
+          var a = (-o.r * Math.PI) / 180,
+            c = Math.cos(a),
+            n = Math.sin(a),
+            dx = x - o.x,
+            dy = y - o.y;
+          var lx = dx * c - dy * n + m.W / 2,
+            ly = dx * n + dy * c + m.H / 2;
+          if (lx < 0 || ly < 0 || lx >= m.W || ly >= m.H) return false;
+          var i = ((ly / 6) | 0) * m.cw + ((lx / 6) | 0);
+          return (m.bits[i >> 3] >> (i & 7)) & 1;
+        }
+        function pts(o) {
+          var key = o.x + "," + o.y + "," + o.r;
+          if (o.pk !== key) {
+            o.pk = key;
+            o.wp = worldPoints(o);
+          }
+          return o.wp;
+        }
+        // how many outline points overlap the floor, screen edges or other pieces
+        function hits(b, world) {
+          var h = 0,
+            wb = pts(b);
+          for (var i = 0; i < wb.length; i += 2) {
+            if (wb[i + 1] > floor) h++;
+            if (wb[i] < 0 || wb[i] > Wd) h++;
+          }
+          for (var k in world) {
+            var o = world[k];
+            if (o === b) continue;
+            for (var j = 0; j < wb.length; j += 2) if (inside(o, wb[j], wb[j + 1])) h++;
+            var wo = pts(o);
+            for (var l = 0; l < wo.length; l += 2) if (inside(b, wo[l], wo[l + 1])) h++;
+          }
+          return h;
+        }
+        function pair(b, o) {
+          var h = 0,
+            wb = pts(b),
+            wo = pts(o);
+          for (var i = 0; i < wb.length; i += 2) if (inside(o, wb[i], wb[i + 1])) h++;
+          for (var j = 0; j < wo.length; j += 2) if (inside(b, wo[j], wo[j + 1])) h++;
+          return h;
+        }
+
+        // drop a piece straight down until it rests on something
+        function fallRest(o, world) {
+          var n = 0;
+          while (hits(o, world) > 0 && n++ < 400) o.y -= 2;
+          n = 0;
+          while (n++ < 3000) {
+            o.y += 2;
+            if (hits(o, world) > 0) {
+              o.y -= 2;
+              break;
+            }
+          }
+        }
+        // find a resting spot; "lean" slides it left until it touches that piece
+        function place(k, x, y, r, others, lean) {
+          var o = { k: k, x: x, y: y, r: r, m: maskOf(k) };
+          var world = {};
+          others.forEach(function (q) {
+            world[q.k] = q;
+          });
+          fallRest(o, world);
+          if (lean) {
+            for (var n = 0; n < 1500; n++) {
+              o.x -= 2;
+              if (hits(o, world) > 0) {
+                var kq = world[typeof lean === "string" ? lean : "kuo"];
+                if (kq && pair(o, kq) > 0) {
+                  o.x += 2;
+                  break;
+                }
+                var y0 = o.y,
+                  c = 0;
+                while (hits(o, world) > 0 && c++ < 30) o.y -= 2;
+                if (hits(o, world) > 0) {
+                  o.y = y0;
+                  o.x += 2;
+                  break;
+                }
+              }
+              var d = 0;
+              while (d++ < 3000) {
+                o.y += 2;
+                if (hits(o, world) > 0) {
+                  o.y -= 2;
+                  break;
+                }
+              }
+            }
+          }
+          return o;
+        }
+
+        // ---------- plan the drop for this screen ----------
+        function build() {
+          var K = KEYS,
+            cx = Wd / 2;
+          fin = {};
+          fin.natalie = place("natalie", X(K.natalie[0][0]), Y(K.natalie[0][1]) - 40, 0, []);
+          var kr = K.kuo[2][2],
+            ke = extent("kuo", kr);
+          fin.kuo = place("kuo", -ke[0] + 2, Y(K.kuo[2][1]) - 80, kr, [fin.natalie]);
+          var ir = K.icon[3][2],
+            ie = extent("icon", ir);
+          fin.icon = place("icon", fin.kuo.x + ke[1] - ie[0] + 8, -400, ir, [fin.natalie, fin.kuo], true);
+          var pre = { x: fin.icon.x + 4.2, y: fin.icon.y - 7.4, r: K.icon[2][2] };
+          var hit = { x: pre.x - 87.6, y: pre.y - 244.8 };
+          var mid = { x: hit.x + 289.9, y: hit.y - 38.8 };
+          var st = { x: hit.x - 392.2, y: Math.min(hit.y - 203.5, -80) };
+          var sr = K.speech[3][2],
+            se = extent("speech", sr),
+            ie3 = extent("icon", fin.icon.r);
+          fin.speech = place(
+            "speech",
+            Math.min(Wd - se[1] - 2, fin.icon.x + ie3[1] - se[0] + 40),
+            Math.min(mid.y, floor - 300),
+            sr,
+            [fin.natalie, fin.kuo, fin.icon],
+            "icon"
+          );
+
+          var nat = new Mover(cx, -200, 0);
+          nat.drop(0.15, fin.natalie.x, fin.natalie.y, 0);
+          nat.settle(34);
+
+          var kuo = new Mover(cx, -300, -4.7);
+          kuo.drop(0.9, X(K.kuo[0][0]), Math.min(Y(K.kuo[0][1]), fin.natalie.y - 272), K.kuo[0][2]);
+          kuo.hop(X(K.kuo[1][0]), Y(K.kuo[1][1]), K.kuo[1][2], 60);
+          kuo.hop(fin.kuo.x, fin.kuo.y, fin.kuo.r, Math.max(38, Math.abs(fin.kuo.x - kuo.x) * 0.12));
+          kuo.settle(12);
+
+          var icon = new Mover(cx, -380, -15.6);
+          icon.drop(kuo.t - 0.2, X(K.icon[0][0]), Math.min(Y(K.icon[0][1]), fin.natalie.y - 305), K.icon[0][2]);
+          icon.hop(X(K.icon[1][0]), Y(K.icon[1][1]), K.icon[1][2], 52);
+          icon.hop(pre.x, pre.y, pre.r, Math.max(30, Math.abs(pre.x - icon.x) * 0.12));
+          icon.settle(10);
+
+          var sp = new Mover(st.x, st.y, 0, 0.481);
+          sp.at(icon.t + 0.1);
+          sp.hop(hit.x, hit.y, 0, 40, 1);
+          HIT = sp.t;
+          sp.hop(mid.x, mid.y, K.speech[2][2], 46);
+          sp.hop(fin.speech.x, fin.speech.y, fin.speech.r, Math.max(26, Math.abs(fin.speech.x - sp.x) * 0.12));
+          sp.settle(9);
+
+          icon.ease(Math.max(HIT, icon.t), 0.22, fin.icon.x, fin.icon.y, fin.icon.r);
+          icon.settle(5);
+
+          mv = { natalie: nat, kuo: kuo, icon: icon, speech: sp };
+          END = Math.max(nat.t, kuo.t, icon.t, sp.t);
+        }
+
+        // ---------- play the planned drop ----------
+        function frame(t) {
+          lastT = t;
+          for (var k in mv) {
+            var p = mv[k].sample(t);
+            var ex = extent(k, p.r);
+            p.x = Math.max(-ex[0] * p.s, Math.min(Wd - ex[1] * p.s, p.x)); // stay inside the screen sides
+            els[k].style.visibility = "visible";
+            els[k].style.transform = "translate(" + p.x * S + "px," + p.y * S + "px) rotate(" + p.r + "deg) scale(" + p.s + ")";
+          }
+          mouth.style.opacity = t >= HIT ? 1 : 0;
+        }
+        function put(b) {
+          b.el.style.transform = "translate(" + b.x * S + "px," + b.y * S + "px) rotate(" + b.r + "deg)";
+        }
+
+        // ---------- lock scrolling until the drop is over ----------
+        var lockState = null;
+        var SCROLL_KEYS = [" ", "ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End"];
+        function stopEvent(e) {
+          e.preventDefault();
+        }
+        function onKey(e) {
+          // Escape, Enter or Tab skips the intro
+          if (["Escape", "Enter", "Tab"].indexOf(e.key) >= 0 && !bodies) {
+            e.preventDefault();
+            skipped = true;
+            return;
+          }
+          if (SCROLL_KEYS.indexOf(e.key) >= 0) e.preventDefault();
+        }
+        function lock() {
+          lockState = [document.documentElement.style.overflow, document.body.style.overflow];
+          document.documentElement.style.overflow = "hidden";
+          document.body.style.overflow = "hidden";
+          window.addEventListener("wheel", stopEvent, { passive: false });
+          window.addEventListener("touchmove", stopEvent, { passive: false });
+          window.addEventListener("keydown", onKey);
+          window.scrollTo(0, 0);
+        }
+        function unlock() {
+          if (!lockState) return;
+          document.documentElement.style.overflow = lockState[0];
+          document.body.style.overflow = lockState[1];
+          lockState = null;
+          window.removeEventListener("wheel", stopEvent);
+          window.removeEventListener("touchmove", stopEvent);
+          window.removeEventListener("keydown", onKey);
+        }
+        function toHome() {
+          if (scrolled) return;
+          scrolled = true;
+          unlock();
+          home.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        }
+
+        // ---------- after the drop: live physics + dragging ----------
+        // Each piece is a rigid body: gravity, rotation, a low bounce, friction,
+        // and throw speed from the drag. The floor line and both screen sides
+        // are solid. Pieces fall asleep once still. "natalie" only wakes when
+        // grabbed or hit hard, so it doesn't drift.
+        function finish() {
+          if (bodies) return;
+          bodies = {};
+          for (var k in fin) {
+            var f = fin[k];
+            bodies[k] = { k: k, el: els[k], x: f.x, y: f.y, r: f.r, awake: false, m: f.m };
+            put(bodies[k]);
+          }
+          mouth.style.opacity = 1;
+          setTimeout(toHome, skipped || reduceMotion ? 150 : 600);
+        }
+
+        // mass + spin resistance from the piece's pixel mask
+        function body(b) {
+          if (b.inv !== undefined) return;
+          var m = b.m,
+            n = 0,
+            ii = 0;
+          for (var j = 0; j < m.ch; j++)
+            for (var i = 0; i < m.cw; i++) {
+              var q = j * m.cw + i;
+              if ((m.bits[q >> 3] >> (q & 7)) & 1) {
+                n++;
+                var lx = i * 6 + 3 - m.W / 2,
+                  ly = j * 6 + 3 - m.H / 2;
+                ii += lx * lx + ly * ly;
+              }
+            }
+          b.inv = 1 / Math.max(1, n * 36);
+          b.iinv = 1 / Math.max(1, ii * 36);
+          b.vx = b.vx || 0;
+          b.vy = b.vy || 0;
+          b.w = b.w || 0;
+          b.still = 0;
+        }
+
+        // outward surface direction of piece o at world point (x, y)
+        function nrm(o, x, y) {
+          var m = o.m;
+          var a = (-o.r * Math.PI) / 180,
+            c = Math.cos(a),
+            s = Math.sin(a),
+            dx = x - o.x,
+            dy = y - o.y;
+          var lx = dx * c - dy * s + m.W / 2,
+            ly = dx * s + dy * c + m.H / 2;
+          var ci = (lx / 6) | 0,
+            cj = (ly / 6) | 0,
+            gx = 0,
+            gy = 0;
+          for (var j = -2; j <= 2; j++)
+            for (var i = -2; i <= 2; i++) {
+              var u = ci + i,
+                v = cj + j,
+                f = 0;
+              if (u >= 0 && v >= 0 && u < m.cw && v < m.ch) {
+                var q = v * m.cw + u;
+                f = (m.bits[q >> 3] >> (q & 7)) & 1;
+              }
+              if (!f) {
+                gx += i;
+                gy += j;
+              }
+            }
+          var L = Math.hypot(gx, gy);
+          if (L < 1e-6) {
+            gx = lx - m.W / 2;
+            gy = ly - m.H / 2;
+            L = Math.hypot(gx, gy) || 1;
+          }
+          gx /= L;
+          gy /= L;
+          var b = (o.r * Math.PI) / 180,
+            cb = Math.cos(b),
+            sb = Math.sin(b);
+          return [gx * cb - gy * sb, gx * sb + gy * cb];
+        }
+
+        // one contact per thing piece A touches: the floor, a side, or another piece
+        function contacts(A) {
+          var out = [],
+            wa = pts(A);
+          var fx = 0, fy = 0, fd = 0, fn = 0, lx = 0, ly = 0, ld = 0, ln = 0, rx = 0, ry = 0, rd = 0, rn = 0;
+          for (var i = 0; i < wa.length; i += 2) {
+            var x = wa[i],
+              y = wa[i + 1];
+            if (y > floor) { fx += x; fy += y; fd = Math.max(fd, y - floor); fn++; }
+            if (x < 0) { lx += x; ly += y; ld = Math.max(ld, -x); ln++; }
+            if (x > Wd) { rx += x; ry += y; rd = Math.max(rd, x - Wd); rn++; }
+          }
+          if (fn) out.push({ B: null, px: fx / fn, py: fy / fn, nx: 0, ny: -1, d: fd });
+          if (ln) out.push({ B: null, px: lx / ln, py: ly / ln, nx: 1, ny: 0, d: ld });
+          if (rn) out.push({ B: null, px: rx / rn, py: ry / rn, nx: -1, ny: 0, d: rd });
+          for (var k in bodies) {
+            var B = bodies[k];
+            if (B === A) continue;
+            var px = 0, py = 0, nx = 0, ny = 0, d = 0, n = 0, g, s2;
+            for (var a = 0; a < wa.length; a += 2) {
+              var ax = wa[a], ay = wa[a + 1];
+              if (!inside(B, ax, ay)) continue;
+              g = nrm(B, ax, ay);
+              s2 = 0;
+              while (s2 < 12 && inside(B, ax + g[0] * s2 * 2, ay + g[1] * s2 * 2)) s2++;
+              px += ax; py += ay; nx += g[0]; ny += g[1];
+              d = Math.max(d, s2 * 2);
+              n++;
+            }
+            var wb = pts(B);
+            for (var b = 0; b < wb.length; b += 2) {
+              var bx = wb[b], by = wb[b + 1];
+              if (!inside(A, bx, by)) continue;
+              g = nrm(A, bx, by);
+              s2 = 0;
+              while (s2 < 12 && inside(A, bx + g[0] * s2 * 2, by + g[1] * s2 * 2)) s2++;
+              px += bx; py += by; nx -= g[0]; ny -= g[1];
+              d = Math.max(d, s2 * 2);
+              n++;
+            }
+            if (n) {
+              var L = Math.hypot(nx, ny) || 1;
+              out.push({ B: B, px: px / n, py: py / n, nx: nx / L, ny: ny / L, d: d });
+            }
+          }
+          return out;
+        }
+
+        // push apart + bounce/friction impulse for one contact
+        function solve(A, c) {
+          var B = c.B,
+            hb = held;
+          var ia = A.inv,
+            iia = A.iinv;
+          var dyn = B && B !== hb && B.awake;
+          var ib = dyn ? B.inv : 0,
+            iib = dyn ? B.iinv : 0;
+          var rax = c.px - A.x,
+            ray = c.py - A.y;
+          var rbx = c.px - (B ? B.x : 0),
+            rby = c.py - (B ? B.y : 0);
+          var bvx = B ? (B === hb ? B.hvx || 0 : B.vx || 0) : 0,
+            bvy = B ? (B === hb ? B.hvy || 0 : B.vy || 0) : 0,
+            bw = B && B !== hb ? B.w || 0 : 0;
+          var vx = A.vx - A.w * ray - (bvx - bw * rby),
+            vy = A.vy + A.w * rax - (bvy + bw * rbx);
+          var vn = vx * c.nx + vy * c.ny;
+          var tot = ia + (dyn ? ib : 0);
+          var corr = Math.max(0, c.d - 0.5) * 0.6;
+          A.x += (c.nx * corr * ia) / tot;
+          A.y += (c.ny * corr * ia) / tot;
+          if (dyn) {
+            B.x -= (c.nx * corr * ib) / tot;
+            B.y -= (c.ny * corr * ib) / tot;
+          }
+          // a hard hit wakes a resting piece (natalie needs a much harder hit)
+          if (B && !dyn && B !== hb && !B.awake && vn < (B.k === "natalie" ? -900 : -120)) B.awake = true;
+          if (vn >= 0) return;
+          var ran = rax * c.ny - ray * c.nx,
+            rbn = rbx * c.ny - rby * c.nx;
+          var e = vn < -300 ? 0.22 : 0; // low bounce, none for gentle contact
+          var kk = ia + ib + ran * ran * iia + rbn * rbn * iib;
+          var j = (-(1 + e) * vn) / kk;
+          var tx = -c.ny,
+            ty = c.nx;
+          var vt = vx * tx + vy * ty;
+          var rat = rax * ty - ray * tx,
+            rbt = rbx * ty - rby * tx;
+          var kt = ia + ib + rat * rat * iia + rbt * rbt * iib;
+          var mu = 0.55; // friction
+          var jt = Math.max(-mu * j, Math.min(mu * j, -vt / kt));
+          var Px = c.nx * j + tx * jt,
+            Py = c.ny * j + ty * jt;
+          A.vx += Px * ia;
+          A.vy += Py * ia;
+          A.w += (rax * Py - ray * Px) * iia;
+          if (dyn) {
+            B.vx -= Px * ib;
+            B.vy -= Py * ib;
+            B.w -= (rbx * Py - rby * Px) * iib;
+          }
+        }
+
+        // one physics step; returns true while anything is still moving
+        function simulate(dt) {
+          var hb = held;
+          var all = Object.keys(bodies).map(function (k) {
+            return bodies[k];
+          });
+          all.forEach(body);
+          var act = all.filter(function (o) {
+            return o.awake && o !== hb;
+          });
+          if (!act.length) return false;
+          var N = 4,
+            h = dt / N;
+          for (var s = 0; s < N; s++) {
+            act.forEach(function (o) {
+              o.vy += G * h;
+              o.x += o.vx * h;
+              o.y += o.vy * h;
+              o.r += (o.w * h * 180) / Math.PI;
+              o.vx *= 0.9995;
+              o.w *= Math.pow(0.6, h);
+            });
+            for (var it = 0; it < 2; it++)
+              act.forEach(function (o) {
+                contacts(o).forEach(function (c) {
+                  solve(o, c);
+                });
+              });
+          }
+          act.forEach(function (o) {
+            // never past the screen sides
+            var e = extent(o.k, o.r);
+            if (o.x + e[0] < 0) {
+              o.x = -e[0];
+              if (o.vx < 0) o.vx = -o.vx * 0.2;
+            }
+            if (o.x + e[1] > Wd) {
+              o.x = Wd - e[1];
+              if (o.vx > 0) o.vx = -o.vx * 0.2;
+            }
+            if (o.y > floor + 400) {
+              o.y = floor - 200;
+              o.vy = 0;
+            }
+            // sleep after ~0.35s without real movement
+            if (o.ax === undefined || Math.hypot(o.x - o.ax, o.y - o.ay) > 3 || Math.abs(o.r - o.ar) > 1.5) {
+              o.ax = o.x;
+              o.ay = o.y;
+              o.ar = o.r;
+              o.still = 0;
+            } else {
+              o.still += dt;
+              if (o.still > 0.35) {
+                o.awake = false;
+                o.vx = o.vy = o.w = 0;
+                o.still = 0;
+                o.ax = undefined;
+              }
+            }
+            put(o);
+          });
+          return all.some(function (o) {
+            return o.awake && o !== hb;
+          });
+        }
+
+        function wake(b) {
+          body(b);
+          b.awake = true;
+          b.still = 0;
+          if (loop) return;
+          loop = true;
+          var last = 0;
+          function step(now) {
+            var dt = last ? Math.min(0.033, (now - last) / 1000) : 0.016;
+            last = now;
+            var busy = !!held;
+            var hb = held;
+            // a grabbed piece turns upright
+            if (hb && hb.r !== 0) {
+              hb.r = Math.abs(hb.r) < 0.3 ? 0 : hb.r * Math.pow(0.0005, dt);
+              put(hb);
+            }
+            if (simulate(dt)) busy = true;
+            if (busy) requestAnimationFrame(step);
+            else loop = false;
+          }
+          requestAnimationFrame(step);
+        }
+
+        // is piece o resting against piece b?
+        function touching(o, b) {
+          var x = b.x,
+            y = b.y,
+            t = false,
+            offs = [[0, -6], [0, 6], [-6, 0], [6, 0]];
+          for (var i = 0; i < offs.length; i++) {
+            b.x = x + offs[i][0];
+            b.y = y + offs[i][1];
+            b.pk = null;
+            if (pair(o, b) > 0) {
+              t = true;
+              break;
+            }
+          }
+          b.x = x;
+          b.y = y;
+          b.pk = null;
+          return t;
+        }
+
+        // move the held piece toward the pointer without passing through others
+        function tryMove(b, dx, dy) {
+          var x0 = b.x,
+            y0 = b.y,
+            h0 = hits(b, bodies);
+          b.x = x0 + dx;
+          b.y = y0 + dy;
+          if (hits(b, bodies) <= h0) return true;
+          b.x = x0;
+          b.y = y0;
+          return false;
+        }
+        function slide(b, tx, ty) {
+          var n = Math.max(1, Math.ceil(Math.hypot(tx - b.x, ty - b.y) / 6));
+          for (var s = 0; s < n; s++) {
+            var dx = (tx - b.x) / (n - s),
+              dy = (ty - b.y) / (n - s);
+            if (tryMove(b, dx, dy)) continue;
+            var ax = tryMove(b, dx, 0),
+              ay = tryMove(b, 0, dy);
+            if (!ax && !ay) break;
+          }
+        }
+
+        function pointerPos(e) {
+          var r = sec.getBoundingClientRect();
+          return [(e.clientX - r.left) / S, (e.clientY - r.top) / S];
+        }
+
+        Object.keys(els).forEach(function (k) {
+          var el = els[k];
+          el.addEventListener("pointerdown", function (e) {
+            if (!bodies) return;
+            var b = bodies[k];
+            body(b);
+            var p = pointerPos(e);
+            b.dx = b.x - p[0];
+            b.dy = b.y - p[1];
+            b.vx = b.vy = b.w = 0;
+            b.hvx = b.hvy = 0;
+            b.ht = performance.now();
+            held = b;
+            // pieces resting on this one start falling (natalie stays put)
+            for (var q in bodies) {
+              var o = bodies[q];
+              if (o !== b && o.k !== "natalie" && touching(o, b)) wake(o);
+            }
+            wake(b);
+            b.awake = false;
+            el.style.zIndex = ++z;
+            el.classList.add("is-held");
+            if (el.setPointerCapture) el.setPointerCapture(e.pointerId);
+            e.preventDefault();
+          });
+          el.addEventListener("pointermove", function (e) {
+            var b = held;
+            if (!b || b.el !== el) return;
+            var p = pointerPos(e);
+            var x0 = b.x,
+              y0 = b.y;
+            slide(b, p[0] + b.dx, Math.max(-200, p[1] + b.dy));
+            // remember how fast it's moving, for throwing
+            var now = performance.now(),
+              dt = Math.max(0.008, (now - b.ht) / 1000);
+            b.ht = now;
+            b.hvx = b.hvx * 0.5 + ((b.x - x0) / dt) * 0.5;
+            b.hvy = b.hvy * 0.5 + ((b.y - y0) / dt) * 0.5;
+            put(b);
+          });
+          function drop() {
+            var b = held;
+            if (!b || b.el !== el) return;
+            held = null;
+            el.classList.remove("is-held");
+            // flick = throw; holding still before letting go = plain drop
+            var f = (performance.now() - b.ht) / 1000 > 0.12 ? 0 : 1;
+            function cl(v) {
+              return Math.max(-2600, Math.min(2600, v * f));
+            }
+            b.vx = cl(b.hvx);
+            b.vy = cl(b.hvy);
+            b.w = 0;
+            wake(b);
+          }
+          el.addEventListener("pointerup", drop);
+          el.addEventListener("pointercancel", drop);
+          el.addEventListener("lostpointercapture", drop);
+        });
+
+        // click on the intro while it's playing = skip
+        sec.addEventListener("click", function () {
+          if (!bodies) skipped = true;
+        });
+
+        window.addEventListener("resize", function () {
+          layout();
+          // resized mid-intro: re-plan the drop for the new screen size
+          if (!bodies && mv) {
+            build();
+            if (lastT != null) frame(Math.min(lastT, END));
+          }
+          if (bodies) {
+            for (var k in bodies) {
+              var b = bodies[k],
+                e = extent(k, b.r);
+              b.x = Math.max(-e[0], Math.min(Wd - e[1], b.x));
+              put(b);
+              wake(b);
+            }
+          }
+        });
+
+        // ---------- start ----------
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+        lock();
+        layout();
+        build();
+
+        // wait (briefly) for the vector images so nothing pops in mid-fall
+        var imgs = Array.prototype.slice.call(sec.querySelectorAll("img"));
+        var ready = Promise.all(
+          imgs.map(function (img) {
+            return img.decode ? img.decode().catch(function () {}) : Promise.resolve();
+          })
+        );
+        var timeout = new Promise(function (res) {
+          setTimeout(res, 1500);
+        });
+        Promise.race([ready, timeout]).then(function () {
+          var t0 = performance.now();
+          function step() {
+            var t = skipped || reduceMotion ? END : (performance.now() - t0) / 1000;
+            frame(Math.min(t, END));
+            if (t < END) requestAnimationFrame(step);
+            else finish();
+          }
+          requestAnimationFrame(step);
+        });
+      })();
     </script>
   </body>
 </html>
