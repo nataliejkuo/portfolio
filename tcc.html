@@ -1068,8 +1068,14 @@
             padding-right: 14px;
           }
 
+          .mobile-bar .train ul {
+            justify-content: space-between;
+            font-size: 12px;
+            letter-spacing: -0.04em;
+          }
+
           .mobile-bar li {
-            flex: 1 1 auto;
+            flex: none;
           }
         }
 
@@ -1164,23 +1170,22 @@
           height: 6px;
         }
 
-        .mobile-current {
-          margin-left: auto;
-          font-size: 13px;
-          white-space: nowrap;
+        /* section train line on its own row under avatar + back */
+        .mobile-bar .train {
+          flex: 1 1 100%;
+          margin-top: 2px;
         }
 
-        /* reading progress along the bottom edge of the bar */
-        .mobile-progress {
-          position: absolute;
-          left: 0;
-          right: 0;
-          bottom: -1px;
-          height: 2px;
-          background: var(--color-primary);
+        .mobile-bar .track {
+          left: 10%;
+          right: 10%;
+        }
+
+        .mobile-bar .track-fill {
           transform: scaleX(var(--progress, 0));
           transform-origin: left;
         }
+
 
         .cs-main {
           gap: 40px;
@@ -1398,8 +1403,41 @@
           <svg aria-hidden="true" viewBox="0 0 7 6" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="M7 3H1M3.5 0.5 1 3l2.5 2.5" /></svg>
           <span class="visually-hidden"> to all work</span>
         </a>
-        <span class="mobile-current" id="mobile-current" aria-hidden="true">01 context</span>
-        <span class="mobile-progress" id="mobile-progress" aria-hidden="true"></span>
+        <nav aria-label="Case study sections" class="train" id="section-nav-m">
+            <span class="track" aria-hidden="true"><span class="track-fill" id="track-fill-m"></span></span>
+            <ul>
+              <li>
+                <a href="#context" class="nav-item">
+                  <span class="marker" aria-hidden="true"><span class="stop"></span><img class="here" src="assets/icons/star-selected.svg" alt="" /></span>
+                  <span class="underline">context</span>
+                </a>
+              </li>
+              <li>
+                <a href="#research" class="nav-item">
+                  <span class="marker" aria-hidden="true"><span class="stop"></span><img class="here" src="assets/icons/star-selected.svg" alt="" /></span>
+                  <span class="underline">research</span>
+                </a>
+              </li>
+              <li>
+                <a href="#process" class="nav-item">
+                  <span class="marker" aria-hidden="true"><span class="stop"></span><img class="here" src="assets/icons/star-selected.svg" alt="" /></span>
+                  <span class="underline">process</span>
+                </a>
+              </li>
+              <li>
+                <a href="#product" class="nav-item">
+                  <span class="marker" aria-hidden="true"><span class="stop"></span><img class="here" src="assets/icons/star-selected.svg" alt="" /></span>
+                  <span class="underline">product</span>
+                </a>
+              </li>
+              <li>
+                <a href="#reflection" class="nav-item">
+                  <span class="marker" aria-hidden="true"><span class="stop"></span><img class="here" src="assets/icons/star-selected.svg" alt="" /></span>
+                  <span class="underline">reflection</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
       </header>
 
       <div class="layout">
@@ -1884,12 +1922,24 @@
         var sections = links.map(function (a) {
           return document.querySelector(a.getAttribute("href"));
         });
-        var mobileCurrent = document.getElementById("mobile-current");
-        var mobileProgress = document.getElementById("mobile-progress");
+        var mnav = document.getElementById("section-nav-m");
+        var mlinks = Array.prototype.slice.call(mnav.querySelectorAll(".nav-item"));
+        var mfill = document.getElementById("track-fill-m");
         var main = document.getElementById("main");
-        var labels = ["01 context", "02 research", "03 process", "04 product", "05 reflection"];
+
+        function fitTrackM() {
+          if (!mnav.offsetParent) return;
+          var mm = mnav.querySelectorAll(".marker");
+          var mt = mnav.querySelector(".track");
+          var box = mnav.getBoundingClientRect();
+          var a = mm[0].getBoundingClientRect();
+          var b = mm[mm.length - 1].getBoundingClientRect();
+          mt.style.left = a.left + a.width / 2 - box.left + "px";
+          mt.style.right = box.right - (b.left + b.width / 2) + "px";
+        }
 
         function fitTrack() {
+          fitTrackM();
           var marks = nav.querySelectorAll(".marker");
           if (!nav.offsetParent) return;
           var box = nav.getBoundingClientRect();
@@ -1927,11 +1977,13 @@
             if (i === current) a.setAttribute("aria-current", "location");
             else a.removeAttribute("aria-current");
           });
-          mobileCurrent.textContent = labels[current];
-
-          var m = main.getBoundingClientRect();
-          var total = Math.max(1, m.height - window.innerHeight);
-          mobileProgress.style.setProperty("--progress", Math.max(0, Math.min(1, -m.top / total)).toFixed(4));
+          mfill.style.setProperty("--progress", p.toFixed(4));
+          mlinks.forEach(function (a, i) {
+            a.classList.toggle("is-current", i === current);
+            a.classList.toggle("is-done", i < current);
+            if (i === current) a.setAttribute("aria-current", "location");
+            else a.removeAttribute("aria-current");
+          });
         }
         function onScroll() {
           if (!ticking) {
