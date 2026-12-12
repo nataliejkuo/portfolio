@@ -70,26 +70,35 @@
         --ease: cubic-bezier(0.22, 1, 0.36, 1);
         --duration: 220ms;
 
-        /* Custom cursor: arrow with a white fill and blue outline */
+        /* Custom cursors: arrow, plus open/closed hand for dragging the intro pieces.
+           White fill, blue outline. */
         --cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2230%22%20height%3D%2235%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M2%202%20L2%2020.5%20L6.6%2016.3%20L9.7%2023.4%20L13%2022%20L9.9%2015%20L16.2%2015%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 3 3;
+        --cursor-grab: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2230%22%20height%3D%2235%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M6%2015V7.5a1.5%201.5%200%200%201%203%200V12V5.5a1.5%201.5%200%200%201%203%200V12V6.5a1.5%201.5%200%200%201%203%200V12.5V8.5a1.5%201.5%200%200%201%203%200V17c0%204-2.5%206.5-6%206.5H11c-2.5%200-3.6-1.2-5-3L3.2%2016.4a1.4%201.4%200%200%201%202-2L6%2015.3Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 16 20;
+        --cursor-grabbing: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2230%22%20height%3D%2235%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M6%2015V11a1.5%201.5%200%200%201%203%200V12V10.5a1.5%201.5%200%200%201%203%200V12V11a1.5%201.5%200%200%201%203%200V12.5V12a1.5%201.5%200%200%201%203%200V17c0%204-2.5%206.5-6%206.5H11c-2.5%200-3.6-1.2-5-3L3.2%2016.4a1.4%201.4%200%200%201%202-2L6%2015.3Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 16 20;
       }
 
       /* Cursor size follows screen size: 24px small, 30px default, 36px / 44px on big screens */
       @media (max-width: 1024px) {
         :root {
           --cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2228%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M2%202%20L2%2020.5%20L6.6%2016.3%20L9.7%2023.4%20L13%2022%20L9.9%2015%20L16.2%2015%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 2 2;
+          --cursor-grab: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2228%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M6%2015V7.5a1.5%201.5%200%200%201%203%200V12V5.5a1.5%201.5%200%200%201%203%200V12V6.5a1.5%201.5%200%200%201%203%200V12.5V8.5a1.5%201.5%200%200%201%203%200V17c0%204-2.5%206.5-6%206.5H11c-2.5%200-3.6-1.2-5-3L3.2%2016.4a1.4%201.4%200%200%201%202-2L6%2015.3Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 12 16;
+          --cursor-grabbing: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2228%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M6%2015V11a1.5%201.5%200%200%201%203%200V12V10.5a1.5%201.5%200%200%201%203%200V12V11a1.5%201.5%200%200%201%203%200V12.5V12a1.5%201.5%200%200%201%203%200V17c0%204-2.5%206.5-6%206.5H11c-2.5%200-3.6-1.2-5-3L3.2%2016.4a1.4%201.4%200%200%201%202-2L6%2015.3Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 12 16;
         }
       }
 
       @media (min-width: 1600px) {
         :root {
           --cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2236%22%20height%3D%2242%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M2%202%20L2%2020.5%20L6.6%2016.3%20L9.7%2023.4%20L13%2022%20L9.9%2015%20L16.2%2015%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 4 4;
+          --cursor-grab: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2236%22%20height%3D%2242%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M6%2015V7.5a1.5%201.5%200%200%201%203%200V12V5.5a1.5%201.5%200%200%201%203%200V12V6.5a1.5%201.5%200%200%201%203%200V12.5V8.5a1.5%201.5%200%200%201%203%200V17c0%204-2.5%206.5-6%206.5H11c-2.5%200-3.6-1.2-5-3L3.2%2016.4a1.4%201.4%200%200%201%202-2L6%2015.3Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 19 24;
+          --cursor-grabbing: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2236%22%20height%3D%2242%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M6%2015V11a1.5%201.5%200%200%201%203%200V12V10.5a1.5%201.5%200%200%201%203%200V12V11a1.5%201.5%200%200%201%203%200V12.5V12a1.5%201.5%200%200%201%203%200V17c0%204-2.5%206.5-6%206.5H11c-2.5%200-3.6-1.2-5-3L3.2%2016.4a1.4%201.4%200%200%201%202-2L6%2015.3Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 19 24;
         }
       }
 
       @media (min-width: 2200px) {
         :root {
           --cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2244%22%20height%3D%2251%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M2%202%20L2%2020.5%20L6.6%2016.3%20L9.7%2023.4%20L13%2022%20L9.9%2015%20L16.2%2015%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 5 5;
+          --cursor-grab: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2244%22%20height%3D%2251%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M6%2015V7.5a1.5%201.5%200%200%201%203%200V12V5.5a1.5%201.5%200%200%201%203%200V12V6.5a1.5%201.5%200%200%201%203%200V12.5V8.5a1.5%201.5%200%200%201%203%200V17c0%204-2.5%206.5-6%206.5H11c-2.5%200-3.6-1.2-5-3L3.2%2016.4a1.4%201.4%200%200%201%202-2L6%2015.3Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 23 29;
+          --cursor-grabbing: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2244%22%20height%3D%2251%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M6%2015V11a1.5%201.5%200%200%201%203%200V12V10.5a1.5%201.5%200%200%201%203%200V12V11a1.5%201.5%200%200%201%203%200V12.5V12a1.5%201.5%200%200%201%203%200V17c0%204-2.5%206.5-6%206.5H11c-2.5%200-3.6-1.2-5-3L3.2%2016.4a1.4%201.4%200%200%201%202-2L6%2015.3Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 23 29;
         }
       }
 
@@ -245,12 +254,12 @@
       @media (hover: hover) and (pointer: fine) {
         html .piece,
         html .piece * {
-          cursor: grab;
+          cursor: var(--cursor-grab), grab;
         }
 
         html .piece.is-held,
         html .piece.is-held * {
-          cursor: grabbing;
+          cursor: var(--cursor-grabbing), grabbing;
         }
       }
 
