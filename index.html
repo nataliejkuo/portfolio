@@ -319,38 +319,41 @@
         opacity: 0;
       }
 
+      /* "hiring?" bubble: two short lines so it stays inside the sidebar */
       .bubble {
         position: absolute;
-        left: calc(98 * var(--u));
+        left: calc(96 * var(--u));
         top: calc(20 * var(--u));
         z-index: 2;
-        width: calc(174 * var(--u));
-        height: calc(51 * var(--u));
-        transform: scale(0.85);
+        padding: calc(5 * var(--u)) calc(6 * var(--u)) calc(6 * var(--u));
+        border: calc(2.5 * var(--u)) solid var(--color-primary);
+        border-radius: calc(3 * var(--u));
+        background: var(--color-white);
+        font-size: calc(10 * var(--u));
+        line-height: 1.3;
+        white-space: nowrap;
+        transform: scale(0.82);
         transform-origin: 0 0;
         pointer-events: none;
       }
 
-      .bubble img {
-        position: absolute;
-        inset: 0;
-        width: calc(173 * var(--u));
-        height: calc(51 * var(--u));
-        max-width: none;
+      .bubble > span {
+        display: block;
       }
 
-      .bubble-text {
+      /* tail: a rotated square pointing at the avatar */
+      .bubble::before {
+        content: "";
         position: absolute;
-        left: calc(25 * var(--u));
-        top: calc(9 * var(--u));
-        display: flex;
-        flex-direction: column;
-        white-space: nowrap;
-        font-size: calc(10 * var(--u));
-      }
-
-      .bubble-text strong {
-        font-size: calc(12 * var(--u));
+        left: calc(-6.5 * var(--u));
+        top: 50%;
+        width: calc(8 * var(--u));
+        height: calc(8 * var(--u));
+        background: var(--color-white);
+        border-left: calc(2.5 * var(--u)) solid var(--color-primary);
+        border-bottom: calc(2.5 * var(--u)) solid var(--color-primary);
+        border-bottom-left-radius: calc(2 * var(--u));
+        transform: translateY(-50%) rotate(45deg);
       }
 
       /* Train-line nav: thin track, hollow stops, star = current page */
@@ -1193,11 +1196,8 @@
             <img class="avatar-default" src="assets/icons/avatar.svg" alt="" width="88" height="98" />
             <img class="avatar-hover" src="assets/icons/avatar-hover.svg" alt="" width="88" height="98" />
             <span class="bubble">
-              <img src="assets/icons/speech-bubble.svg" alt="" width="173" height="51" />
-              <span class="bubble-text">
-                <strong>hiring?</strong>
-                <span>looking for full time!</span>
-              </span>
+              <span><strong>hiring?</strong> looking for</span>
+              <span>full time!</span>
             </span>
           </a>
 
