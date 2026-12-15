@@ -319,26 +319,30 @@
         opacity: 0;
       }
 
-      /* "hiring?" bubble: two short lines so it stays inside the sidebar */
+      /* "hiring?" bubble: three short lines so it stays inside the sidebar */
       .bubble {
         position: absolute;
         left: calc(96 * var(--u));
         top: calc(20 * var(--u));
         z-index: 2;
-        padding: calc(5 * var(--u)) calc(6 * var(--u)) calc(6 * var(--u));
+        padding: calc(5 * var(--u)) calc(8 * var(--u)) calc(6 * var(--u));
         border: calc(2.5 * var(--u)) solid var(--color-primary);
         border-radius: calc(3 * var(--u));
         background: var(--color-white);
         font-size: calc(10 * var(--u));
         line-height: 1.3;
         white-space: nowrap;
-        transform: scale(0.82);
+        transform: scale(0.85);
         transform-origin: 0 0;
         pointer-events: none;
       }
 
-      .bubble > span {
+      .bubble > * {
         display: block;
+      }
+
+      .bubble strong {
+        font-size: calc(12 * var(--u));
       }
 
       /* tail: a rotated square pointing at the avatar */
@@ -1196,7 +1200,8 @@
             <img class="avatar-default" src="assets/icons/avatar.svg" alt="" width="88" height="98" />
             <img class="avatar-hover" src="assets/icons/avatar-hover.svg" alt="" width="88" height="98" />
             <span class="bubble">
-              <span><strong>hiring?</strong> looking for</span>
+              <strong>hiring?</strong>
+              <span>looking for</span>
               <span>full time!</span>
             </span>
           </a>
