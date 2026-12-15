@@ -430,33 +430,6 @@
         border-top: 1px solid var(--color-secondary);
       }
 
-      /* Projects with a case study page: the title link covers the whole row,
-         so clicking or tapping anywhere on the card opens the page. */
-      .project.has-link {
-        position: relative;
-      }
-
-      .project-link::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: 2;
-      }
-
-      .project-link:focus-visible {
-        outline: none;
-      }
-
-      .project.has-link:has(.project-link:focus-visible) {
-        outline: 2px solid var(--color-primary);
-        outline-offset: 4px;
-      }
-
-      .project.has-link:hover .project-link .underline,
-      .project-link:focus-visible .underline {
-        text-decoration-color: currentColor;
-      }
-
       .project-text {
         display: flex;
         flex-direction: column;
@@ -490,8 +463,8 @@
       }
 
       /* Image zooms in slightly on hover.
-         To link another project to its case study page, copy the tcc row:
-         add "has-link" to the <article> and wrap the title in <a class="project-link">. */
+         To link another project to its case study page, turn its
+         <div class="project-image"> into <a class="project-image" href="page.html" aria-label="...">, like tcc. */
       .project-image {
         position: relative;
         display: block;
@@ -1249,20 +1222,18 @@
 
           <!-- ===================== PROJECTS ===================== -->
           <section aria-label="selected work">
-            <article class="project has-link">
+            <article class="project">
               <div class="project-text">
-                <h2 class="project-title">
-                  <a href="tcc.html" class="project-link"><span class="underline">01. tennessee caregiver coalition</span><span class="visually-hidden">, view case study</span></a>
-                </h2>
+                <h2 class="project-title">01. tennessee caregiver coalition</h2>
                 <p class="tags"><span>product designer</span><span>nonprofit</span></p>
                 <p class="project-desc">designing a centralized website for tcc’s volunteer group respite program for their staff, caregivers, and volunteers</p>
               </div>
-              <div class="project-image tcc">
+              <a href="tcc.html" class="project-image tcc" aria-label="tennessee caregiver coalition, view case study">
                 <span class="t-box">
                   <img src="assets/projects/tcc-dash-blue.webp" alt="Staff dashboard for the Tennessee Caregiver Coalition web app" decoding="async" />
                 </span>
                 <video class="t-video" src="assets/projects/tcc-demo.mp4" muted playsinline loop preload="auto" aria-hidden="true" tabindex="-1"></video>
-              </div>
+              </a>
             </article>
 
             <article class="project">
