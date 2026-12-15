@@ -288,8 +288,8 @@
       .avatar-link {
         position: relative;
         display: block;
-        width: calc(88 * var(--u));
-        height: calc(98 * var(--u));
+        width: calc(160 * var(--u));
+        height: calc(179 * var(--u));
         margin-top: calc(70 * var(--u)); /* room for the hiring bubble above */
       }
 
@@ -322,10 +322,11 @@
       /* "hiring?" bubble: sits above the avatar, tail pointing down */
       .bubble {
         position: absolute;
-        left: calc(-2 * var(--u));
+        left: 0;
+        right: 0; /* same width as the avatar */
         bottom: calc(100% + 11 * var(--u));
         z-index: 2;
-        padding: calc(6 * var(--u)) calc(11 * var(--u)) calc(7 * var(--u));
+        padding: calc(6 * var(--u)) calc(9 * var(--u)) calc(7 * var(--u));
         border: calc(2.5 * var(--u)) solid var(--color-primary);
         border-radius: calc(7 * var(--u));
         background: var(--color-white);
@@ -345,7 +346,7 @@
       .bubble::after {
         content: "";
         position: absolute;
-        left: 53%;
+        left: 50%;
         bottom: calc(-6.5 * var(--u));
         width: calc(8 * var(--u));
         height: calc(8 * var(--u));
