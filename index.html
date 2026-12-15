@@ -290,7 +290,7 @@
         display: block;
         width: calc(88 * var(--u));
         height: calc(98 * var(--u));
-        margin-top: calc(42 * var(--u)); /* room for the hiring bubble above */
+        margin-top: calc(24 * var(--u));
       }
 
       .avatar-link > img {
@@ -319,13 +319,13 @@
         opacity: 0;
       }
 
-      /* "hiring?" bubble: the speech bubble from the intro, above the avatar, same width */
+      /* "hiring?" bubble: the speech bubble from the intro, to the right of the avatar */
       .bubble {
         position: absolute;
-        left: 0;
-        bottom: calc(100% + 8 * var(--u));
+        left: calc(100% + 6 * var(--u));
+        top: calc(36 * var(--u));
         z-index: 2;
-        width: 100%;
+        width: calc(88 * var(--u));
         pointer-events: none;
       }
 
