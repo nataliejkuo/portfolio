@@ -1378,9 +1378,11 @@
               { threshold: 0.5 }
             ).observe(card);
           } else {
-            var project = card.closest(".project") || card;
-            project.addEventListener("mouseenter", play);
-            project.addEventListener("mouseleave", stop);
+            // only the thumbnail itself starts the animation (also when it has keyboard focus)
+            card.addEventListener("mouseenter", play);
+            card.addEventListener("mouseleave", stop);
+            card.addEventListener("focusin", play);
+            card.addEventListener("focusout", stop);
           }
         }
         function startVideo(video) {
