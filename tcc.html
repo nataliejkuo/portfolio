@@ -236,7 +236,7 @@
         display: block;
         width: calc(88 * var(--u));
         height: calc(98 * var(--u));
-        margin-top: calc(42 * var(--u));
+        margin-top: calc(24 * var(--u));
       }
 
       .avatar-link > img {
@@ -1384,8 +1384,8 @@
           transition-duration: 0.01ms !important;
         }
       }
-      /* hiring bubble: the falling-intro speech bubble, above the avatar, same width */
-      .bubble { position: absolute; left: 0; top: auto; bottom: calc(100% + 8 * var(--u)); width: 100%; height: auto; transform: none; z-index: 2; pointer-events: none; line-height: 0; }
+      /* hiring bubble: the falling-intro speech bubble, right of the avatar, same width */
+      .bubble { position: absolute; left: calc(100% + 6 * var(--u)); top: calc(36 * var(--u)); bottom: auto; width: 100%; height: auto; transform: none; z-index: 2; pointer-events: none; line-height: 0; }
       .bubble img { position: static; display: block; width: 100%; height: auto; }
 </style>
   </head>
