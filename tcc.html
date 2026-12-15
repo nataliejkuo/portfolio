@@ -234,9 +234,9 @@
       .avatar-link {
         position: relative;
         display: block;
-        width: calc(160 * var(--u));
-        height: calc(179 * var(--u));
-        margin-top: calc(70 * var(--u));
+        width: calc(88 * var(--u));
+        height: calc(98 * var(--u));
+        margin-top: calc(42 * var(--u));
       }
 
       .avatar-link > img {
@@ -1384,13 +1384,9 @@
           transition-duration: 0.01ms !important;
         }
       }
-      /* hiring bubble: above the avatar, tail pointing down */
-      .bubble img { display: none; }
-.bubble{position:absolute;left:0;right:0;box-sizing:border-box;bottom:calc(100% + calc(11 * var(--u)));top:auto;z-index:2;width:100%;height:auto;transform:none;display:block;padding:calc(6 * var(--u)) calc(9 * var(--u)) calc(7 * var(--u));border:calc(2.5 * var(--u)) solid #2668FF;border-radius:calc(7 * var(--u));background:#FAFBFF;color:#2668FF;font-family:'Space Mono', ui-monospace, Menlo, monospace;font-size:calc(10 * var(--u));line-height:1.4;white-space:nowrap;pointer-events:none}
-.bubble-text strong{display:block;font-size:calc(12.5 * var(--u));font-weight:700;line-height:1.3}
-.bubble-text::after{content:"";position:absolute;left:50%;bottom:calc(-6.5 * var(--u));width:calc(8 * var(--u));height:calc(8 * var(--u));background:#FAFBFF;border-right:calc(2.5 * var(--u)) solid #2668FF;border-bottom:calc(2.5 * var(--u)) solid #2668FF;border-bottom-right-radius:calc(2.5 * var(--u));transform:translateX(-50%) rotate(45deg)}
-      .bubble-text { position: static; display: block; }
-      .bubble-text > span { display: block; }
+      /* hiring bubble: the falling-intro speech bubble, above the avatar, same width */
+      .bubble { position: absolute; left: 0; top: auto; bottom: calc(100% + 8 * var(--u)); width: 100%; height: auto; transform: none; z-index: 2; pointer-events: none; line-height: 0; }
+      .bubble img { position: static; display: block; width: 100%; height: auto; }
 </style>
   </head>
 
@@ -1453,12 +1449,7 @@
           <a href="index.html#home" class="avatar-link" aria-label="natalie kuo, home">
             <img class="avatar-default" src="assets/icons/avatar.svg" alt="" width="88" height="98" />
             <img class="avatar-hover" src="assets/icons/avatar-hover.svg" alt="" width="88" height="98" />
-            <span class="bubble">
-              <img src="assets/icons/speech-bubble.svg" alt="" width="173" height="51" />
-              <span class="bubble-text">
-                <strong>hiring?</strong><span>looking for full time!</span>
-              </span>
-            </span>
+            <span class="bubble" aria-hidden="true"><img src="assets/intro/speech.svg" alt="" width="383" height="112" /></span>
           </a>
 
           <a href="index.html#home" class="back-link">
@@ -1886,16 +1877,14 @@
           <p class="copyright">nataliekuo@2026</p>
 
           <ul class="links">
-          <!-- TODO: put your real LinkedIn URL here -->
           <li>
-            <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">
+            <a href="https://www.linkedin.com/in/nataliekuo1/" target="_blank" rel="noreferrer">
               <span class="underline">linkedin</span>
               <span class="visually-hidden"> (opens in a new tab)</span>
             </a>
           </li>
-          <!-- TODO: add your email after mailto:, e.g. mailto:you@example.com -->
           <li>
-            <a href="mailto:"><span class="underline">email</span></a>
+            <a href="mailto:nataliejkuo3@gmail.com"><span class="underline">email</span></a>
           </li>
           <!-- TODO: add resume.pdf next to this file -->
           <li>
