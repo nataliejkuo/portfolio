@@ -1384,7 +1384,14 @@
           transition-duration: 0.01ms !important;
         }
       }
-    </style>
+          /* hiring bubble: two lines, drawn in CSS so it stays narrow */
+      .bubble { left: calc(96 * var(--u)); width: auto; height: auto; transform: scale(0.82); }
+      .bubble img { display: none; }
+      .bubble-text { position: relative; left: 0; top: 0; display: block; padding: calc(5 * var(--u)) calc(6 * var(--u)) calc(6 * var(--u)); border: calc(2.5 * var(--u)) solid #2668ff; border-radius: calc(3 * var(--u)); background: #fafbff; font-size: calc(10 * var(--u)); line-height: 1.3; white-space: nowrap; }
+      .bubble-text strong { font-size: inherit; }
+      .bubble-text > span { display: block; }
+      .bubble-text::before { content: ""; position: absolute; left: calc(-6.5 * var(--u)); top: 50%; width: calc(8 * var(--u)); height: calc(8 * var(--u)); background: #fafbff; border-left: calc(2.5 * var(--u)) solid #2668ff; border-bottom: calc(2.5 * var(--u)) solid #2668ff; border-bottom-left-radius: calc(2 * var(--u)); transform: translateY(-50%) rotate(45deg); }
+</style>
   </head>
 
   <body>
@@ -1449,8 +1456,7 @@
             <span class="bubble">
               <img src="assets/icons/speech-bubble.svg" alt="" width="173" height="51" />
               <span class="bubble-text">
-                <strong>hiring?</strong>
-                <span>looking for full time!</span>
+                <span><strong>hiring?</strong> looking for</span><span>full time!</span>
               </span>
             </span>
           </a>
