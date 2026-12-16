@@ -78,7 +78,24 @@
         --cursor-point: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2244%22%20height%3D%2252%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M6.3%2012.4%20L6.3%203%20C6.3%202.1%207.1%201.5%208.1%201.5%20C9.1%201.5%209.9%202.1%209.9%203%20L9.9%207.9%20C9.9%207.2%2010.6%206.8%2011.5%206.8%20C12.4%206.8%2013.1%207.2%2013.1%207.9%20L13.1%209%20C13.1%208.3%2013.8%207.9%2014.7%207.9%20C15.6%207.9%2016.3%208.3%2016.3%209%20L16.3%2010.3%20C16.3%209.6%2017%209.2%2017.9%209.2%20C18.8%209.2%2019.5%209.6%2019.5%2010.3%20L19.5%2017.6%20C19.5%2019%2018.9%2020.3%2017.9%2021.3%20L17.9%2024.4%20L7.4%2024.4%20L7.4%2021.8%20C5.6%2019.9%203.6%2016.8%202.4%2014.4%20C2%2013.6%201.9%2012.6%202.3%2012%20C2.8%2011.3%203.9%2011.2%204.8%2011.8%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M9.9%207.9%20L9.9%2012.3%20M13.1%209%20L13.1%2012.3%20M16.3%2010.3%20L16.3%2013.2%20M6.3%2012.4%20L6.3%2015.6%22%20fill%3D%22none%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 16 3;
       }
 
-      /* Every cursor is 44x52px at every screen size. */
+      /* Cursors scale with the screen: 38x45 up to 1100px, 44x52 by default, 52x61 from 1701px */
+      @media (max-width: 1100px) {
+        :root {
+          --cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2238%22%20height%3D%2245%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M2%202%20L2%2020.5%20L6.6%2016.3%20L9.7%2023.4%20L13%2022%20L9.9%2015%20L16.2%2015%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 4 4;
+          --cursor-grab: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2238%22%20height%3D%2245%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M6.2%2021.6%20C4.6%2019.9%202.6%2016.6%201.9%2015.2%20C1.4%2014.2%201.9%2013.3%202.8%2013.3%20C3.6%2013.3%204.3%2014%205.2%2015.3%20L5.2%207.2%20C5.2%206.2%205.9%205.6%206.7%205.6%20C7.5%205.6%208.2%206.2%208.2%207.2%20L8.2%2012.2%20L8.2%204.4%20C8.2%203.4%208.9%202.8%209.7%202.8%20C10.5%202.8%2011.2%203.4%2011.2%204.4%20L11.2%2012.2%20L11.2%205.2%20C11.2%204.2%2011.9%203.6%2012.7%203.6%20C13.5%203.6%2014.2%204.2%2014.2%205.2%20L14.2%2012.4%20L14.2%207.4%20C14.2%206.4%2014.9%205.8%2015.7%205.8%20C16.5%205.8%2017.2%206.4%2017.2%207.4%20L17.2%2015.6%20C17.2%2018.4%2016.4%2020.2%2015.4%2021.6%20L15.4%2023.6%20L6.2%2023.6%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 19 23;
+          --cursor-grabbing: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2238%22%20height%3D%2245%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M6.2%2021.6%20C4.6%2019.9%203.4%2017.6%203%2016.2%20C2.7%2015.2%203.2%2014.4%204.1%2014.4%20C4.8%2014.4%205.4%2015%205.9%2015.8%20L5.9%2011.4%20C5.9%2010.5%206.6%209.9%207.4%209.9%20C8.2%209.9%208.8%2010.5%208.8%2011.4%20L8.8%2012.6%20L8.8%2010.4%20C8.8%209.5%209.5%208.9%2010.3%208.9%20C11.1%208.9%2011.7%209.5%2011.7%2010.4%20L11.7%2012.6%20L11.7%2010.8%20C11.7%209.9%2012.4%209.3%2013.2%209.3%20C14%209.3%2014.6%209.9%2014.6%2010.8%20L14.6%2012.8%20L14.6%2011.8%20C14.6%2010.9%2015.3%2010.3%2016.1%2010.3%20C16.9%2010.3%2017.5%2010.9%2017.5%2011.8%20L17.5%2015.8%20C17.5%2018.4%2016.6%2020.2%2015.4%2021.6%20L15.4%2023.6%20L6.2%2023.6%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 19 23;
+          --cursor-point: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2238%22%20height%3D%2245%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M6.3%2012.4%20L6.3%203%20C6.3%202.1%207.1%201.5%208.1%201.5%20C9.1%201.5%209.9%202.1%209.9%203%20L9.9%207.9%20C9.9%207.2%2010.6%206.8%2011.5%206.8%20C12.4%206.8%2013.1%207.2%2013.1%207.9%20L13.1%209%20C13.1%208.3%2013.8%207.9%2014.7%207.9%20C15.6%207.9%2016.3%208.3%2016.3%209%20L16.3%2010.3%20C16.3%209.6%2017%209.2%2017.9%209.2%20C18.8%209.2%2019.5%209.6%2019.5%2010.3%20L19.5%2017.6%20C19.5%2019%2018.9%2020.3%2017.9%2021.3%20L17.9%2024.4%20L7.4%2024.4%20L7.4%2021.8%20C5.6%2019.9%203.6%2016.8%202.4%2014.4%20C2%2013.6%201.9%2012.6%202.3%2012%20C2.8%2011.3%203.9%2011.2%204.8%2011.8%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M9.9%207.9%20L9.9%2012.3%20M13.1%209%20L13.1%2012.3%20M16.3%2010.3%20L16.3%2013.2%20M6.3%2012.4%20L6.3%2015.6%22%20fill%3D%22none%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 14 3;
+        }
+      }
+
+      @media (min-width: 1701px) {
+        :root {
+          --cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2252%22%20height%3D%2261%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M2%202%20L2%2020.5%20L6.6%2016.3%20L9.7%2023.4%20L13%2022%20L9.9%2015%20L16.2%2015%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 6 6;
+          --cursor-grab: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2252%22%20height%3D%2261%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M6.2%2021.6%20C4.6%2019.9%202.6%2016.6%201.9%2015.2%20C1.4%2014.2%201.9%2013.3%202.8%2013.3%20C3.6%2013.3%204.3%2014%205.2%2015.3%20L5.2%207.2%20C5.2%206.2%205.9%205.6%206.7%205.6%20C7.5%205.6%208.2%206.2%208.2%207.2%20L8.2%2012.2%20L8.2%204.4%20C8.2%203.4%208.9%202.8%209.7%202.8%20C10.5%202.8%2011.2%203.4%2011.2%204.4%20L11.2%2012.2%20L11.2%205.2%20C11.2%204.2%2011.9%203.6%2012.7%203.6%20C13.5%203.6%2014.2%204.2%2014.2%205.2%20L14.2%2012.4%20L14.2%207.4%20C14.2%206.4%2014.9%205.8%2015.7%205.8%20C16.5%205.8%2017.2%206.4%2017.2%207.4%20L17.2%2015.6%20C17.2%2018.4%2016.4%2020.2%2015.4%2021.6%20L15.4%2023.6%20L6.2%2023.6%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 26 32;
+          --cursor-grabbing: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2252%22%20height%3D%2261%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M6.2%2021.6%20C4.6%2019.9%203.4%2017.6%203%2016.2%20C2.7%2015.2%203.2%2014.4%204.1%2014.4%20C4.8%2014.4%205.4%2015%205.9%2015.8%20L5.9%2011.4%20C5.9%2010.5%206.6%209.9%207.4%209.9%20C8.2%209.9%208.8%2010.5%208.8%2011.4%20L8.8%2012.6%20L8.8%2010.4%20C8.8%209.5%209.5%208.9%2010.3%208.9%20C11.1%208.9%2011.7%209.5%2011.7%2010.4%20L11.7%2012.6%20L11.7%2010.8%20C11.7%209.9%2012.4%209.3%2013.2%209.3%20C14%209.3%2014.6%209.9%2014.6%2010.8%20L14.6%2012.8%20L14.6%2011.8%20C14.6%2010.9%2015.3%2010.3%2016.1%2010.3%20C16.9%2010.3%2017.5%2010.9%2017.5%2011.8%20L17.5%2015.8%20C17.5%2018.4%2016.6%2020.2%2015.4%2021.6%20L15.4%2023.6%20L6.2%2023.6%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 26 32;
+          --cursor-point: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2252%22%20height%3D%2261%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M6.3%2012.4%20L6.3%203%20C6.3%202.1%207.1%201.5%208.1%201.5%20C9.1%201.5%209.9%202.1%209.9%203%20L9.9%207.9%20C9.9%207.2%2010.6%206.8%2011.5%206.8%20C12.4%206.8%2013.1%207.2%2013.1%207.9%20L13.1%209%20C13.1%208.3%2013.8%207.9%2014.7%207.9%20C15.6%207.9%2016.3%208.3%2016.3%209%20L16.3%2010.3%20C16.3%209.6%2017%209.2%2017.9%209.2%20C18.8%209.2%2019.5%209.6%2019.5%2010.3%20L19.5%2017.6%20C19.5%2019%2018.9%2020.3%2017.9%2021.3%20L17.9%2024.4%20L7.4%2024.4%20L7.4%2021.8%20C5.6%2019.9%203.6%2016.8%202.4%2014.4%20C2%2013.6%201.9%2012.6%202.3%2012%20C2.8%2011.3%203.9%2011.2%204.8%2011.8%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M9.9%207.9%20L9.9%2012.3%20M13.1%209%20L13.1%2012.3%20M16.3%2010.3%20L16.3%2013.2%20M6.3%2012.4%20L6.3%2015.6%22%20fill%3D%22none%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 19 4;
+        }
+      }
 
       /* =========================================================
          BASE
@@ -541,12 +558,12 @@
         left: 0;
         top: 0;
         z-index: 5;
-        padding: 6px 14px;
+        padding: calc(6 * var(--u)) calc(14 * var(--u));
         border: 1.5px solid var(--color-primary);
         background: var(--color-white);
         color: var(--color-primary);
         font-family: var(--font-mono);
-        font-size: max(12px, calc(14 * var(--u)));
+        font-size: clamp(12px, calc(14 * var(--u)), 18px);
         line-height: 1.3;
         white-space: nowrap;
         pointer-events: none;
@@ -871,9 +888,9 @@
 
       .spark {
         position: absolute;
-        width: 8px;
-        height: 8px;
-        margin: -4px 0 0 -4px;
+        width: calc(8 * var(--u));
+        height: calc(8 * var(--u));
+        margin: calc(-4 * var(--u)) 0 0 calc(-4 * var(--u));
         opacity: 0;
         animation: twinkle 1300ms ease-out forwards;
       }
@@ -881,19 +898,19 @@
       @keyframes twinkle {
         0% {
           opacity: 0.6;
-          transform: translate(6px, 8px) scale(1) rotate(0);
+          transform: translate(calc(6 * var(--u)), calc(8 * var(--u))) scale(1) rotate(0);
         }
         100% {
           opacity: 0;
-          transform: translate(6px, 18px) scale(0.3) rotate(60deg);
+          transform: translate(calc(6 * var(--u)), calc(18 * var(--u))) scale(0.3) rotate(60deg);
         }
       }
 
       .flare {
         position: absolute;
-        width: 7px;
-        height: 7px;
-        margin: -3.5px 0 0 -3.5px;
+        width: calc(7 * var(--u));
+        height: calc(7 * var(--u));
+        margin: calc(-3.5 * var(--u)) 0 0 calc(-3.5 * var(--u));
         animation: flare 900ms var(--ease) forwards;
       }
 
@@ -904,7 +921,7 @@
         }
         100% {
           opacity: 0;
-          transform: rotate(var(--a)) translateY(-24px) scale(0.4);
+          transform: rotate(var(--a)) translateY(calc(-24 * var(--u))) scale(0.4);
         }
       }
 
@@ -1393,7 +1410,7 @@
       });
 
       (function () {
-        // ---- "coming soon!" box that sits next to the cursor (projects without a page yet) ----
+        // ---- "coming soon!" box that trails the cursor (projects without a page yet) ----
         if (window.matchMedia("(hover: hover)").matches) {
           document.querySelectorAll(".project-image.app28, .project-image.gauge, .project-image.trustfall").forEach(function (card) {
             var pill = document.createElement("span");
@@ -1401,13 +1418,29 @@
             pill.setAttribute("aria-hidden", "true");
             pill.textContent = "coming soon!";
             card.appendChild(pill);
-            card.addEventListener("pointermove", function (e) {
-              var r = card.getBoundingClientRect();
-              var x = Math.min(r.width - pill.offsetWidth - 4, e.clientX - r.left + 12);
-              var y = Math.max(4, e.clientY - r.top - pill.offsetHeight - 6);
+            var tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+            function place() {
               card.style.setProperty("--px", x.toFixed(1) + "px");
               card.style.setProperty("--py", y.toFixed(1) + "px");
+            }
+            function tick() {
+              // a slight lag: close 30% of the gap each frame
+              x += (tx - x) * 0.3;
+              y += (ty - y) * 0.3;
+              place();
+              raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(tick) : 0;
+            }
+            card.addEventListener("pointermove", function (e) {
+              var r = card.getBoundingClientRect();
+              tx = Math.min(r.width - pill.offsetWidth - 4, e.clientX - r.left + 12);
+              ty = Math.max(4, e.clientY - r.top - pill.offsetHeight - 6);
+              if (!card.classList.contains("pill-on") || reduceMotion) {
+                x = tx; // first move: appear right at the cursor
+                y = ty;
+                place();
+              }
               card.classList.add("pill-on");
+              if (!reduceMotion && !raf) raf = requestAnimationFrame(tick);
             });
             card.addEventListener("pointerleave", function () {
               card.classList.remove("pill-on");
