@@ -340,6 +340,16 @@
         opacity: 0;
       }
 
+      /* No flicker: the plain face stays solid until the smile has fully faded in */
+      .avatar-link .avatar-default {
+        transition: none;
+      }
+
+      .avatar-link:hover .avatar-default,
+      .avatar-link:focus-visible .avatar-default {
+        transition: opacity 0s linear var(--duration);
+      }
+
       /* "hiring?" bubble: the speech bubble from the intro, to the right of the avatar */
       .bubble {
         position: absolute;
@@ -1179,7 +1189,7 @@
 
       <!-- Mobile only: sticky top bar with horizontal train-line nav -->
       <header class="mobile-bar">
-        <a href="index.html" class="mobile-avatar" aria-label="natalie kuo, home">
+        <a href="index.html#home" class="mobile-avatar" aria-label="natalie kuo, home">
           <img src="assets/icons/avatar.svg" alt="" width="32" height="36" />
         </a>
         <nav aria-label="Main" class="train">
@@ -1191,18 +1201,17 @@
                 <span class="label"><span class="underline">work</span></span>
               </a>
             </li>
-            <!-- about + playground aren't built yet. Change these to <a href="about.html" class="nav-item"> when they are. -->
             <li>
-              <span class="nav-item">
+              <a href="about.html" class="nav-item">
                 <span class="marker"><span class="stop" aria-hidden="true"></span></span>
-                <span class="label"><span class="underline">about</span><span class="visually-hidden"> (coming soon)</span></span>
-              </span>
+                <span class="label"><span class="underline">about</span></span>
+              </a>
             </li>
             <li>
-              <span class="nav-item">
+              <a href="playground.html" class="nav-item">
                 <span class="marker"><span class="stop" aria-hidden="true"></span></span>
-                <span class="label"><span class="underline">playground</span><span class="visually-hidden"> (coming soon)</span></span>
-              </span>
+                <span class="label"><span class="underline">playground</span></span>
+              </a>
             </li>
             <li>
               <!-- TODO: add resume.pdf next to this file -->
@@ -1222,7 +1231,7 @@
       <div class="layout">
         <!-- Desktop sidebar: avatar + vertical train-line nav -->
         <header class="sidebar">
-          <a href="index.html" class="avatar-link" aria-label="natalie kuo, home">
+          <a href="index.html#home" class="avatar-link" aria-label="natalie kuo, home">
             <img class="avatar-default" src="assets/icons/avatar.svg" alt="" width="88" height="98" />
             <img class="avatar-hover" src="assets/icons/avatar-hover.svg" alt="" width="88" height="98" />
             <span class="bubble"><img src="assets/intro/speech.svg" alt="" width="383" height="112" /></span>
@@ -1237,20 +1246,17 @@
                   <span class="underline">work</span>
                 </a>
               </li>
-              <!-- about + playground aren't built yet. Change these to <a href="about.html" class="nav-item"> when they are. -->
               <li>
-                <span class="nav-item">
+                <a href="about.html" class="nav-item">
                   <span class="stop" aria-hidden="true"></span>
                   <span class="underline">about</span>
-                  <span class="visually-hidden"> (coming soon)</span>
-                </span>
+                </a>
               </li>
               <li>
-                <span class="nav-item">
+                <a href="playground.html" class="nav-item">
                   <span class="stop" aria-hidden="true"></span>
                   <span class="underline">playground</span>
-                  <span class="visually-hidden"> (coming soon)</span>
-                </span>
+                </a>
               </li>
               <li>
                 <!-- TODO: add resume.pdf next to this file -->
