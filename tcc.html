@@ -1,0 +1,2077 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Tennessee Caregiver Coalition case study: a staff portal for TCC's Volunteer Group Respite Program, designed by Natalie Kuo with Develop for Good." />
+    <meta name="theme-color" content="#FAFBFF" />
+    <title>tennessee caregiver coalition · natalie kuo</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+    <style>
+      /* =========================================================
+         FONTS
+         ========================================================= */
+
+      /* Space Mono (body font), saved locally in assets/fonts */
+      @font-face {
+        font-family: "Space Mono";
+        src: url("assets/fonts/space-mono-latin-400-normal.woff2") format("woff2");
+        font-weight: 400;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Space Mono";
+        src: url("assets/fonts/space-mono-latin-700-normal.woff2") format("woff2");
+        font-weight: 700;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Coolvetica";
+        /* Drop your licensed Coolvetica file into assets/fonts/ with this name. */
+        src:
+          url("assets/fonts/coolvetica.woff2") format("woff2"),
+          url("assets/fonts/coolvetica.otf") format("opentype"),
+          url("assets/fonts/coolvetica.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      /* =========================================================
+         DESIGN TOKENS
+         Colors + type from the design system. Change a value here
+         and it updates everywhere.
+         ========================================================= */
+
+      :root {
+        /* ---------- Scaling unit ----------
+           Desktop sizes are written as "N * var(--u)", where N is the size
+           in the 1280px-wide design. --u grows and shrinks with the browser
+           width, so text, icons, images and spacing scale together. */
+        --u: clamp(0.7px, calc(100vw / 1280), 1.3px);
+
+        /* Colors */
+        --color-white: #fafbff; /* neutral */
+        --color-primary: #2668ff; /* primary blue */
+        --color-secondary: #78abff; /* secondary blue: lines, footer band */
+        --color-text-soft: #1f5ef0; /* tags + descriptions (4.5:1 on white) */
+        --color-footer-focus: #12307a; /* keyboard focus ring in the footer */
+
+        /* Type */
+        --font-display: "Coolvetica", "Helvetica Neue", Arial, sans-serif;
+        --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+        /* Recreates the Figma noise texture: fine blue grain over the off-white page */
+        --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.15 0 0 0 0 0.41 0 0 0 0 1 0 0 0 1.1 -0.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --duration: 220ms;
+
+        /* Custom cursors: arrow, plus open/closed hand for dragging the intro pieces.
+           White fill, blue outline. */
+        --cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2244%22%20height%3D%2252%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M2%202%20L2%2020.5%20L6.6%2016.3%20L9.7%2023.4%20L13%2022%20L9.9%2015%20L16.2%2015%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 5 5;
+        --cursor-grab: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2244%22%20height%3D%2252%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M6.2%2021.6%20C4.6%2019.9%202.6%2016.6%201.9%2015.2%20C1.4%2014.2%201.9%2013.3%202.8%2013.3%20C3.6%2013.3%204.3%2014%205.2%2015.3%20L5.2%207.2%20C5.2%206.2%205.9%205.6%206.7%205.6%20C7.5%205.6%208.2%206.2%208.2%207.2%20L8.2%2012.2%20L8.2%204.4%20C8.2%203.4%208.9%202.8%209.7%202.8%20C10.5%202.8%2011.2%203.4%2011.2%204.4%20L11.2%2012.2%20L11.2%205.2%20C11.2%204.2%2011.9%203.6%2012.7%203.6%20C13.5%203.6%2014.2%204.2%2014.2%205.2%20L14.2%2012.4%20L14.2%207.4%20C14.2%206.4%2014.9%205.8%2015.7%205.8%20C16.5%205.8%2017.2%206.4%2017.2%207.4%20L17.2%2015.6%20C17.2%2018.4%2016.4%2020.2%2015.4%2021.6%20L15.4%2023.6%20L6.2%2023.6%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 22 27;
+        --cursor-grabbing: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2244%22%20height%3D%2252%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M6.2%2021.6%20C4.6%2019.9%203.4%2017.6%203%2016.2%20C2.7%2015.2%203.2%2014.4%204.1%2014.4%20C4.8%2014.4%205.4%2015%205.9%2015.8%20L5.9%2011.4%20C5.9%2010.5%206.6%209.9%207.4%209.9%20C8.2%209.9%208.8%2010.5%208.8%2011.4%20L8.8%2012.6%20L8.8%2010.4%20C8.8%209.5%209.5%208.9%2010.3%208.9%20C11.1%208.9%2011.7%209.5%2011.7%2010.4%20L11.7%2012.6%20L11.7%2010.8%20C11.7%209.9%2012.4%209.3%2013.2%209.3%20C14%209.3%2014.6%209.9%2014.6%2010.8%20L14.6%2012.8%20L14.6%2011.8%20C14.6%2010.9%2015.3%2010.3%2016.1%2010.3%20C16.9%2010.3%2017.5%2010.9%2017.5%2011.8%20L17.5%2015.8%20C17.5%2018.4%2016.6%2020.2%2015.4%2021.6%20L15.4%2023.6%20L6.2%2023.6%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 22 27;
+        --cursor-point: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2244%22%20height%3D%2252%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M6.3%2012.4%20L6.3%203%20C6.3%202.1%207.1%201.5%208.1%201.5%20C9.1%201.5%209.9%202.1%209.9%203%20L9.9%207.9%20C9.9%207.2%2010.6%206.8%2011.5%206.8%20C12.4%206.8%2013.1%207.2%2013.1%207.9%20L13.1%209%20C13.1%208.3%2013.8%207.9%2014.7%207.9%20C15.6%207.9%2016.3%208.3%2016.3%209%20L16.3%2010.3%20C16.3%209.6%2017%209.2%2017.9%209.2%20C18.8%209.2%2019.5%209.6%2019.5%2010.3%20L19.5%2017.6%20C19.5%2019%2018.9%2020.3%2017.9%2021.3%20L17.9%2024.4%20L7.4%2024.4%20L7.4%2021.8%20C5.6%2019.9%203.6%2016.8%202.4%2014.4%20C2%2013.6%201.9%2012.6%202.3%2012%20C2.8%2011.3%203.9%2011.2%204.8%2011.8%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M9.9%207.9%20L9.9%2012.3%20M13.1%209%20L13.1%2012.3%20M16.3%2010.3%20L16.3%2013.2%20M6.3%2012.4%20L6.3%2015.6%22%20fill%3D%22none%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 16 3;
+      }
+
+      /* Cursors scale with the screen: 38x45 up to 1100px, 44x52 by default,
+         52x61 from 1701px (same drawings, her pick). */
+      @media (max-width: 1100px) {
+        :root {
+          --cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2238%22%20height%3D%2245%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M2%202%20L2%2020.5%20L6.6%2016.3%20L9.7%2023.4%20L13%2022%20L9.9%2015%20L16.2%2015%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 4 4;
+          --cursor-point: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2238%22%20height%3D%2245%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M6.3%2012.4%20L6.3%203%20C6.3%202.1%207.1%201.5%208.1%201.5%20C9.1%201.5%209.9%202.1%209.9%203%20L9.9%207.9%20C9.9%207.2%2010.6%206.8%2011.5%206.8%20C12.4%206.8%2013.1%207.2%2013.1%207.9%20L13.1%209%20C13.1%208.3%2013.8%207.9%2014.7%207.9%20C15.6%207.9%2016.3%208.3%2016.3%209%20L16.3%2010.3%20C16.3%209.6%2017%209.2%2017.9%209.2%20C18.8%209.2%2019.5%209.6%2019.5%2010.3%20L19.5%2017.6%20C19.5%2019%2018.9%2020.3%2017.9%2021.3%20L17.9%2024.4%20L7.4%2024.4%20L7.4%2021.8%20C5.6%2019.9%203.6%2016.8%202.4%2014.4%20C2%2013.6%201.9%2012.6%202.3%2012%20C2.8%2011.3%203.9%2011.2%204.8%2011.8%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M9.9%207.9%20L9.9%2012.3%20M13.1%209%20L13.1%2012.3%20M16.3%2010.3%20L16.3%2013.2%20M6.3%2012.4%20L6.3%2015.6%22%20fill%3D%22none%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 14 3;
+          --cursor-grab: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2238%22%20height%3D%2245%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M6.2%2021.6%20C4.6%2019.9%202.6%2016.6%201.9%2015.2%20C1.4%2014.2%201.9%2013.3%202.8%2013.3%20C3.6%2013.3%204.3%2014%205.2%2015.3%20L5.2%207.2%20C5.2%206.2%205.9%205.6%206.7%205.6%20C7.5%205.6%208.2%206.2%208.2%207.2%20L8.2%2012.2%20L8.2%204.4%20C8.2%203.4%208.9%202.8%209.7%202.8%20C10.5%202.8%2011.2%203.4%2011.2%204.4%20L11.2%2012.2%20L11.2%205.2%20C11.2%204.2%2011.9%203.6%2012.7%203.6%20C13.5%203.6%2014.2%204.2%2014.2%205.2%20L14.2%2012.4%20L14.2%207.4%20C14.2%206.4%2014.9%205.8%2015.7%205.8%20C16.5%205.8%2017.2%206.4%2017.2%207.4%20L17.2%2015.6%20C17.2%2018.4%2016.4%2020.2%2015.4%2021.6%20L15.4%2023.6%20L6.2%2023.6%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 19 23;
+          --cursor-grabbing: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2238%22%20height%3D%2245%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M6.2%2021.6%20C4.6%2019.9%203.4%2017.6%203%2016.2%20C2.7%2015.2%203.2%2014.4%204.1%2014.4%20C4.8%2014.4%205.4%2015%205.9%2015.8%20L5.9%2011.4%20C5.9%2010.5%206.6%209.9%207.4%209.9%20C8.2%209.9%208.8%2010.5%208.8%2011.4%20L8.8%2012.6%20L8.8%2010.4%20C8.8%209.5%209.5%208.9%2010.3%208.9%20C11.1%208.9%2011.7%209.5%2011.7%2010.4%20L11.7%2012.6%20L11.7%2010.8%20C11.7%209.9%2012.4%209.3%2013.2%209.3%20C14%209.3%2014.6%209.9%2014.6%2010.8%20L14.6%2012.8%20L14.6%2011.8%20C14.6%2010.9%2015.3%2010.3%2016.1%2010.3%20C16.9%2010.3%2017.5%2010.9%2017.5%2011.8%20L17.5%2015.8%20C17.5%2018.4%2016.6%2020.2%2015.4%2021.6%20L15.4%2023.6%20L6.2%2023.6%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 19 23;
+        }
+      }
+
+      @media (min-width: 1701px) {
+        :root {
+          --cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2252%22%20height%3D%2261%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M2%202%20L2%2020.5%20L6.6%2016.3%20L9.7%2023.4%20L13%2022%20L9.9%2015%20L16.2%2015%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 6 6;
+          --cursor-point: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2252%22%20height%3D%2261%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M6.3%2012.4%20L6.3%203%20C6.3%202.1%207.1%201.5%208.1%201.5%20C9.1%201.5%209.9%202.1%209.9%203%20L9.9%207.9%20C9.9%207.2%2010.6%206.8%2011.5%206.8%20C12.4%206.8%2013.1%207.2%2013.1%207.9%20L13.1%209%20C13.1%208.3%2013.8%207.9%2014.7%207.9%20C15.6%207.9%2016.3%208.3%2016.3%209%20L16.3%2010.3%20C16.3%209.6%2017%209.2%2017.9%209.2%20C18.8%209.2%2019.5%209.6%2019.5%2010.3%20L19.5%2017.6%20C19.5%2019%2018.9%2020.3%2017.9%2021.3%20L17.9%2024.4%20L7.4%2024.4%20L7.4%2021.8%20C5.6%2019.9%203.6%2016.8%202.4%2014.4%20C2%2013.6%201.9%2012.6%202.3%2012%20C2.8%2011.3%203.9%2011.2%204.8%2011.8%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M9.9%207.9%20L9.9%2012.3%20M13.1%209%20L13.1%2012.3%20M16.3%2010.3%20L16.3%2013.2%20M6.3%2012.4%20L6.3%2015.6%22%20fill%3D%22none%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 19 4;
+          --cursor-grab: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2252%22%20height%3D%2261%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M6.2%2021.6%20C4.6%2019.9%202.6%2016.6%201.9%2015.2%20C1.4%2014.2%201.9%2013.3%202.8%2013.3%20C3.6%2013.3%204.3%2014%205.2%2015.3%20L5.2%207.2%20C5.2%206.2%205.9%205.6%206.7%205.6%20C7.5%205.6%208.2%206.2%208.2%207.2%20L8.2%2012.2%20L8.2%204.4%20C8.2%203.4%208.9%202.8%209.7%202.8%20C10.5%202.8%2011.2%203.4%2011.2%204.4%20L11.2%2012.2%20L11.2%205.2%20C11.2%204.2%2011.9%203.6%2012.7%203.6%20C13.5%203.6%2014.2%204.2%2014.2%205.2%20L14.2%2012.4%20L14.2%207.4%20C14.2%206.4%2014.9%205.8%2015.7%205.8%20C16.5%205.8%2017.2%206.4%2017.2%207.4%20L17.2%2015.6%20C17.2%2018.4%2016.4%2020.2%2015.4%2021.6%20L15.4%2023.6%20L6.2%2023.6%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 26 32;
+          --cursor-grabbing: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2252%22%20height%3D%2261%22%20viewBox%3D%220%200%2022%2026%22%3E%3Cpath%20d%3D%22M6.2%2021.6%20C4.6%2019.9%203.4%2017.6%203%2016.2%20C2.7%2015.2%203.2%2014.4%204.1%2014.4%20C4.8%2014.4%205.4%2015%205.9%2015.8%20L5.9%2011.4%20C5.9%2010.5%206.6%209.9%207.4%209.9%20C8.2%209.9%208.8%2010.5%208.8%2011.4%20L8.8%2012.6%20L8.8%2010.4%20C8.8%209.5%209.5%208.9%2010.3%208.9%20C11.1%208.9%2011.7%209.5%2011.7%2010.4%20L11.7%2012.6%20L11.7%2010.8%20C11.7%209.9%2012.4%209.3%2013.2%209.3%20C14%209.3%2014.6%209.9%2014.6%2010.8%20L14.6%2012.8%20L14.6%2011.8%20C14.6%2010.9%2015.3%2010.3%2016.1%2010.3%20C16.9%2010.3%2017.5%2010.9%2017.5%2011.8%20L17.5%2015.8%20C17.5%2018.4%2016.6%2020.2%2015.4%2021.6%20L15.4%2023.6%20L6.2%2023.6%20Z%22%20fill%3D%22%23FAFBFF%22%20stroke%3D%22%232668FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 26 32;
+        }
+      }
+
+      /* =========================================================
+         BASE
+         ========================================================= */
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        color: var(--color-primary);
+        font-family: var(--font-mono);
+        background-color: var(--color-white);
+        background-image: var(--noise);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* Custom cursor on every element from the first paint (phones simply don't show one) */
+      html,
+      html * {
+        cursor: var(--cursor), auto;
+      }
+
+      html a,
+      html a *,
+      html button,
+      html button *,
+      html [role="button"],
+      html [role="button"] * {
+        cursor: var(--cursor-point), pointer;
+      }
+
+      img,
+      svg {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+      }
+
+      h1,
+      h2,
+      p {
+        margin: 0;
+        font-weight: 400;
+      }
+
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 4px;
+        border-radius: 2px;
+      }
+
+      .visually-hidden {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .skip-link {
+        position: fixed;
+        left: 16px;
+        top: -60px;
+        z-index: 100;
+        padding: 8px 12px;
+        font-size: 14px;
+        color: var(--color-white);
+        background: var(--color-primary);
+        transition: top var(--duration) var(--ease);
+      }
+
+      .skip-link:focus {
+        top: 16px;
+      }
+
+      /* Hover underline (10% thickness, fades in) used on nav + footer links */
+      .underline {
+        text-decoration-line: underline;
+        text-decoration-thickness: 10%;
+        text-underline-position: from-font;
+        text-decoration-color: transparent;
+        transition: text-decoration-color var(--duration) var(--ease);
+      }
+
+      a:hover .underline,
+      a:focus-visible .underline,
+      button:hover .underline,
+      button:focus-visible .underline {
+        text-decoration-color: currentColor;
+      }
+
+      /* =========================================================
+         HOME: desktop layout (sidebar + project rows)
+         ========================================================= */
+
+      .home {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .layout {
+        flex: 1 0 auto;
+        display: flex;
+        align-items: flex-start;
+        gap: calc(40 * var(--u));
+        padding: calc(30 * var(--u)) calc(30 * var(--u)) calc(48 * var(--u));
+      }
+
+      /* ---------- Sidebar: avatar + train-line nav ---------- */
+
+      .sidebar {
+        flex: 0 0 calc(170 * var(--u));
+        position: sticky;
+        top: calc(30 * var(--u));
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        gap: calc(16 * var(--u));
+      }
+
+      /* Avatar: smiles and shows the "hiring?" bubble on hover */
+      .avatar-link {
+        position: relative;
+        display: block;
+        width: calc(88 * var(--u));
+        height: calc(98 * var(--u));
+        margin-top: calc(24 * var(--u));
+      }
+
+      .avatar-link > img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transition: opacity var(--duration);
+      }
+
+      .avatar-hover,
+      .bubble {
+        opacity: 0;
+        transition: opacity var(--duration);
+      }
+
+      .avatar-link:hover .avatar-hover,
+      .avatar-link:focus-visible .avatar-hover,
+      .avatar-link:hover .bubble,
+      .avatar-link:focus-visible .bubble {
+        opacity: 1;
+      }
+
+      .avatar-link:hover .avatar-default,
+      .avatar-link:focus-visible .avatar-default {
+        opacity: 0;
+      }
+
+      .bubble {
+        position: absolute;
+        left: calc(98 * var(--u));
+        top: calc(20 * var(--u));
+        z-index: 2;
+        width: calc(174 * var(--u));
+        height: calc(51 * var(--u));
+        transform: scale(0.85);
+        transform-origin: 0 0;
+        pointer-events: none;
+      }
+
+      .bubble img {
+        position: absolute;
+        inset: 0;
+        width: calc(173 * var(--u));
+        height: calc(51 * var(--u));
+        max-width: none;
+      }
+
+      .bubble-text {
+        position: absolute;
+        left: calc(25 * var(--u));
+        top: calc(9 * var(--u));
+        display: flex;
+        flex-direction: column;
+        white-space: nowrap;
+        font-size: calc(10 * var(--u));
+      }
+
+      .bubble-text strong {
+        font-size: calc(12 * var(--u));
+      }
+
+      /* Train-line nav: thin track, hollow stops, star = current page */
+      .train {
+        position: relative;
+      }
+
+      .track {
+        position: absolute;
+        left: calc(4.5 * var(--u));
+        top: calc(12 * var(--u));
+        bottom: calc(12 * var(--u));
+        width: 1px;
+        background: var(--color-secondary);
+      }
+
+      .train ul {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: calc(6 * var(--u));
+        font-size: max(12px, calc(14 * var(--u)));
+        line-height: calc(18 * var(--u));
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: calc(8 * var(--u));
+        min-height: max(24px, calc(24 * var(--u))); /* 24px minimum tap/click target */
+      }
+
+      .stop {
+        flex: none;
+        position: relative;
+        z-index: 1;
+        width: calc(7 * var(--u));
+        height: calc(7 * var(--u));
+        margin: 0 calc(1.5 * var(--u));
+        border: 1px solid var(--color-primary);
+        border-radius: 50%;
+        background: var(--color-white);
+        transition: transform var(--duration);
+      }
+
+      a.nav-item:hover .stop,
+      a.nav-item:focus-visible .stop {
+        transform: scale(1.3);
+      }
+
+      .here {
+        flex: none;
+        position: relative;
+        z-index: 1;
+        width: calc(10 * var(--u));
+        height: calc(10 * var(--u));
+      }
+
+      .nav-arrow {
+        flex: none;
+        width: calc(9 * var(--u));
+        height: calc(9 * var(--u));
+        margin-left: calc(4 * var(--u));
+      }
+
+      /* =========================================================
+         CASE STUDY: sidebar extras (back link + section train line)
+         ========================================================= */
+
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: calc(5 * var(--u));
+        min-height: 24px;
+        font-size: max(12px, calc(14 * var(--u)));
+      }
+
+      .back-link svg {
+        width: calc(7 * var(--u));
+        height: calc(6 * var(--u));
+        min-width: 6px;
+        min-height: 5px;
+      }
+
+      /* Each stop holds a hollow dot and a star; the star shows on the section
+         you're reading, dots you've passed fill in, and the line fills as you scroll. */
+      .marker {
+        flex: none;
+        position: relative;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        width: calc(10 * var(--u));
+        height: calc(10 * var(--u));
+      }
+
+      .marker .stop {
+        margin: 0;
+        transition: background-color var(--duration), opacity var(--duration), transform var(--duration);
+      }
+
+      .marker .here {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transform: scale(0.4) rotate(-45deg);
+        transition: opacity var(--duration), transform 400ms var(--ease);
+      }
+
+      .nav-item.is-done .stop {
+        background: var(--color-primary);
+      }
+
+      .nav-item.is-current .stop {
+        opacity: 0;
+      }
+
+      .nav-item.is-current .here {
+        opacity: 1;
+        transform: none;
+      }
+
+      .track-fill {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--color-primary);
+        transform: scaleY(var(--progress, 0));
+        transform-origin: top;
+      }
+
+      /* =========================================================
+         CASE STUDY: content
+         Sizes come from the 1280px Figma frame ("tcc"), written as
+         N * var(--u) like the home page.
+         ========================================================= */
+
+      .cs-main {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: calc(50 * var(--u));
+        outline: none;
+      }
+
+      /* text column: 870 of the 1020 wide content area */
+      .cs-col {
+        max-width: calc(870 * var(--u));
+        display: flex;
+        flex-direction: column;
+        gap: calc(20 * var(--u));
+      }
+
+      .cs-block {
+        display: flex;
+        flex-direction: column;
+        gap: calc(10 * var(--u));
+      }
+
+      .cs-main p,
+      .cs-main li,
+      .cs-main dd,
+      .cs-main figcaption {
+        font-size: max(13px, calc(14 * var(--u)));
+        line-height: 1.5;
+      }
+
+      .cs-main section {
+        scroll-margin-top: calc(30 * var(--u));
+      }
+
+      .h-lg,
+      .h-sm,
+      .cs-main dt {
+        margin: 0;
+        font-family: var(--font-display);
+        font-weight: 400;
+      }
+
+      .h-lg {
+        font-size: max(24px, calc(32 * var(--u)));
+        line-height: 1;
+      }
+
+      .h-sm,
+      .cs-main dt {
+        font-size: max(16px, calc(18 * var(--u)));
+        line-height: 0.95;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: calc(5 * var(--u));
+        margin: 0;
+        font-family: var(--font-mono);
+        font-size: max(13px, calc(14 * var(--u)));
+        font-weight: 400;
+      }
+
+      .cs-main .eyebrow img {
+        width: calc(13 * var(--u));
+        height: calc(13 * var(--u));
+        min-width: 11px;
+        min-height: 11px;
+      }
+
+      .cs-main img {
+        width: 100%;
+        height: auto;
+      }
+
+      /* ---------- header banner + project facts ---------- */
+
+      .cs-hero {
+        display: flex;
+        flex-direction: column;
+        gap: calc(20 * var(--u));
+      }
+
+      .banner {
+        aspect-ratio: 1020 / 282;
+        background: #f7fcff;
+      }
+
+      .facts {
+        max-width: calc(870 * var(--u));
+        margin: 0;
+        display: flex;
+        justify-content: space-between;
+        gap: calc(20 * var(--u));
+      }
+
+      .facts div {
+        display: flex;
+        flex-direction: column;
+        gap: calc(10 * var(--u));
+      }
+
+      .facts dd {
+        margin: 0;
+      }
+
+      /* ---------- blue data cards ---------- */
+
+      .stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: calc(11 * var(--u)) calc(20 * var(--u));
+        color: var(--color-white);
+      }
+
+      .stat {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: calc(4 * var(--u));
+        min-height: calc(89 * var(--u));
+        padding: calc(16 * var(--u));
+        background: var(--color-primary);
+      }
+
+      .stats-tall .stat:not(.stat-wide) {
+        min-height: calc(110 * var(--u));
+      }
+
+      .stat-wide {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+      }
+
+      .stat-num {
+        font-family: var(--font-display);
+        font-size: max(24px, calc(32 * var(--u)));
+        line-height: 1;
+      }
+
+      .source {
+        font-style: italic;
+      }
+
+      .cs-main .banner-card {
+        font-family: var(--font-display);
+        font-size: max(16px, calc(18 * var(--u)));
+        line-height: 0.95;
+        padding: calc(16 * var(--u));
+        background: var(--color-primary);
+        color: var(--color-white);
+        text-align: center;
+      }
+
+      /* ---------- core challenges (icon + text rows) ---------- */
+
+      .challenges {
+        display: flex;
+        flex-direction: column;
+        gap: calc(10 * var(--u));
+      }
+
+      .challenges li {
+        display: flex;
+        align-items: center;
+        gap: calc(20 * var(--u));
+      }
+
+      .cs-main .challenges img {
+        flex: none;
+        width: calc(42 * var(--u));
+        height: calc(42 * var(--u));
+        min-width: 32px;
+        min-height: 32px;
+      }
+
+      /* ---------- key insights: three stakeholders ---------- */
+
+      .insights {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        text-align: center;
+      }
+
+      .insights li {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: calc(10 * var(--u));
+      }
+
+      .insights .h-sm {
+        line-height: 0.9;
+      }
+
+      .persona {
+        position: relative;
+        overflow: hidden;
+        height: calc(50 * var(--u));
+      }
+
+      .cs-main .persona img {
+        position: absolute;
+        max-width: none;
+      }
+
+      .persona-caregiver {
+        width: calc(61 * var(--u));
+      }
+
+      .cs-main .persona-caregiver img {
+        left: -38.65%;
+        top: -9.05%;
+        width: 177.3%;
+        height: 118.02%;
+      }
+
+      .persona-volunteer {
+        width: calc(53.2 * var(--u));
+      }
+
+      .cs-main .persona-volunteer img {
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 101.63%;
+        transform: scaleX(-1);
+      }
+
+      .persona-staff {
+        width: calc(67.6 * var(--u));
+      }
+
+      .cs-main .persona-staff img {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* ---------- figures ---------- */
+
+      .fig {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: calc(5 * var(--u));
+      }
+
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: calc(20 * var(--u));
+        align-items: start;
+      }
+
+      .pair-brand {
+        grid-template-columns: 398fr 449fr;
+        gap: calc(23 * var(--u));
+        align-items: center;
+      }
+
+      .pair-tight {
+        gap: calc(10 * var(--u));
+      }
+
+      .team img {
+        aspect-ratio: 718 / 436;
+        object-fit: cover;
+      }
+
+      /* before -> after rows with an arrow in between */
+      .flow {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: start;
+        gap: calc(10 * var(--u));
+      }
+
+      .flow-care {
+        grid-template-columns: 430fr auto 404fr;
+      }
+
+      .flow-table {
+        grid-template-columns: 337fr auto 229fr auto 229fr;
+        gap: calc(8 * var(--u));
+      }
+
+      .cs-main .flow-arrow {
+        width: calc(14 * var(--u));
+        height: calc(16 * var(--u));
+        min-width: 12px;
+        min-height: 14px;
+        align-self: center;
+        transform: rotate(90deg);
+      }
+
+      /* Red notes drawn on top of a mid-fi screenshot. Positions are % of the
+         Figma frame, and text scales with the image (cqw), so they stay put. */
+      .annot {
+        position: relative;
+        container-type: inline-size;
+        --red: #e03e1a;
+      }
+
+      .annot .box,
+      .annot .note {
+        position: absolute;
+        left: var(--x);
+        top: var(--y);
+        width: var(--w);
+      }
+
+      .annot .box {
+        height: var(--h);
+        border: 2px solid var(--red);
+      }
+
+      .cs-main .annot .note {
+        font-size: var(--fs);
+        line-height: normal;
+        color: var(--red);
+      }
+
+      .annot .note.right {
+        text-align: right;
+      }
+
+      .annot-term {
+        --red: #ff3b30;
+        --fs: max(9px, 1.9cqw);
+        aspect-ratio: 870 / 432;
+      }
+
+      .annot-match {
+        --fs: 3.357cqw;
+        aspect-ratio: 417 / 208;
+      }
+
+      .annot-care {
+        --fs: 3.252cqw;
+        aspect-ratio: 430.48 / 208.35;
+      }
+
+      .annot-table {
+        --fs: 4.202cqw;
+        aspect-ratio: 333.19 / 161.17;
+        margin-bottom: 1.4em;
+      }
+
+      /* ---------- final product: text + laptop rows ---------- */
+
+      .feature {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) calc(450 * var(--u));
+        gap: calc(10 * var(--u));
+        align-items: start;
+      }
+
+      .feature-flip {
+        grid-template-columns: calc(450 * var(--u)) minmax(0, 1fr);
+      }
+
+      .feature-flip .cs-block {
+        order: 2;
+      }
+
+      .feature img {
+        aspect-ratio: 1350 / 934;
+      }
+
+      /* ---------- testimonials ---------- */
+
+      .quotes {
+        display: grid;
+        grid-template-columns: 534fr 325fr;
+        gap: calc(11 * var(--u));
+        color: var(--color-white);
+      }
+
+      .quote-col {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: calc(11 * var(--u));
+      }
+
+      .quote {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: calc(4 * var(--u));
+        padding: calc(16 * var(--u));
+        background: var(--color-primary);
+      }
+
+      .quote blockquote {
+        margin: 0;
+      }
+
+      .quotes > .quote {
+        justify-content: flex-start;
+      }
+
+      .cs-main .quote-by {
+        font-family: var(--font-display);
+        font-size: max(16px, calc(18 * var(--u)));
+        line-height: 0.95;
+      }
+
+      .bullets {
+        list-style: disc;
+        padding-left: calc(21 * var(--u));
+      }
+
+      /* =========================================================
+         FOOTER
+         ========================================================= */
+
+      .footer {
+        position: relative;
+        height: calc(179 * var(--u));
+        overflow: hidden;
+        background: var(--color-secondary);
+        color: var(--color-white);
+        font-size: max(12px, calc(12 * var(--u)));
+      }
+
+      .face {
+        position: absolute;
+        left: calc(202 * var(--u));
+        top: calc(-224 * var(--u));
+        width: calc(542.4 * var(--u));
+        height: calc(572 * var(--u));
+        max-width: none;
+        pointer-events: none;
+      }
+
+      .back-to-top {
+        position: absolute;
+        top: calc(30 * var(--u));
+        right: calc(30 * var(--u));
+        display: flex;
+        align-items: center;
+        gap: calc(5 * var(--u));
+        min-height: 24px;
+      }
+
+      .back-to-top img {
+        width: calc(7 * var(--u));
+        height: calc(8 * var(--u));
+      }
+
+      /* Bottom row: copyright on the left, links on the right, always sharing
+         one baseline. Gaps and text only shrink when the row runs out of space. */
+      .footer-row {
+        position: absolute;
+        left: calc(30 * var(--u));
+        right: calc(30 * var(--u));
+        bottom: calc(30 * var(--u));
+        container-type: inline-size;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: clamp(8px, 3cqw, 24px);
+      }
+
+      .copyright {
+        font-size: clamp(10px, 3.4cqw, 12px);
+        white-space: nowrap;
+      }
+
+      .links {
+        display: flex;
+        align-items: baseline;
+        gap: clamp(8px, 3cqw, 14px);
+        font-family: var(--font-display);
+        font-size: clamp(12px, calc((100cqw - 130px) / 10.5), max(22px, calc(32 * var(--u))));
+        line-height: 1;
+        white-space: nowrap;
+      }
+
+      .links a {
+        display: inline-flex;
+        align-items: flex-start;
+        padding-top: 6px; /* bigger click target without moving the baseline */
+      }
+
+      .links .arrow {
+        width: 0.5em;
+        height: 0.5em;
+        margin: 0.4em 0 0 0.15em;
+      }
+
+      .footer :focus-visible {
+        outline-color: var(--color-footer-focus);
+      }
+
+      /* =========================================================
+         SPARKLES: slow star trail behind the cursor + click burst
+         ========================================================= */
+
+      .sparkles {
+        position: absolute;
+        inset: 0;
+        z-index: 50;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .spark {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        margin: -4px 0 0 -4px;
+        opacity: 0;
+        animation: twinkle 1300ms ease-out forwards;
+      }
+
+      @keyframes twinkle {
+        0% {
+          opacity: 0.6;
+          transform: translate(6px, 8px) scale(1) rotate(0);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(6px, 18px) scale(0.3) rotate(60deg);
+        }
+      }
+
+      .flare {
+        position: absolute;
+        width: 7px;
+        height: 7px;
+        margin: -3.5px 0 0 -3.5px;
+        animation: flare 900ms var(--ease) forwards;
+      }
+
+      @keyframes flare {
+        0% {
+          opacity: 0.75;
+          transform: rotate(var(--a)) translateY(0) scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: rotate(var(--a)) translateY(-24px) scale(0.4);
+        }
+      }
+
+      /* =========================================================
+         MOBILE + SMALL TABLET (860px and below)
+         Sticky top bar with a horizontal train line, image above text.
+         ========================================================= */
+
+      .mobile-bar {
+        display: none;
+      }
+
+      @media (max-width: 860px) {
+        .layout {
+          display: block;
+          padding: 0;
+        }
+
+        .sidebar {
+          display: none;
+        }
+
+        /* Sticky top bar */
+        .mobile-bar {
+          position: sticky;
+          top: 0;
+          z-index: 3;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding: 12px 20px 8px;
+          border-bottom: 1px solid var(--color-secondary);
+          background-color: var(--color-white);
+          background-image: var(--noise);
+        }
+
+        .mobile-avatar {
+          flex: none;
+          width: 32px;
+          height: 36px;
+        }
+
+        .mobile-avatar img {
+          width: 32px;
+          height: 36px;
+        }
+
+        .mobile-bar .train {
+          flex: 1;
+          min-width: 0;
+        }
+
+        .mobile-bar .track {
+          left: 12.5%;
+          right: 12.5%;
+          top: 7px;
+          bottom: auto;
+          width: auto;
+          height: 1px;
+        }
+
+        .mobile-bar .train ul {
+          flex-direction: row;
+          gap: 0;
+          font-size: clamp(12px, 3.2vw, 13px);
+          line-height: 16px;
+        }
+
+        .mobile-bar li {
+          flex: 1 1 0;
+          display: flex;
+          justify-content: center;
+        }
+
+        /* very small phones: items size to their text so labels never touch */
+        @media (max-width: 374px) {
+          .mobile-bar {
+            gap: 10px;
+            padding-left: 14px;
+            padding-right: 14px;
+          }
+
+          .mobile-bar .train ul {
+            justify-content: space-between;
+            font-size: 12px;
+            letter-spacing: -0.04em;
+          }
+
+          .mobile-bar li {
+            flex: none;
+          }
+        }
+
+        .mobile-bar .nav-item {
+          flex-direction: column;
+          gap: 6px;
+          min-height: 44px;
+          padding-top: 2px;
+        }
+
+        .mobile-bar .marker {
+          height: 10px;
+          display: flex;
+          align-items: center;
+        }
+
+        .mobile-bar .stop {
+          width: 7px;
+          height: 7px;
+          margin: 0 1.5px;
+        }
+
+        .mobile-bar .here {
+          width: 10px;
+          height: 10px;
+        }
+
+        .mobile-bar .label {
+          display: flex;
+          align-items: flex-end;
+        }
+
+        .mobile-bar .nav-arrow {
+          width: 8px;
+          height: 8px;
+          margin: 0 0 3px 3px;
+        }
+
+        .footer {
+          height: 175px;
+          font-size: 12px;
+        }
+
+        .face {
+          left: -9px;
+          top: -128px;
+          width: 409px;
+          height: 432px;
+        }
+
+        .back-to-top {
+          top: -7px;
+          right: 20px; /* same 20px side margin as the page */
+          min-height: 44px;
+          gap: 5px;
+        }
+
+        .back-to-top img {
+          width: 7px;
+          height: 8px;
+        }
+
+        .footer-row {
+          left: 20px; /* same 20px side margins as the page */
+          right: 20px;
+          bottom: 20px;
+        }
+
+        .links {
+          gap: clamp(8px, 3cqw, 20px);
+          font-size: clamp(12px, calc((100cqw - 130px) / 10.5), 18px);
+        }
+
+        .links a {
+          padding-top: 26px; /* 44px tall tap target, baseline stays put */
+        }
+
+        /* ---------- case study on phones + small tablets ---------- */
+        .mobile-bar {
+          flex-wrap: wrap;
+          row-gap: 0;
+        }
+
+        .mobile-bar .back-link {
+          font-size: 14px;
+          min-height: 44px;
+          gap: 6px;
+        }
+
+        .mobile-bar .back-link svg {
+          width: 7px;
+          height: 6px;
+        }
+
+        /* section train line on its own row under avatar + back */
+        .mobile-bar .train {
+          flex: 1 1 100%;
+          margin-top: 2px;
+        }
+
+        .mobile-bar .track {
+          left: 10%;
+          right: 10%;
+        }
+
+        .mobile-bar .track-fill {
+          transform: scaleX(var(--progress, 0));
+          transform-origin: left;
+        }
+
+
+        .cs-main {
+          gap: 40px;
+          padding: 24px 20px 48px;
+        }
+
+        .cs-col,
+        .cs-hero,
+        .cs-block {
+          gap: 12px;
+        }
+
+        .cs-col {
+          gap: 20px;
+        }
+
+        .cs-main section {
+          scroll-margin-top: 80px;
+        }
+
+        .cs-main p,
+        .cs-main li,
+        .cs-main dd,
+        .cs-main figcaption {
+          font-size: 14px;
+          line-height: 1.6;
+        }
+
+        .h-lg {
+          font-size: clamp(24px, 7vw, 28px);
+          line-height: 1.05;
+        }
+
+        .h-sm,
+        .cs-main dt,
+        .cs-main .quote-by {
+          font-size: 18px;
+          line-height: 1.05;
+        }
+
+        .eyebrow {
+          gap: 6px;
+          font-size: 13px;
+        }
+
+        .cs-main .eyebrow img {
+          width: 12px;
+          height: 12px;
+        }
+
+        .facts {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 20px;
+        }
+
+        .facts div {
+          gap: 8px;
+        }
+
+        .stats {
+          gap: 10px;
+        }
+
+        .stat,
+        .stats-tall .stat:not(.stat-wide) {
+          min-height: 0;
+          gap: 6px;
+          padding: 16px;
+        }
+
+        .stat-num {
+          font-size: clamp(24px, 7vw, 28px);
+        }
+
+        .cs-main .banner-card {
+          font-size: 18px;
+          line-height: 1.05;
+          padding: 16px;
+        }
+
+        .challenges {
+          gap: 16px;
+        }
+
+        .challenges li {
+          align-items: flex-start;
+          gap: 14px;
+        }
+
+        .insights {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+
+        .insights li {
+          gap: 10px;
+        }
+
+        .persona {
+          height: 50px;
+        }
+
+        .persona-caregiver {
+          width: 61px;
+        }
+
+        .persona-volunteer {
+          width: 53px;
+        }
+
+        .persona-staff {
+          width: 68px;
+        }
+
+        .fig {
+          gap: 6px;
+        }
+
+        .stats,
+        .pair,
+        .pair-brand,
+        .flow,
+        .flow-care,
+        .flow-table,
+        .quotes,
+        .feature,
+        .feature-flip {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+
+        .feature-flip .cs-block {
+          order: 0;
+        }
+
+        .cs-main .flow-arrow {
+          justify-self: center;
+          width: 14px;
+          height: 16px;
+          transform: rotate(180deg);
+        }
+
+        .quote-col {
+          gap: 16px;
+        }
+
+        .quote {
+          gap: 8px;
+          padding: 16px;
+        }
+
+        .bullets {
+          padding-left: 21px;
+        }
+      }
+
+      /* tablets in portrait: keep pairs side by side while there's room */
+      @media (min-width: 600px) and (max-width: 860px) {
+        .stats,
+        .pair,
+        .pair-brand,
+        .quotes {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .insights {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 16px;
+        }
+
+        .facts {
+          display: flex;
+        }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
+      }
+
+      /* =========================================================
+         REDUCED MOTION: no sparkles, no zoom, instant transitions
+         ========================================================= */
+
+      @media (prefers-reduced-motion: reduce) {
+        .spark,
+        .flare {
+          display: none;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+        }
+      }
+      /* hiring bubble: the falling-intro speech bubble, right of the avatar, same width */
+      .bubble { position: absolute; left: calc(100% + 2 * var(--u)); top: calc(32 * var(--u)); bottom: auto; width: calc(114 * var(--u)); height: auto; transform: none; z-index: 2; pointer-events: none; line-height: 0; }
+      .bubble img { position: static; display: block; width: 100%; height: auto; }
+</style>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">skip to content</a>
+
+    <div class="home" id="home">
+      <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+      <!-- Mobile only: sticky top bar with back link + reading progress -->
+      <header class="mobile-bar">
+        <a href="index.html#home" class="mobile-avatar" aria-label="natalie kuo, home">
+          <img src="assets/icons/avatar.svg" alt="" width="32" height="36" />
+        </a>
+        <a href="index.html#home" class="back-link">
+          <span class="underline">back</span>
+          <svg aria-hidden="true" viewBox="0 0 7 6" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="M7 3H1M3.5 0.5 1 3l2.5 2.5" /></svg>
+          <span class="visually-hidden"> to all work</span>
+        </a>
+        <nav aria-label="Case study sections" class="train" id="section-nav-m">
+            <span class="track" aria-hidden="true"><span class="track-fill" id="track-fill-m"></span></span>
+            <ul>
+              <li>
+                <a href="#context" class="nav-item">
+                  <span class="marker" aria-hidden="true"><span class="stop"></span><img class="here" src="assets/icons/star-selected.svg" alt="" /></span>
+                  <span class="underline">context</span>
+                </a>
+              </li>
+              <li>
+                <a href="#research" class="nav-item">
+                  <span class="marker" aria-hidden="true"><span class="stop"></span><img class="here" src="assets/icons/star-selected.svg" alt="" /></span>
+                  <span class="underline">research</span>
+                </a>
+              </li>
+              <li>
+                <a href="#process" class="nav-item">
+                  <span class="marker" aria-hidden="true"><span class="stop"></span><img class="here" src="assets/icons/star-selected.svg" alt="" /></span>
+                  <span class="underline">process</span>
+                </a>
+              </li>
+              <li>
+                <a href="#product" class="nav-item">
+                  <span class="marker" aria-hidden="true"><span class="stop"></span><img class="here" src="assets/icons/star-selected.svg" alt="" /></span>
+                  <span class="underline">product</span>
+                </a>
+              </li>
+              <li>
+                <a href="#reflection" class="nav-item">
+                  <span class="marker" aria-hidden="true"><span class="stop"></span><img class="here" src="assets/icons/star-selected.svg" alt="" /></span>
+                  <span class="underline">reflection</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+      </header>
+
+      <div class="layout">
+        <!-- Desktop sidebar: avatar, back link + section train line -->
+        <header class="sidebar">
+          <a href="index.html#home" class="avatar-link" aria-label="natalie kuo, home">
+            <img class="avatar-default" src="assets/icons/avatar.svg" alt="" width="88" height="98" />
+            <img class="avatar-hover" src="assets/icons/avatar-hover.svg" alt="" width="88" height="98" />
+            <span class="bubble" aria-hidden="true"><img src="assets/intro/speech.svg" alt="" width="383" height="112" /></span>
+          </a>
+
+          <a href="index.html#home" class="back-link">
+            <span class="underline">back</span>
+            <svg aria-hidden="true" viewBox="0 0 7 6" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="M7 3H1M3.5 0.5 1 3l2.5 2.5" /></svg>
+            <span class="visually-hidden"> to all work</span>
+          </a>
+
+          <nav aria-label="Case study sections" class="train" id="section-nav">
+            <span class="track" aria-hidden="true"><span class="track-fill" id="track-fill"></span></span>
+            <ul>
+              <li>
+                <a href="#context" class="nav-item">
+                  <span class="marker" aria-hidden="true"><span class="stop"></span><img class="here" src="assets/icons/star-selected.svg" alt="" /></span>
+                  <span class="underline">context</span>
+                </a>
+              </li>
+              <li>
+                <a href="#research" class="nav-item">
+                  <span class="marker" aria-hidden="true"><span class="stop"></span><img class="here" src="assets/icons/star-selected.svg" alt="" /></span>
+                  <span class="underline">research</span>
+                </a>
+              </li>
+              <li>
+                <a href="#process" class="nav-item">
+                  <span class="marker" aria-hidden="true"><span class="stop"></span><img class="here" src="assets/icons/star-selected.svg" alt="" /></span>
+                  <span class="underline">process</span>
+                </a>
+              </li>
+              <li>
+                <a href="#product" class="nav-item">
+                  <span class="marker" aria-hidden="true"><span class="stop"></span><img class="here" src="assets/icons/star-selected.svg" alt="" /></span>
+                  <span class="underline">product</span>
+                </a>
+              </li>
+              <li>
+                <a href="#reflection" class="nav-item">
+                  <span class="marker" aria-hidden="true"><span class="stop"></span><img class="here" src="assets/icons/star-selected.svg" alt="" /></span>
+                  <span class="underline">reflection</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </header>
+
+        <main id="main" tabindex="-1" class="cs-main">
+          <!-- ===================== HEADER ===================== -->
+          <div class="cs-hero">
+            <h1 class="visually-hidden">tennessee caregiver coalition (tcc): staff portal case study</h1>
+            <img
+              class="banner"
+              src="assets/tcc/header.webp"
+              width="2040"
+              height="564"
+              alt="Develop for Good × Tennessee Caregiver Coalition. Tagline: you can't pour from an empty cup. Next to it, the overview page of the new staff portal."
+              fetchpriority="high"
+            />
+            <dl class="facts">
+              <div>
+                <dt>timeline</dt>
+                <dd>17 Weeks:<br />may-august 2026</dd>
+              </div>
+              <div>
+                <dt>team</dt>
+                <dd>1 product manager<br />1 design manager<br />8 designers</dd>
+              </div>
+              <div>
+                <dt>role</dt>
+                <dd>product designer</dd>
+              </div>
+              <div>
+                <dt>tools</dt>
+                <dd>figma&nbsp; figjam<br />figma make<br />claude ai</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- ===================== 01 CONTEXT ===================== -->
+          <section id="context" class="cs-col" aria-labelledby="context-title">
+            <h2 class="eyebrow" id="context-title"><img src="assets/icons/star-selected.svg" alt="" width="13" height="13" />01 context</h2>
+
+            <div class="cs-block">
+              <div class="stats stats-tall">
+                <p class="stat"><span class="stat-num">1 in 4</span><span>americans is a family caregiver</span></p>
+                <p class="stat"><span class="stat-num">48%</span><span>of family caregivers in Tennessee report financial setbacks</span></p>
+                <p class="stat stat-wide"><span class="stat-num">63M</span><span>u.s. adults care for an adult or a child with a disability or medical condition</span></p>
+              </div>
+              <p class="source">according to aarp</p>
+            </div>
+
+            <div class="cs-block">
+              <h3 class="h-lg">the client</h3>
+              <p><strong>Tennessee Caregiver Coalition (TCC)</strong> is a nonprofit organization where the Volunteer Group Respite Program provides temporary care for individuals who are sick, elderly, or disabled, giving caregivers much-needed relief.</p>
+            </div>
+
+            <div class="cs-block">
+              <h3 class="h-lg">problem space</h3>
+              <p>TCC originally relied on scattered spreadsheets and a faith-based platform (My99Balloons), which caused heavy admin overhead, confusing user navigation, and severe volunteer-to-participant mismatches on event days.</p>
+              <p>TCC’s mission is to build a more independent, inclusive registration platform that eliminates volunteer mismatches and streamlines respite event management for staff</p>
+            </div>
+
+            <div class="cs-block">
+              <h3 class="h-lg">core challenges</h3>
+              <ul class="challenges">
+                <li>
+                  <img src="assets/tcc/icon-users.svg" alt="" width="42" height="42" />
+                  <p>120+ My99Balloons users: Caregivers, volunteers, and staff struggle navigating a system that wasn’t designed specifically around TCC’s workflows.</p>
+                </li>
+                <li>
+                  <img src="assets/tcc/icon-not-equal.svg" alt="" width="42" height="42" />
+                  <p>Mismatched attendance: TCC experienced mismatched numbers of volunteers and family members on event days, making reliable 1:1 matching more difficult</p>
+                </li>
+                <li>
+                  <img src="assets/tcc/icon-spreadsheet.svg" alt="" width="42" height="42" />
+                  <p>Fragmented management: Staff transferred information between My99Balloons and spreadsheets to track background checks, training, and event logistics.</p>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- ===================== 02 RESEARCH ===================== -->
+          <section id="research" class="cs-col" aria-labelledby="research-title">
+            <h2 class="eyebrow" id="research-title"><img src="assets/icons/star-selected.svg" alt="" width="13" height="13" />02 research</h2>
+
+            <div class="cs-block">
+              <h3 class="h-lg">secondary research</h3>
+              <p>For our secondary research, each designer did an audit for the existing platform, My99Balloons where we pinpoint the positive and friction.</p>
+              <p>here is a small snippet of the volunteer audit:</p>
+              <img src="assets/tcc/audit.webp" width="1564" height="408" loading="lazy" decoding="async" alt="Volunteer audit of My99Balloons: screenshots of each page with sticky notes marking what works and where volunteers get stuck." />
+            </div>
+
+            <div class="cs-block">
+              <h3 class="h-lg">primary research</h3>
+              <p>To gather firsthand insights, we conducted three 30-minute stakeholder interviews with volunteers, caregivers, and staff which helped us turn qualitative data to analysis with affinity mapping.</p>
+              <img src="assets/tcc/affinity.webp" width="1800" height="309" loading="lazy" decoding="async" alt="Affinity map grouping interview notes into navigation, workflow, information architecture and accessibility." />
+            </div>
+
+            <div class="cs-block">
+              <h3 class="h-lg">from research, we were able to identify key insights for each stakeholder:</h3>
+              <ul class="insights">
+                <li>
+                  <span class="persona persona-caregiver"><img src="assets/tcc/caregiver.webp" alt="" width="240" height="131" loading="lazy" /></span>
+                  <h4 class="h-sm">Caregiver</h4>
+                  <p>Forms felt tedious and non-reusable, event details lacked crucial context, and registration applications were hard to cancel</p>
+                </li>
+                <li>
+                  <span class="persona persona-volunteer"><img src="assets/tcc/volunteer.webp" alt="" width="240" height="229" loading="lazy" /></span>
+                  <h4 class="h-sm">Volunteer</h4>
+                  <p>Video training suffered from technical progress bugs, role expectations were vague, and there was no way to indicate preferences or read guidance on how to support specific kids</p>
+                </li>
+                <li>
+                  <span class="persona persona-staff"><img src="assets/tcc/staff.webp" alt="" width="240" height="177" loading="lazy" /></span>
+                  <h4 class="h-sm">Staff</h4>
+                  <p>Managing split platforms and excel check-ins created heavy staff friction, making it difficult to monitor preferences or participant history in one spot and 1:1 matching for events</p>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- ===================== THE SOLUTION ===================== -->
+          <section class="cs-col" aria-labelledby="solution-title">
+            <div class="cs-block">
+              <h2 class="h-lg" id="solution-title">the solution</h2>
+              <p>Our goal was to build an inclusive web portal that automates registration, sets clear family expectations, and unifies staff event management.</p>
+              <!-- Same image as the volunteer audit in Figma. Swap in your solution visual here when it's ready. -->
+              <img src="assets/tcc/audit.webp" width="1564" height="408" loading="lazy" decoding="async" alt="Volunteer audit of My99Balloons with notes on each page." />
+            </div>
+            <p class="banner-card">for this project, i focused on the staff portal!</p>
+          </section>
+
+          <!-- ===================== 03 PROCESS ===================== -->
+          <section id="process" class="cs-col" aria-labelledby="process-title">
+            <h2 class="eyebrow" id="process-title"><img src="assets/icons/star-selected.svg" alt="" width="13" height="13" />03 process</h2>
+
+            <div class="cs-block">
+              <h3 class="h-lg">information architecture</h3>
+              <p>We took the My99Balloons platform and mapped out a clean site map, so we could fully understand how the current portal is laid out and ways we could improve it to make it more smooth and accessible for staff</p>
+              <img src="assets/tcc/sitemap.webp" width="1800" height="937" loading="lazy" decoding="async" alt="Site map of the staff portal: overview, events, volunteers, care recipients and reports, with the pages under each." />
+            </div>
+
+            <div class="cs-block">
+              <h3 class="h-lg">user flow</h3>
+              <p>We designed distinct step-by-step pathways for staff to handle scenarios like creating events or matching volunteers with care recipients.</p>
+              <img src="assets/tcc/flow-create-event.webp" width="1800" height="450" loading="lazy" decoding="async" alt="Staff create-event user flow, from the overview page to a published event." />
+              <img src="assets/tcc/flow-matching.webp" width="1800" height="385" loading="lazy" decoding="async" alt="Staff matching user flow: pick an event, then pair each care recipient with a volunteer one to one." />
+            </div>
+
+            <div class="cs-block">
+              <h3 class="h-lg">how the fidelity evolved</h3>
+              <h4 class="h-sm">low-fi wireframes</h4>
+              <p>After understanding what TCC is currently working with, we sketched out ideas to discover possible solutions.</p>
+              <div class="pair">
+                <img src="assets/tcc/lofi-2.webp" width="1800" height="1125" loading="lazy" decoding="async" alt="Low-fi wireframe sketches of the staff dashboard, events and profiles." />
+                <img src="assets/tcc/lofi-1.webp" width="1800" height="1125" loading="lazy" decoding="async" alt="More low-fi wireframe sketches of staff pages." />
+              </div>
+            </div>
+
+            <div class="cs-block">
+              <h4 class="h-sm">rapid ai-assisted prototyping for mid-fi</h4>
+              <p>We conducted 2 usability test sessions for staff participants to gauge how our solutions fared against real users. The feedback we received was instrumental in understanding how to finalize our designs.</p>
+              <img src="assets/tcc/midfi-ai.webp" width="1800" height="879" loading="lazy" decoding="async" alt="Mid-fi event page for Family Respite Saturday, prototyped with Claude." />
+            </div>
+
+            <div class="cs-block">
+              <h4 class="h-sm">claude ai vs terminology</h4>
+              <p>When creating the Claude midfi prototype, there was additional terminology that wasn’t needed like “floaters” or redundancy like “assignment” vs “matching”.</p>
+              <figure class="fig">
+                <div class="annot annot-term">
+                  <img src="assets/tcc/midfi-terminology.webp" width="1800" height="876" loading="lazy" decoding="async" alt="Mid-fi matching page made with Claude. Marked in red: redundant terminology in the tabs, unnecessary status labels, and an unneeded “floater volunteers” section." />
+                  <span class="box" style="--x: 17.477%; --y: 15.264%; --w: 20.331%; --h: 8.979%" aria-hidden="true"></span>
+                  <span class="note" style="--x: 38.722%; --y: 15.264%; --w: 25.632%" aria-hidden="true">redundant terminology</span>
+                  <span class="box" style="--x: 44.301%; --y: 46.535%; --w: 26.072%; --h: 7.044%" aria-hidden="true"></span>
+                  <span class="note" style="--x: 71.287%; --y: 47.627%; --w: 26.552%" aria-hidden="true">unnecessary status labels</span>
+                  <span class="box" style="--x: 17.452%; --y: 75.81%; --w: 82.548%; --h: 21.557%" aria-hidden="true"></span>
+                  <span class="note" style="--x: 5.287%; --y: 75.759%; --w: 11.034%" aria-hidden="true">unneeded terminology</span>
+                </div>
+              </figure>
+            </div>
+
+            <div class="cs-block">
+              <h3 class="h-lg">creating the design system + component library from existing brand guidelines</h3>
+              <figure class="fig">
+                <figcaption>fig 1 tcc’s brand guidelines</figcaption>
+                <div class="pair pair-brand">
+                  <img src="assets/tcc/brand-colors.webp" width="1752" height="1094" loading="lazy" decoding="async" alt="TCC brand colors: teal, blue and purple swatches with their color codes." />
+                  <img src="assets/tcc/website-colors.webp" width="1800" height="1002" loading="lazy" decoding="async" alt="TCC website colors and button styles from their website branding." />
+                </div>
+              </figure>
+              <p>With my product manager, I created the design system and component library to act as the building blocks of our high-fidelity prototype</p>
+              <div class="pair pair-tight">
+                <figure class="fig">
+                  <figcaption>fig 2 design system</figcaption>
+                  <img src="assets/tcc/design-system.webp" width="1800" height="682" loading="lazy" decoding="async" alt="Design system: type scale, color palette and spacing." />
+                </figure>
+                <figure class="fig">
+                  <figcaption>fig 3 component library</figcaption>
+                  <img src="assets/tcc/component-library.webp" width="1800" height="1098" loading="lazy" decoding="async" alt="Component library: buttons, labels, cards, navigation and form fields." />
+                </figure>
+              </div>
+            </div>
+
+            <div class="cs-block">
+              <h3 class="h-lg">design decisions</h3>
+
+              <div class="cs-block">
+                <h4 class="h-sm">1:1 matching</h4>
+                <div class="stats">
+                  <p class="stat"><span class="stat-num">7.5 →10</span><span>confidence level from 1-10</span></p>
+                  <p class="stat"><span class="stat-num">nav flow + system status</span><span>changes</span></p>
+                  <p class="stat stat-wide"><span class="stat-num">friction point</span><span>staff tried to open the matching under the main tabs, but it would not open. Matching is done in person by hand, so the profile information is overload. Just a simple “match” will do.</span></p>
+                </div>
+                <div class="flow">
+                  <figure class="fig">
+                    <figcaption>fig 4 matching page midfi</figcaption>
+                    <div class="annot annot-match">
+                      <img src="assets/tcc/matching-midfi.webp" width="1800" height="877" loading="lazy" decoding="async" alt="Mid-fi matching page. Marked in red: unnecessary information and extra scrolling to match, and unclear statuses (what does each status mean?)." />
+                      <span class="note" style="--x: 21.103%; --y: 0.061%; --w: 54.676%" aria-hidden="true">unnecessary information and extra scroll to match</span>
+                      <span class="box" style="--x: 76.942%; --y: 0.061%; --w: 21.407%; --h: 90.966%" aria-hidden="true"></span>
+                      <span class="note right" style="--x: 29.257%; --y: 59.678%; --w: 46.763%" aria-hidden="true">what does each status mean?</span>
+                      <span class="box" style="--x: 76.019%; --y: 82.202%; --w: 19.894%; --h: 14.928%" aria-hidden="true"></span>
+                    </div>
+                  </figure>
+                  <img class="flow-arrow" src="assets/tcc/arrow.svg" alt="" width="15" height="17" />
+                  <figure class="fig">
+                    <figcaption>fig 5 matching final</figcaption>
+                    <img src="assets/tcc/matching-final.webp" width="1800" height="1280" loading="lazy" decoding="async" alt="Final matching tab: care recipients and available volunteers side by side with a simple match button." />
+                  </figure>
+                </div>
+              </div>
+
+              <div class="cs-block">
+                <h4 class="h-sm">review registration</h4>
+                <div class="stats">
+                  <p class="stat"><span class="stat-num">7.5-8 →9.5</span><span>confidence level from 1-10</span></p>
+                  <p class="stat"><span class="stat-num">primary action + status</span><span>changes</span></p>
+                  <p class="stat stat-wide"><span class="stat-num">friction point</span><span>staff was not able to identify the missing information on Event Readiness and clicked on “Add Note” first</span></p>
+                </div>
+                <div class="flow flow-care">
+                  <figure class="fig">
+                    <figcaption>fig 6 care recipient profile midfi</figcaption>
+                    <div class="annot annot-care">
+                      <img src="assets/tcc/profile-midfi.webp" width="1800" height="871" loading="lazy" decoding="async" alt="Mid-fi care recipient profile. Marked in red: staff can't edit anything except status, a cluttered and hard-to-read layout, and status shown as UI next to text that can't be changed." />
+                      <span class="note" style="--x: 24.856%; --y: 4.968%; --w: 62.488%" aria-hidden="true">staff can not edit volunteer except status (primary action?)</span>
+                      <span class="box" style="--x: 88.509%; --y: 4.968%; --w: 8.725%; --h: 9.375%" aria-hidden="true"></span>
+                      <span class="note" style="--x: 42.354%; --y: 31.366%; --w: 30.896%" aria-hidden="true">clutter and difficult read path</span>
+                      <span class="box" style="--x: 74.413%; --y: 31.366%; --w: 23.385%; --h: 64.423%; border-radius: 2px" aria-hidden="true"></span>
+                      <span class="box" style="--x: 13.961%; --y: 63.461%; --w: 29.551%; --h: 34.615%" aria-hidden="true"></span>
+                      <span class="note" style="--x: 44.676%; --y: 63.461%; --w: 25.712%" aria-hidden="true">UI of status vs text that can not be changed</span>
+                    </div>
+                  </figure>
+                  <img class="flow-arrow" src="assets/tcc/arrow.svg" alt="" width="15" height="17" />
+                  <figure class="fig">
+                    <figcaption>fig 7 care recipient profile final</figcaption>
+                    <img src="assets/tcc/profile-final.webp" width="1800" height="1280" loading="lazy" decoding="async" alt="Final care recipient profile with a clear primary action and readable status." />
+                  </figure>
+                </div>
+              </div>
+
+              <div class="cs-block">
+                <h4 class="h-sm">tables and information layout:</h4>
+                <p>With an abundance of information staff have to keep track of, we have to make sure to keep all the needed information, while making sure they are able to perform their duty. This is where visual hierarchy and UI is really important.</p>
+                <div class="flow flow-table">
+                  <figure class="fig">
+                    <figcaption>01. event page midfi</figcaption>
+                    <div class="annot annot-table">
+                      <img src="assets/tcc/table-midfi.webp" width="1800" height="871" loading="lazy" decoding="async" alt="Mid-fi events table. Marked in red: you can't open an event until you scroll right, and the scroll bar hides key information." />
+                      <span class="note right" style="--x: 39.917%; --y: -0.08%; --w: 60.026%" aria-hidden="true">can’t open event until scroll right</span>
+                      <span class="box" style="--x: 92.385%; --y: 28.38%; --w: 7.558%; --h: 9.375%" aria-hidden="true"></span>
+                      <span class="box" style="--x: 13.023%; --y: 80.046%; --w: 84.883%; --h: 6.972%" aria-hidden="true"></span>
+                      <span class="note" style="--x: 13.146%; --y: 89.421%; --w: 84.637%" aria-hidden="true">scroll bar hides key information</span>
+                    </div>
+                  </figure>
+                  <img class="flow-arrow" src="assets/tcc/arrow.svg" alt="" width="15" height="17" />
+                  <figure class="fig">
+                    <figcaption>02. 1st iteration</figcaption>
+                    <img src="assets/tcc/table-iteration-1.webp" width="1800" height="1280" loading="lazy" decoding="async" alt="First iteration of the events table." />
+                  </figure>
+                  <img class="flow-arrow" src="assets/tcc/arrow.svg" alt="" width="15" height="17" />
+                  <figure class="fig">
+                    <figcaption>03. final product</figcaption>
+                    <img src="assets/tcc/table-final.webp" width="1800" height="1280" loading="lazy" decoding="async" alt="Final events table with the key details visible without scrolling." />
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===================== 04 PRODUCT ===================== -->
+          <section id="product" class="cs-col" aria-labelledby="product-title">
+            <h2 class="eyebrow" id="product-title"><img src="assets/icons/star-selected.svg" alt="" width="13" height="13" />04 product</h2>
+
+            <div class="feature">
+              <div class="cs-block">
+                <h3 class="h-lg">event</h3>
+                <h4 class="h-sm">create an event</h4>
+                <p>Staff can easily add and modify events under the Overview and Events tab. Status label of the event and matching serve easy access of knowing the event is ready!</p>
+              </div>
+              <img src="assets/tcc/laptop-overview.webp" width="1350" height="934" loading="lazy" decoding="async" alt="Final staff portal overview on a laptop: items that need attention, a work summary and upcoming events with their matching status." />
+            </div>
+
+            <div class="feature feature-flip">
+              <div class="cs-block">
+                <h3 class="h-lg">1:1 matching</h3>
+                <h4 class="h-sm">step by step matching</h4>
+                <p>Under the matching tab of each event, staff can easily match and unmatch care recipients and volunteers.</p>
+              </div>
+              <img src="assets/tcc/laptop-matching.webp" width="1350" height="935" loading="lazy" decoding="async" alt="Final event page on a laptop, showing the event's readiness, volunteer gap and matching numbers." />
+            </div>
+
+            <div class="feature">
+              <div class="cs-block">
+                <h3 class="h-lg">volunteers + care recipients</h3>
+                <h4 class="h-sm">profile information</h4>
+                <p>Staff can easily filter individuals and find specific information under each tab.</p>
+              </div>
+              <img src="assets/tcc/laptop-volunteers.webp" width="1350" height="935" loading="lazy" decoding="async" alt="Final volunteers page on a laptop: a filterable table of volunteers with their status." />
+            </div>
+          </section>
+
+          <!-- ===================== 05 REFLECTION ===================== -->
+          <section id="reflection" class="cs-col" aria-labelledby="reflection-title">
+            <h2 class="eyebrow" id="reflection-title"><img src="assets/icons/star-selected.svg" alt="" width="13" height="13" />05 reflection</h2>
+
+            <div class="cs-block">
+              <h3 class="h-lg">testimonials</h3>
+              <div class="quotes">
+                <figure class="quote">
+                  <blockquote><p>"Working with the Develop for Good team was an incredible experience. They took the time to understand the Tennessee Caregiver Coalition’s needs, listened carefully to our feedback, and communicated with clarity throughout the process. The team thoughtfully considered every detail and developed creative, effective solutions. The finished project far exceeded our expectations, and we are thrilled with the results."</p></blockquote>
+                  <figcaption class="quote-by">Dr. Megan Schwalm, CEO &amp; President of Tennessee Caregiver Coalition</figcaption>
+                </figure>
+                <div class="quote-col">
+                  <figure class="quote">
+                    <blockquote><p>“Very simple and self explanatory.”</p></blockquote>
+                    <figcaption class="quote-by">Barbara Solari, Volunteer</figcaption>
+                  </figure>
+                  <figure class="quote">
+                    <blockquote><p>“It’s going to be so helpful; what the team has built is stuff that we’ve had to piece together.”</p></blockquote>
+                    <figcaption class="quote-by">Ashlie Bell-Seibers, Program Staff</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+
+            <div class="cs-block">
+              <h3 class="h-lg">reflection</h3>
+              <div class="cs-block">
+                <h4 class="h-sm">future considerations</h4>
+                <p>To ensure a seamless design-to-engineering handoff, I helped create detailed Figma annotations on interactions, accessibility, and content alongside a comprehensive documentation package covering project scope, design systems, future recommendations, and key resources.</p>
+              </div>
+              <div class="cs-block">
+                <h4 class="h-sm">out of scope</h4>
+                <ul class="bullets">
+                  <li>Development of actual site</li>
+                  <li>Automated communication layout</li>
+                  <li>Detailed capacity/waitlist management</li>
+                </ul>
+              </div>
+              <div class="cs-block">
+                <h4 class="h-sm">project takeaways</h4>
+                <p>No projects are a smooth process especially in design. I worked with such an amazing team and large group of designers. I am so proud of what we accomplished in 3 months and here are my takeaways from this project:</p>
+                <ul class="bullets">
+                  <li>Plan user testing ahead!</li>
+                  <li>Terminology can be confusing, so keep it simple!</li>
+                </ul>
+                <div class="pair team">
+                  <img src="assets/tcc/team-call.webp" width="1800" height="1092" loading="lazy" decoding="async" alt="The TCC design team on a video call." />
+                  <img src="assets/tcc/team-demo-day.webp" width="1536" height="1175" loading="lazy" decoding="async" alt="Develop for Good Summer 2026 Demo Day video call." />
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <!-- ===================== FOOTER ===================== -->
+      <footer class="footer">
+        <img class="face" src="assets/icons/footer-face.svg" alt="" width="542" height="572" />
+
+        <button type="button" class="back-to-top" id="back-to-top">
+          <span class="underline">back to top</span>
+          <img src="assets/icons/arrow-up.svg" alt="" width="7" height="8" />
+        </button>
+
+        <div class="footer-row">
+          <p class="copyright">nataliekuo@2026</p>
+
+          <ul class="links">
+          <li>
+            <a href="https://www.linkedin.com/in/nataliekuo1/" target="_blank" rel="noreferrer">
+              <span class="underline">linkedin</span>
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:nataliejkuo3@gmail.com"><span class="underline">email</span></a>
+          </li>
+          <!-- TODO: add resume.pdf next to this file -->
+          <li>
+            <a href="resume.pdf" target="_blank" rel="noreferrer">
+              <span class="underline">resume</span>
+              <img class="arrow" src="assets/icons/arrow-up-right.svg" alt="" width="16" height="16" />
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+          </ul>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* =========================================================
+         SECTION TRAIN LINE
+         The track runs from the first stop to the last. As you scroll,
+         the line fills, stops you've passed fill in, and the star sits
+         on the section you're reading. The phone bar shows the same
+         progress as a line along its bottom edge.
+         ========================================================= */
+      (function () {
+        var nav = document.getElementById("section-nav");
+        var track = nav.querySelector(".track");
+        var fill = document.getElementById("track-fill");
+        var links = Array.prototype.slice.call(nav.querySelectorAll(".nav-item"));
+        var sections = links.map(function (a) {
+          return document.querySelector(a.getAttribute("href"));
+        });
+        var mnav = document.getElementById("section-nav-m");
+        var mlinks = Array.prototype.slice.call(mnav.querySelectorAll(".nav-item"));
+        var mfill = document.getElementById("track-fill-m");
+        var main = document.getElementById("main");
+
+        function fitTrackM() {
+          if (!mnav.offsetParent) return;
+          var mm = mnav.querySelectorAll(".marker");
+          var mt = mnav.querySelector(".track");
+          var box = mnav.getBoundingClientRect();
+          var a = mm[0].getBoundingClientRect();
+          var b = mm[mm.length - 1].getBoundingClientRect();
+          mt.style.left = a.left + a.width / 2 - box.left + "px";
+          mt.style.right = box.right - (b.left + b.width / 2) + "px";
+        }
+
+        function fitTrack() {
+          fitTrackM();
+          var marks = nav.querySelectorAll(".marker");
+          if (!nav.offsetParent) return;
+          var box = nav.getBoundingClientRect();
+          var a = marks[0].getBoundingClientRect();
+          var b = marks[marks.length - 1].getBoundingClientRect();
+          track.style.top = a.top + a.height / 2 - box.top + "px";
+          track.style.bottom = box.bottom - (b.top + b.height / 2) + "px";
+        }
+
+        var ticking = false;
+        function update() {
+          ticking = false;
+          var line = window.innerHeight * 0.35; // a section is "current" once its top passes this line
+          var current = 0;
+          var frac = 0;
+          sections.forEach(function (s, i) {
+            var r = s.getBoundingClientRect();
+            if (r.top <= line) {
+              current = i;
+              frac = Math.max(0, Math.min(1, (line - r.top) / Math.max(1, r.height)));
+            }
+          });
+          var bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+          if (bottom) {
+            current = sections.length - 1;
+            frac = 1;
+          }
+          var p = current >= sections.length - 1 ? 1 : (current + frac) / (sections.length - 1);
+          if (sections[0].getBoundingClientRect().top > line) p = 0;
+          fill.style.setProperty("--progress", p.toFixed(4));
+
+          links.forEach(function (a, i) {
+            a.classList.toggle("is-current", i === current);
+            a.classList.toggle("is-done", i < current);
+            if (i === current) a.setAttribute("aria-current", "location");
+            else a.removeAttribute("aria-current");
+          });
+          mfill.style.setProperty("--progress", p.toFixed(4));
+          mlinks.forEach(function (a, i) {
+            a.classList.toggle("is-current", i === current);
+            a.classList.toggle("is-done", i < current);
+            if (i === current) a.setAttribute("aria-current", "location");
+            else a.removeAttribute("aria-current");
+          });
+        }
+        function onScroll() {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+          }
+        }
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", function () {
+          fitTrack();
+          onScroll();
+        });
+        window.addEventListener("load", function () {
+          fitTrack();
+          update();
+        });
+        if (document.fonts) document.fonts.ready.then(fitTrack);
+        fitTrack();
+        update();
+      })();
+
+      // "back to top": scroll to the top of the page
+      document.getElementById("back-to-top").addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+        document.getElementById("main").focus({ preventScroll: true });
+      });
+
+      /* =========================================================
+         SPARKLES: star trail behind the cursor + 6-star burst on click
+         (mouse/trackpad only, off for reduced motion)
+         ========================================================= */
+      (function () {
+        if (reduceMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+        var home = document.getElementById("home");
+        var layer = document.getElementById("sparkles");
+        var STAR = "assets/icons/star-selected.svg";
+        var lastTime = 0;
+        var lastX = null;
+        var lastY = null;
+
+        function star(className, x, y, life, angle) {
+          var img = document.createElement("img");
+          img.className = className;
+          img.src = STAR;
+          img.alt = "";
+          img.style.left = x + "px";
+          img.style.top = y + "px";
+          if (angle != null) img.style.setProperty("--a", angle + "deg");
+          layer.appendChild(img);
+          setTimeout(function () {
+            img.remove();
+          }, life);
+        }
+
+        home.addEventListener("mousemove", function (e) {
+          var r = home.getBoundingClientRect();
+          var x = e.clientX - r.left;
+          var y = e.clientY - r.top;
+          var now = Date.now();
+          if (now - lastTime < 90) return;
+          if (lastX !== null && Math.hypot(x - lastX, y - lastY) < 34) return;
+          lastTime = now;
+          lastX = x;
+          lastY = y;
+          star("spark", x, y, 1400);
+        });
+
+        home.addEventListener("click", function (e) {
+          var r = home.getBoundingClientRect();
+          for (var i = 0; i < 6; i++) star("flare", e.clientX - r.left, e.clientY - r.top, 1000, i * 60 + 30);
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -484,8 +484,8 @@
       }
 
       /* Image zooms in slightly on hover.
-         When a case study page exists, change the <div class="project-image">
-         into <a class="project-image" href="tcc.html">. */
+         To link another project to its case study page, turn its
+         <div class="project-image"> into <a class="project-image" href="page.html" aria-label="...">, like tcc. */
       .project-image {
         position: relative;
         display: block;
@@ -1279,12 +1279,12 @@
                 <p class="tags"><span>product designer</span><span>nonprofit</span></p>
                 <p class="project-desc">designing a centralized website for tcc’s volunteer group respite program for their staff, caregivers, and volunteers</p>
               </div>
-              <div class="project-image tcc">
+              <a href="tcc.html" class="project-image tcc" aria-label="tennessee caregiver coalition, view case study">
                 <span class="t-box">
                   <img src="assets/projects/tcc-dash-blue.webp" alt="Staff dashboard for the Tennessee Caregiver Coalition web app" decoding="async" />
                 </span>
                 <video class="t-video" src="assets/projects/tcc-demo.mp4" muted playsinline loop preload="auto" aria-hidden="true" tabindex="-1"></video>
-              </div>
+              </a>
             </article>
 
             <article class="project">
