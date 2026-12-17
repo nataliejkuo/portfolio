@@ -2036,16 +2036,9 @@
           var mid = { x: hit.x + 289.9, y: hit.y - 38.8 };
           var st = { x: hit.x - 392.2, y: Math.min(hit.y - 203.5, -80) };
           var sr = K.speech[3][2],
-            se = extent("speech", sr),
-            ie3 = extent("icon", fin.icon.r);
-          fin.speech = place(
-            "speech",
-            Math.min(Wd - se[1] - 2, fin.icon.x + ie3[1] - se[0] + 40),
-            Math.min(mid.y, floor - 300),
-            sr,
-            [fin.natalie, fin.kuo, fin.icon],
-            "icon"
-          );
+            se = extent("speech", sr);
+          // the speech bubble always lands against the right side of the screen
+          fin.speech = place("speech", Wd - se[1] - 2, Math.min(mid.y, floor - 300), sr, [fin.natalie, fin.kuo, fin.icon]);
 
           var nat = new Mover(cx, -200, 0);
           nat.drop(0.15, fin.natalie.x, fin.natalie.y, 0);
