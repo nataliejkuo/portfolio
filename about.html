@@ -368,11 +368,18 @@
         height: calc(10 * var(--u));
       }
 
+      /* "resume" + its small arrow sit close together, arrow on the text's baseline */
+      .nav-ext {
+        display: flex;
+        align-items: flex-end;
+        gap: calc(4 * var(--u));
+      }
+
       .nav-arrow {
         flex: none;
         width: calc(9 * var(--u));
         height: calc(9 * var(--u));
-        margin-left: calc(4 * var(--u));
+        margin-bottom: calc(3 * var(--u));
       }
 
       /* ---------- Main column ---------- */
@@ -441,7 +448,7 @@
         position: absolute;
         left: calc(30 * var(--u));
         right: calc(30 * var(--u));
-        bottom: calc(30 * var(--u));
+        bottom: calc(16 * var(--u)); /* close to the bottom of the screen */
         container-type: inline-size;
         display: flex;
         align-items: baseline;
@@ -692,7 +699,7 @@
         .footer-row {
           left: 20px; /* same 20px side margins as the page */
           right: 20px;
-          bottom: 20px;
+          bottom: 12px;
         }
 
         .links {
@@ -807,12 +814,10 @@
               </a>
             </li>
             <li>
-              <!-- TODO: add resume.pdf next to this file -->
-              <a href="resume.pdf" target="_blank" rel="noreferrer" class="nav-item">
+              <a href="https://drive.google.com/file/d/1kVPXVjoEoYSTWpfhvYxPppUNpqDpOSHZ/view?usp=sharing" target="_blank" rel="noreferrer" class="nav-item">
                 <span class="marker"><span class="stop" aria-hidden="true"></span></span>
                 <span class="label">
-                  <span class="underline">resume</span>
-                  <svg class="nav-arrow" aria-hidden="true" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="square"><path d="M1 8 8 1M2.5 1H8v5.5" /></svg>
+                  <span class="underline">resume</span><svg class="nav-arrow" aria-hidden="true" width="9" height="9" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="square"><path d="M1 8 8 1M2.5 1H8v5.5" /></svg>
                   <span class="visually-hidden"> (opens in a new tab)</span>
                 </span>
               </a>
@@ -852,11 +857,9 @@
                 </a>
               </li>
               <li>
-                <!-- TODO: add resume.pdf next to this file -->
-                <a href="resume.pdf" target="_blank" rel="noreferrer" class="nav-item">
+                <a href="https://drive.google.com/file/d/1kVPXVjoEoYSTWpfhvYxPppUNpqDpOSHZ/view?usp=sharing" target="_blank" rel="noreferrer" class="nav-item">
                   <span class="stop" aria-hidden="true"></span>
-                  <span class="underline">resume</span>
-                  <svg class="nav-arrow" aria-hidden="true" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="square"><path d="M1 8 8 1M2.5 1H8v5.5" /></svg>
+                  <span class="nav-ext"><span class="underline">resume</span><svg class="nav-arrow" aria-hidden="true" width="9" height="9" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="square"><path d="M1 8 8 1M2.5 1H8v5.5" /></svg></span>
                   <span class="visually-hidden"> (opens in a new tab)</span>
                 </a>
               </li>
@@ -915,9 +918,8 @@
           <li>
             <a href="mailto:nataliejkuo3@gmail.com"><span class="underline">email</span></a>
           </li>
-          <!-- TODO: add resume.pdf next to this file -->
           <li>
-            <a href="resume.pdf" target="_blank" rel="noreferrer">
+            <a href="https://drive.google.com/file/d/1kVPXVjoEoYSTWpfhvYxPppUNpqDpOSHZ/view?usp=sharing" target="_blank" rel="noreferrer">
               <span class="underline">resume</span>
               <img class="arrow" src="assets/icons/arrow-up-right.svg" alt="" width="16" height="16" />
               <span class="visually-hidden"> (opens in a new tab)</span>
