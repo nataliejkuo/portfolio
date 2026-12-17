@@ -368,11 +368,18 @@
         height: calc(10 * var(--u));
       }
 
+      /* "resume" + its small arrow sit close together, arrow on the text's baseline */
+      .nav-ext {
+        display: flex;
+        align-items: flex-end;
+        gap: calc(4 * var(--u));
+      }
+
       .nav-arrow {
         flex: none;
         width: calc(9 * var(--u));
         height: calc(9 * var(--u));
-        margin-left: calc(4 * var(--u));
+        margin-bottom: calc(3 * var(--u));
       }
 
       /* ---------- Main column ---------- */
@@ -811,8 +818,7 @@
               <a href="resume.pdf" target="_blank" rel="noreferrer" class="nav-item">
                 <span class="marker"><span class="stop" aria-hidden="true"></span></span>
                 <span class="label">
-                  <span class="underline">resume</span>
-                  <svg class="nav-arrow" aria-hidden="true" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="square"><path d="M1 8 8 1M2.5 1H8v5.5" /></svg>
+                  <span class="underline">resume</span><svg class="nav-arrow" aria-hidden="true" width="9" height="9" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="square"><path d="M1 8 8 1M2.5 1H8v5.5" /></svg>
                   <span class="visually-hidden"> (opens in a new tab)</span>
                 </span>
               </a>
@@ -855,8 +861,7 @@
                 <!-- TODO: add resume.pdf next to this file -->
                 <a href="resume.pdf" target="_blank" rel="noreferrer" class="nav-item">
                   <span class="stop" aria-hidden="true"></span>
-                  <span class="underline">resume</span>
-                  <svg class="nav-arrow" aria-hidden="true" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="square"><path d="M1 8 8 1M2.5 1H8v5.5" /></svg>
+                  <span class="nav-ext"><span class="underline">resume</span><svg class="nav-arrow" aria-hidden="true" width="9" height="9" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="square"><path d="M1 8 8 1M2.5 1H8v5.5" /></svg></span>
                   <span class="visually-hidden"> (opens in a new tab)</span>
                 </a>
               </li>
