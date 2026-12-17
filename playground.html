@@ -491,10 +491,11 @@
          SPARKLES: slow star trail behind the cursor + click burst
          ========================================================= */
 
+      /* sparkles fixed layer: covers the whole window (intro, page and footer) */
       .sparkles {
-        position: absolute;
+        position: fixed;
         inset: 0;
-        z-index: 50;
+        z-index: 1000;
         overflow: hidden;
         pointer-events: none;
       }
@@ -525,6 +526,12 @@
         height: calc(7 * var(--u));
         margin: calc(-3.5 * var(--u)) 0 0 calc(-3.5 * var(--u));
         animation: flare 900ms var(--ease) forwards;
+      }
+
+      /* over the blue footer the stars turn white so they stay visible */
+      .spark.light,
+      .flare.light {
+        filter: brightness(0) invert(1);
       }
 
       @keyframes flare {
@@ -930,12 +937,12 @@
 
 
       /* =========================================================
-         SPARKLES: star trail behind the cursor + 6-star burst on click
+         SPARKLES: star trail behind the cursor + 6-star burst on click,
+         everywhere on the page, the intro and footer included
          (mouse/trackpad only, off for reduced motion)
          ========================================================= */
       (function () {
         if (reduceMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-        var home = document.getElementById("home");
         var layer = document.getElementById("sparkles");
         var STAR = "assets/icons/star-selected.svg";
         var lastTime = 0;
@@ -956,22 +963,25 @@
           }, life);
         }
 
-        home.addEventListener("mousemove", function (e) {
-          var r = home.getBoundingClientRect();
-          var x = e.clientX - r.left;
-          var y = e.clientY - r.top;
+        // white stars over the blue footer
+        function tone(e) {
+          return e.target.closest && e.target.closest(".footer") ? " light" : "";
+        }
+
+        document.addEventListener("mousemove", function (e) {
+          var x = e.clientX;
+          var y = e.clientY;
           var now = Date.now();
           if (now - lastTime < 90) return;
           if (lastX !== null && Math.hypot(x - lastX, y - lastY) < 34) return;
           lastTime = now;
           lastX = x;
           lastY = y;
-          star("spark", x, y, 1400);
+          star("spark" + tone(e), x, y, 1400);
         });
 
-        home.addEventListener("click", function (e) {
-          var r = home.getBoundingClientRect();
-          for (var i = 0; i < 6; i++) star("flare", e.clientX - r.left, e.clientY - r.top, 1000, i * 60 + 30);
+        document.addEventListener("click", function (e) {
+          for (var i = 0; i < 6; i++) star("flare" + tone(e), e.clientX, e.clientY, 1000, i * 60 + 30);
         });
       })();
     </script>
