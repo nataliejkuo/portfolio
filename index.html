@@ -2067,6 +2067,17 @@
           var ir = K.icon[3][2],
             ie = extent("icon", ir);
           fin.icon = place("icon", fin.kuo.x + ke[1] - ie[0] + 8, -400, ir, [fin.natalie, fin.kuo], true);
+          // wider screens: the icon falls straight down onto the "ta" in natalie instead of leaning on kuo
+          var taX = fin.natalie.x + 0.02 * DIM.natalie.w;
+          var wide = Wd > 1400 || fin.icon.x < taX - 24;
+          if (wide) {
+            var ic;
+            for (var n = 0, x = taX; n < 120; n++, x += 4) {
+              ic = place("icon", x, -400, ir, [fin.natalie, fin.kuo], false);
+              if (pair({ k: ic.k, x: ic.x - 14, y: ic.y, r: ic.r, m: ic.m }, fin.kuo) <= 0) break;
+            }
+            fin.icon = ic;
+          }
           var pre = { x: fin.icon.x + 4.2, y: fin.icon.y - 7.4, r: K.icon[2][2] };
           var hit = { x: pre.x - 87.6, y: pre.y - 244.8 };
           var mid = { x: hit.x + 289.9, y: hit.y - 38.8 };
@@ -2086,10 +2097,14 @@
           kuo.hop(fin.kuo.x, fin.kuo.y, fin.kuo.r, Math.max(38, Math.abs(fin.kuo.x - kuo.x) * 0.12));
           kuo.settle(12);
 
-          var icon = new Mover(cx, -380, -15.6);
-          icon.drop(kuo.t - 0.2, X(K.icon[0][0]), Math.min(Y(K.icon[0][1]), fin.natalie.y - 305), K.icon[0][2]);
-          icon.hop(X(K.icon[1][0]), Y(K.icon[1][1]), K.icon[1][2], 52);
-          icon.hop(pre.x, pre.y, pre.r, Math.max(30, Math.abs(pre.x - icon.x) * 0.12));
+          var icon = new Mover(wide ? pre.x : cx, -380, -15.6);
+          if (wide) {
+            icon.drop(kuo.t - 0.2, pre.x, pre.y, pre.r); // one straight drop
+          } else {
+            icon.drop(kuo.t - 0.2, X(K.icon[0][0]), Math.min(Y(K.icon[0][1]), fin.natalie.y - 305), K.icon[0][2]);
+            icon.hop(X(K.icon[1][0]), Y(K.icon[1][1]), K.icon[1][2], 52);
+            icon.hop(pre.x, pre.y, pre.r, Math.max(30, Math.abs(pre.x - icon.x) * 0.12));
+          }
           icon.settle(10);
 
           var sp = new Mover(st.x, st.y, 0, 0.481);
