@@ -156,9 +156,9 @@
         cursor: var(--cursor-point-sm), pointer;
       }
 
-      /* no case study page yet for 28ish: keep the arrow */
-      html .next-link,
-      html .next-link * {
+      /* project cards without a case study page yet (div, not a link): keep the arrow */
+      html div.next-link,
+      html div.next-link * {
         cursor: var(--cursor), auto;
       }
 
@@ -2174,8 +2174,8 @@
             </div>
           </section>
           <section class="next-proj" aria-label="Next project">
-            <div class="next-link">
-              <span class="next-title">view my next project: 28ish! <span class="next-arrow" aria-hidden="true">→</span><span class="visually-hidden"> (case study coming soon)</span></span>
+            <a class="next-link" href="28ish.html">
+              <span class="next-title">view my next project: 28ish! <span class="next-arrow" aria-hidden="true">→</span></span>
               <span class="next-card">
                 <img class="ne-c" src="assets/projects/28ish-cover.webp" alt="28ish app: easy daily check-ins, meaningful insights, PDF export, data deletion and adding friends">
                 <video class="ne-v" src="assets/projects/28ish-demo.mp4" muted="" loop="" playsinline="" preload="metadata" aria-hidden="true" tabindex="-1"></video>
@@ -2187,7 +2187,7 @@
 
                 <span class="next-pill" aria-hidden="true">explore!</span>
               </span>
-            </div>
+            </a>
           </section>
         </main>
       </div>
