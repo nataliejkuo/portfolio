@@ -934,20 +934,7 @@
         pointer-events: none;
       }
 
-      .back-to-top {
-        position: absolute;
-        top: calc(30 * var(--u));
-        right: calc(30 * var(--u));
-        display: flex;
-        align-items: center;
-        gap: calc(5 * var(--u));
-        min-height: 24px;
-      }
 
-      .back-to-top img {
-        width: calc(7 * var(--u));
-        height: calc(8 * var(--u));
-      }
 
       /* Bottom row: copyright on the left, links on the right, always sharing
          one baseline. Gaps and text only shrink when the row runs out of space. */
@@ -1189,17 +1176,7 @@
           height: 432px;
         }
 
-        .back-to-top {
-          top: -7px;
-          right: 20px; /* same 20px side margin as the page */
-          min-height: 44px;
-          gap: 5px;
-        }
 
-        .back-to-top img {
-          width: 7px;
-          height: 8px;
-        }
 
         .footer-row {
           left: 20px; /* same 20px side margins as the page */
@@ -1762,7 +1739,16 @@
       .zoom-overlay > .zo-crop { width: min(70vw, calc(72vh * var(--ar, 1.65))); max-height: 72vh; overflow: hidden; box-shadow: 0 10px 40px rgba(18, 48, 122, 0.3); }
       .zoom-overlay > .zo-crop img { display: block; width: 100%; height: 100%; object-fit: cover; }
       .cs-main .e28-claim { margin: 0 0 calc(8 * var(--u)); }
-    </style>
+    
+      /* back-to-top square above the footer (her ask): in normal flow so it never covers content */
+.nk-btt-row{display:flex;justify-content:flex-end;padding:calc(24 * var(--u)) calc(30 * var(--u)) calc(18 * var(--u))}
+.nk-btt{width:max(28px, calc(41 * var(--u)));height:max(28px, calc(41 * var(--u)));display:flex;align-items:center;justify-content:center;flex:none;background:#2668FF;color:#FAFBFF;border:0;border-radius:0;padding:0;margin:0;transition:background-color .15s ease}
+.nk-btt svg{width:46%;height:46%;display:block}
+.nk-btt:hover,.nk-btt:focus-visible{background:#78ABFF}
+.nk-btt:focus-visible{outline:2px solid #12307A;outline-offset:2px}
+@media (max-width:860px){.nk-btt-row{padding:20px 20px 12px}.nk-btt{width:44px;height:44px}}
+@media (prefers-reduced-motion:reduce){.nk-btt{transition:none}}
+</style>
   </head>
 
   <body>
@@ -2140,13 +2126,9 @@
       </div>
 
       
+      <div class="nk-btt-row"><button type="button" class="nk-btt" id="back-to-top" aria-label="back to top"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13.5V2.5M3 7.5l5-5 5 5" /></svg></button></div>
       <footer class="footer">
         <img class="face" src="assets/icons/footer-face.svg" alt="" width="542" height="572">
-
-        <button type="button" class="back-to-top" id="back-to-top">
-          <span class="underline">back to top</span>
-          <img src="assets/icons/arrow-up.svg" alt="" width="7" height="8">
-        </button>
 
         <div class="footer-row">
           <p class="copyright">nataliekuo@2026</p>
