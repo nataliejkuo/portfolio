@@ -1370,7 +1370,7 @@
         <main id="main" tabindex="-1" class="main">
           <h1 class="title">[natalie kuo]</h1>
           <p class="lead">
-            is an atlanta-based product designer (ui/ux) working between people, product, and experience. Focusing on shaping digital experiences through visual and design systems.
+            is an atlanta-based product designer (ui/ux) who builds design systems that make digital products consistent, accessible, and human.
           </p>
 
           <!-- ===================== PROJECTS ===================== -->
@@ -1511,13 +1511,13 @@
       });
 
       (function () {
-        // ---- box that trails the cursor: "explore!" on TCC, "coming soon!" on projects without a page yet ----
+        // ---- box that trails the cursor: "explore!" on TCC and 28ish, "coming soon!" on projects without a page yet ----
         if (window.matchMedia("(hover: hover)").matches) {
           document.querySelectorAll(".project-image.tcc, .project-image.app28, .project-image.gauge, .project-image.trustfall").forEach(function (card) {
             var pill = document.createElement("span");
             pill.className = "pill";
             pill.setAttribute("aria-hidden", "true");
-            pill.textContent = card.classList.contains("tcc") ? "explore!" : "coming soon!";
+            pill.textContent = (card.classList.contains("tcc") || card.classList.contains("app28")) ? "explore!" : "coming soon!";
             card.appendChild(pill);
             var tx = 0, ty = 0, x = 0, y = 0, raf = 0;
             function place() {

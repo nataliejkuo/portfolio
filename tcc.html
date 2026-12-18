@@ -2185,7 +2185,7 @@
                 <span class="ne-t ne-r ne-e4-t" aria-hidden="true">data deletion.</span>
                 <span class="ne-t ne-l ne-e5-t" aria-hidden="true">add friends!</span>
 
-                <span class="next-pill" aria-hidden="true">coming soon!</span>
+                <span class="next-pill" aria-hidden="true">explore!</span>
               </span>
             </div>
           </section>
@@ -2468,7 +2468,7 @@
         modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
         document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("is-open")) close(); });
       })();
-      // next project: "coming soon!" box trails the cursor with a slight lag, just up and to the right of it
+      // next project: "explore!" box trails the cursor with a slight lag, just up and to the right of it
       Array.prototype.forEach.call(document.querySelectorAll(".next-card"), function (card) {
         var pill = card.querySelector(".next-pill");
         if (!pill || !window.matchMedia("(hover: hover)").matches) return;
