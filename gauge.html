@@ -1549,6 +1549,9 @@
       .cs-main img.banner { width: calc(100% + 30 * var(--u)); max-width: none; height: auto; }
       .cs-col, .facts { max-width: none; }
       @media (max-width: 860px) { .cs-main img.banner { width: calc(100% + 20px); } }
+      /* banner sits flush with the top of the page, like it bleeds off the right edge (her ask) */
+      .cs-main .cs-hero { margin-top: calc(-30 * var(--u)); }
+      @media (max-width: 860px) { .cs-main .cs-hero { margin-top: -24px; } }
       figcaption.ba-caps, .cs-main figcaption.ba-caps { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 8px 12px; }
       .ba-caps .ba { justify-self: start; margin: 0; grid-row: 2; }
       .ba-caps .ba.after { justify-self: end; }
