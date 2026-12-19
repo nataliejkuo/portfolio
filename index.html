@@ -153,7 +153,9 @@
       html .project-image.tcc,
       html .project-image.tcc *,
       html .project-image.app28,
-      html .project-image.app28 * {
+      html .project-image.app28 *,
+      html .project-image.gauge,
+      html .project-image.gauge * {
         cursor: var(--cursor-point), pointer;
       }
 
@@ -1399,7 +1401,7 @@
                 <p class="tags"><span>product designer (ui/ux)</span><span>developer collaboration</span></p>
                 <p class="project-desc">got a hot take? spark debates, build communities, and drive meaningful interaction on this hot social media app</p>
               </div>
-              <div class="project-image gauge">
+              <a href="gauge.html" class="project-image gauge" aria-label="gauge, view case study">
                 <span class="g-box">
                   <img src="assets/projects/gauge-phone.webp" alt="Gauge app: swipe yes or no on a hot take, slide up to vote, then see the results" loading="lazy" decoding="async" />
                   <video class="g-video" src="assets/projects/gauge-demo.mp4" muted playsinline loop preload="auto" aria-hidden="true" tabindex="-1"></video>
@@ -1407,7 +1409,7 @@
                 <span class="g-text g-swipe" aria-hidden="true">swipe.</span>
                 <span class="g-text g-slide" aria-hidden="true">slide up.</span>
                 <span class="g-text g-stand" aria-hidden="true">and see where you stand!</span>
-              </div>
+              </a>
             </article>
 
             <article class="project">
@@ -1494,13 +1496,13 @@
       });
 
       (function () {
-        // ---- box that trails the cursor: "explore!" on TCC and 28ish, "coming soon!" on projects without a page yet ----
+        // ---- box that trails the cursor: "explore!" on projects with a case study page, "coming soon!" on projects without a page yet ----
         if (window.matchMedia("(hover: hover)").matches) {
           document.querySelectorAll(".project-image.tcc, .project-image.app28, .project-image.gauge, .project-image.trustfall").forEach(function (card) {
             var pill = document.createElement("span");
             pill.className = "pill";
             pill.setAttribute("aria-hidden", "true");
-            pill.textContent = (card.classList.contains("tcc") || card.classList.contains("app28")) ? "explore!" : "coming soon!";
+            pill.textContent = card.classList.contains("trustfall") ? "coming soon!" : "explore!";
             card.appendChild(pill);
             var tx = 0, ty = 0, x = 0, y = 0, raf = 0;
             function place() {
