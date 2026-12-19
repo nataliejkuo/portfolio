@@ -153,7 +153,9 @@
       html .project-image.tcc,
       html .project-image.tcc *,
       html .project-image.app28,
-      html .project-image.app28 * {
+      html .project-image.app28 *,
+      html .project-image.gauge,
+      html .project-image.gauge * {
         cursor: var(--cursor-point), pointer;
       }
 
@@ -912,20 +914,7 @@
         pointer-events: none;
       }
 
-      .back-to-top {
-        position: absolute;
-        top: calc(30 * var(--u));
-        right: calc(30 * var(--u));
-        display: flex;
-        align-items: center;
-        gap: calc(5 * var(--u));
-        min-height: 24px;
-      }
 
-      .back-to-top img {
-        width: calc(7 * var(--u));
-        height: calc(8 * var(--u));
-      }
 
       /* Bottom row: copyright on the left, links on the right, always sharing
          one baseline. Gaps and text only shrink when the row runs out of space. */
@@ -1210,17 +1199,7 @@
           height: 432px;
         }
 
-        .back-to-top {
-          top: -7px;
-          right: 20px; /* same 20px side margin as the page */
-          min-height: 44px;
-          gap: 5px;
-        }
 
-        .back-to-top img {
-          width: 7px;
-          height: 8px;
-        }
 
         .footer-row {
           left: 20px; /* same 20px side margins as the page */
@@ -1254,7 +1233,16 @@
           transition-duration: 0.01ms !important;
         }
       }
-    </style>
+    
+      /* back-to-top square above the footer (her ask): in normal flow so it never covers content */
+.nk-btt-row{display:flex;justify-content:flex-end;padding:calc(24 * var(--u)) calc(30 * var(--u)) calc(18 * var(--u))}
+.nk-btt{width:max(28px, calc(41 * var(--u)));height:max(28px, calc(41 * var(--u)));display:flex;align-items:center;justify-content:center;flex:none;background:#2668FF;color:#FAFBFF;border:0;border-radius:0;padding:0;margin:0;transition:background-color .15s ease}
+.nk-btt svg{width:46%;height:46%;display:block}
+.nk-btt:hover,.nk-btt:focus-visible{background:#78ABFF}
+.nk-btt:focus-visible{outline:2px solid #12307A;outline-offset:2px}
+@media (max-width:860px){.nk-btt-row{padding:20px 20px 12px}.nk-btt{width:44px;height:44px}}
+@media (prefers-reduced-motion:reduce){.nk-btt{transition:none}}
+</style>
   </head>
 
   <body>
@@ -1379,7 +1367,7 @@
             <article class="project">
               <div class="project-text">
                 <h2 class="project-title">01. tennessee caregiver coalition</h2>
-                <p class="tags"><span>product designer</span><span>nonprofit</span></p>
+                <p class="tags"><span>product designer</span><span>client work</span></p>
                 <p class="project-desc">designing a centralized website for tcc’s volunteer group respite program for their staff, caregivers, and volunteers</p>
               </div>
               <a href="tcc.html" class="project-image tcc" aria-label="tennessee caregiver coalition, view case study">
@@ -1393,7 +1381,7 @@
             <article class="project">
               <div class="project-text">
                 <h2 class="project-title">02. 28ish</h2>
-                <p class="tags"><span>product designer</span><span>developer collaboration</span></p>
+                <p class="tags"><span>product designer</span><span>client work</span><span>developer collaboration</span></p>
                 <p class="project-desc">building a menstrual cycle experience that brings clarity, empowerment, and intuitive insights to users</p>
               </div>
               <a href="28ish.html" class="project-image app28" aria-label="28ish, view case study">
@@ -1413,7 +1401,7 @@
                 <p class="tags"><span>product designer (ui/ux)</span><span>developer collaboration</span></p>
                 <p class="project-desc">got a hot take? spark debates, build communities, and drive meaningful interaction on this hot social media app</p>
               </div>
-              <div class="project-image gauge">
+              <a href="gauge.html" class="project-image gauge" aria-label="gauge, view case study">
                 <span class="g-box">
                   <img src="assets/projects/gauge-phone.webp" alt="Gauge app: swipe yes or no on a hot take, slide up to vote, then see the results" loading="lazy" decoding="async" />
                   <video class="g-video" src="assets/projects/gauge-demo.mp4" muted playsinline loop preload="auto" aria-hidden="true" tabindex="-1"></video>
@@ -1421,7 +1409,7 @@
                 <span class="g-text g-swipe" aria-hidden="true">swipe.</span>
                 <span class="g-text g-slide" aria-hidden="true">slide up.</span>
                 <span class="g-text g-stand" aria-hidden="true">and see where you stand!</span>
-              </div>
+              </a>
             </article>
 
             <article class="project">
@@ -1441,13 +1429,9 @@
       </div>
 
       <!-- ===================== FOOTER ===================== -->
+      <div class="nk-btt-row"><button type="button" class="nk-btt" id="back-to-top" aria-label="back to top"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13.5V2.5M3 7.5l5-5 5 5" /></svg></button></div>
       <footer class="footer">
         <img class="face" src="assets/icons/footer-face.svg" alt="" width="542" height="572" />
-
-        <button type="button" class="back-to-top" id="back-to-top">
-          <span class="underline">back to top</span>
-          <img src="assets/icons/arrow-up.svg" alt="" width="7" height="8" />
-        </button>
 
         <div class="footer-row">
           <p class="copyright">nataliekuo@2026</p>
@@ -1512,13 +1496,13 @@
       });
 
       (function () {
-        // ---- box that trails the cursor: "explore!" on TCC and 28ish, "coming soon!" on projects without a page yet ----
+        // ---- box that trails the cursor: "explore!" on projects with a case study page, "coming soon!" on projects without a page yet ----
         if (window.matchMedia("(hover: hover)").matches) {
           document.querySelectorAll(".project-image.tcc, .project-image.app28, .project-image.gauge, .project-image.trustfall").forEach(function (card) {
             var pill = document.createElement("span");
             pill.className = "pill";
             pill.setAttribute("aria-hidden", "true");
-            pill.textContent = (card.classList.contains("tcc") || card.classList.contains("app28")) ? "explore!" : "coming soon!";
+            pill.textContent = card.classList.contains("trustfall") ? "coming soon!" : "explore!";
             card.appendChild(pill);
             var tx = 0, ty = 0, x = 0, y = 0, raf = 0;
             function place() {
@@ -2067,6 +2051,17 @@
           var ir = K.icon[3][2],
             ie = extent("icon", ir);
           fin.icon = place("icon", fin.kuo.x + ke[1] - ie[0] + 8, -400, ir, [fin.natalie, fin.kuo], true);
+          // wider screens: the icon falls straight down onto the "ta" in natalie instead of leaning on kuo
+          var taX = fin.natalie.x + 0.02 * DIM.natalie.w;
+          var wide = Wd > 1400 || fin.icon.x < taX - 24;
+          if (wide) {
+            var ic;
+            for (var n = 0, x = taX; n < 120; n++, x += 4) {
+              ic = place("icon", x, -400, ir, [fin.natalie, fin.kuo], false);
+              if (pair({ k: ic.k, x: ic.x - 14, y: ic.y, r: ic.r, m: ic.m }, fin.kuo) <= 0) break;
+            }
+            fin.icon = ic;
+          }
           var pre = { x: fin.icon.x + 4.2, y: fin.icon.y - 7.4, r: K.icon[2][2] };
           var hit = { x: pre.x - 87.6, y: pre.y - 244.8 };
           var mid = { x: hit.x + 289.9, y: hit.y - 38.8 };
@@ -2086,10 +2081,14 @@
           kuo.hop(fin.kuo.x, fin.kuo.y, fin.kuo.r, Math.max(38, Math.abs(fin.kuo.x - kuo.x) * 0.12));
           kuo.settle(12);
 
-          var icon = new Mover(cx, -380, -15.6);
-          icon.drop(kuo.t - 0.2, X(K.icon[0][0]), Math.min(Y(K.icon[0][1]), fin.natalie.y - 305), K.icon[0][2]);
-          icon.hop(X(K.icon[1][0]), Y(K.icon[1][1]), K.icon[1][2], 52);
-          icon.hop(pre.x, pre.y, pre.r, Math.max(30, Math.abs(pre.x - icon.x) * 0.12));
+          var icon = new Mover(wide ? pre.x : cx, -380, -15.6);
+          if (wide) {
+            icon.drop(kuo.t - 0.2, pre.x, pre.y, pre.r); // one straight drop
+          } else {
+            icon.drop(kuo.t - 0.2, X(K.icon[0][0]), Math.min(Y(K.icon[0][1]), fin.natalie.y - 305), K.icon[0][2]);
+            icon.hop(X(K.icon[1][0]), Y(K.icon[1][1]), K.icon[1][2], 52);
+            icon.hop(pre.x, pre.y, pre.r, Math.max(30, Math.abs(pre.x - icon.x) * 0.12));
+          }
           icon.settle(10);
 
           var sp = new Mover(st.x, st.y, 0, 0.481);

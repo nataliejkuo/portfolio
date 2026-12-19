@@ -934,20 +934,7 @@
         pointer-events: none;
       }
 
-      .back-to-top {
-        position: absolute;
-        top: calc(30 * var(--u));
-        right: calc(30 * var(--u));
-        display: flex;
-        align-items: center;
-        gap: calc(5 * var(--u));
-        min-height: 24px;
-      }
 
-      .back-to-top img {
-        width: calc(7 * var(--u));
-        height: calc(8 * var(--u));
-      }
 
       /* Bottom row: copyright on the left, links on the right, always sharing
          one baseline. Gaps and text only shrink when the row runs out of space. */
@@ -1189,17 +1176,7 @@
           height: 432px;
         }
 
-        .back-to-top {
-          top: -7px;
-          right: 20px; /* same 20px side margin as the page */
-          min-height: 44px;
-          gap: 5px;
-        }
 
-        .back-to-top img {
-          width: 7px;
-          height: 8px;
-        }
 
         .footer-row {
           left: 20px; /* same 20px side margins as the page */
@@ -1762,7 +1739,16 @@
       .zoom-overlay > .zo-crop { width: min(70vw, calc(72vh * var(--ar, 1.65))); max-height: 72vh; overflow: hidden; box-shadow: 0 10px 40px rgba(18, 48, 122, 0.3); }
       .zoom-overlay > .zo-crop img { display: block; width: 100%; height: 100%; object-fit: cover; }
       .cs-main .e28-claim { margin: 0 0 calc(8 * var(--u)); }
-    </style>
+    
+      /* back-to-top square above the footer (her ask): in normal flow so it never covers content */
+.nk-btt-row{display:flex;justify-content:flex-end;padding:calc(24 * var(--u)) calc(30 * var(--u)) calc(18 * var(--u))}
+.nk-btt{width:max(28px, calc(41 * var(--u)));height:max(28px, calc(41 * var(--u)));display:flex;align-items:center;justify-content:center;flex:none;background:#2668FF;color:#FAFBFF;border:0;border-radius:0;padding:0;margin:0;transition:background-color .15s ease}
+.nk-btt svg{width:46%;height:46%;display:block}
+.nk-btt:hover,.nk-btt:focus-visible{background:#78ABFF}
+.nk-btt:focus-visible{outline:2px solid #12307A;outline-offset:2px}
+@media (max-width:860px){.nk-btt-row{padding:20px 20px 12px}.nk-btt{width:44px;height:44px}}
+@media (prefers-reduced-motion:reduce){.nk-btt{transition:none}}
+</style>
   </head>
 
   <body>
@@ -2098,7 +2084,7 @@
               <figure class="expo-news">
                 <img class="single big" src="assets/28ish/expo-headline.webp" width="1466" height="298" loading="lazy" decoding="async" alt="College of Computing news headline: Community-Focused Projects Stand Out at Fall 2025 CS Junior Design Capstone Expo, Monday, December 15, 2025.">
                 <img class="single big" src="assets/28ish/expo-3rd.webp" width="1838" height="1210" loading="lazy" decoding="async" alt="3rd Place, 28ish: the team presents at the expo. Team members: Angelina Cao, Natalie Kuo, Samrita Shetty, Diana Tapia, Ashley Vaia.">
-                <figcaption>Click <a class="guide-link" href="https://www.cc.gatech.edu/news/community-focused-projects-stand-out-fall-2025-cs-junior-design-capstone-expo" target="_blank" rel="noreferrer">here<svg class="guide-arrow" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M1 8 8 1M2.5 1H8v5.5"></path></svg><span class="visually-hidden"> (opens in a new tab)</span></a> to view more information about the expo</figcaption>
+                <figcaption>Click <a class="guide-link" href="https://www.cc.gatech.edu/news/community-focused-projects-stand-out-fall-2025-cs-junior-design-capstone-expo" target="_blank" rel="noreferrer">here<svg class="guide-arrow" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M1 8 8 1M2.5 1H8v5.5"></path></svg><span class="visually-hidden"> (opens in a new tab)</span></a> to view article</figcaption>
               </figure>
             </div>
             <div class="cs-block">
@@ -2128,25 +2114,21 @@
                 <span class="next-pill" aria-hidden="true">explore!</span>
               </span>
             </a>
-            <div class="next-link">
-              <span class="next-title">view my next project: gauge! <span class="next-arrow" aria-hidden="true">→</span><span class="visually-hidden"> (case study coming soon)</span></span>
+            <a class="next-link" href="gauge.html">
+              <span class="next-title">view my next project: gauge! <span class="next-arrow" aria-hidden="true">→</span></span>
               <span class="next-card">
                 <img src="assets/28ish/next-gauge.webp" width="1102" height="550" loading="lazy" decoding="async" alt="Gauge app: a hot take card on a phone">
-                <span class="next-pill" aria-hidden="true">coming soon!</span>
+                <span class="next-pill" aria-hidden="true">explore!</span>
               </span>
-            </div>
+            </a>
           </section>
         </main>
       </div>
 
       
+      <div class="nk-btt-row"><button type="button" class="nk-btt" id="back-to-top" aria-label="back to top"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13.5V2.5M3 7.5l5-5 5 5" /></svg></button></div>
       <footer class="footer">
         <img class="face" src="assets/icons/footer-face.svg" alt="" width="542" height="572">
-
-        <button type="button" class="back-to-top" id="back-to-top">
-          <span class="underline">back to top</span>
-          <img src="assets/icons/arrow-up.svg" alt="" width="7" height="8">
-        </button>
 
         <div class="footer-row">
           <p class="copyright">nataliekuo@2026</p>
