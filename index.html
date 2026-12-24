@@ -269,7 +269,7 @@
         -webkit-user-select: none;
       }
 
-      /* "replay animation" box, top right, same look as the "coming soon!" box */
+      /* "replay animation" box, top right, same look as the "explore!" box */
       .replay {
         position: absolute;
         top: calc(30 * var(--u));
@@ -603,7 +603,7 @@
         transition: transform 400ms var(--ease);
       }
 
-      .project-image:not(.gauge):not(.tcc):not(.trustfall):not(.app28):hover img {
+      .project-image:not(.gauge):not(.tcc):not(.app28):hover img {
         transform: scale(1.03);
       }
 
@@ -652,7 +652,7 @@
         transition: opacity 0.25s ease-out 0.28s;
       }
 
-      /* ---------- "coming soon!" box: sits next to the cursor over projects without a page yet ---------- */
+      /* ---------- "explore!" box: sits next to the cursor over the project thumbnails ---------- */
       .pill {
         position: absolute;
         left: 0;
@@ -751,47 +751,6 @@
       .app28.is-playing.cap-5 .e-cap-5 {
         opacity: 1;
         transform: translateY(-50%);
-      }
-
-      /* ---------- trustfall card: cover fades to the color demo on hover ----------
-         Layers: video (fills the card), color hand on top, blue cover on top of both. */
-      .project-image.trustfall .f-video,
-      .project-image.trustfall .f-cover {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        max-width: none;
-        object-fit: cover;
-      }
-
-      .project-image.trustfall .f-hand {
-        position: absolute;
-        left: 0;
-        top: 80.9%;
-        width: 55%;
-        height: auto;
-        max-width: none;
-      }
-
-      .trustfall .f-video,
-      .trustfall .f-hand {
-        opacity: 0;
-        transition: opacity 0.3s cubic-bezier(0, 0, 0.58, 1);
-      }
-
-      .trustfall .f-cover {
-        opacity: 1;
-        transition: opacity 0.3s cubic-bezier(0, 0, 0.58, 1);
-      }
-
-      .trustfall.is-playing .f-video,
-      .trustfall.is-playing .f-hand {
-        opacity: 1;
-      }
-
-      .trustfall.is-playing .f-cover {
-        opacity: 0;
       }
 
       /* ---------- gauge card: plays the app demo video on hover ----------
@@ -1411,19 +1370,6 @@
                 <span class="g-text g-stand" aria-hidden="true">and see where you stand!</span>
               </a>
             </article>
-
-            <article class="project">
-              <div class="project-text">
-                <h2 class="project-title">04. trustfall marketplace</h2>
-                <p class="tags"><span>3d modeling</span><span>product designer</span><span>fantasy world</span></p>
-                <p class="project-desc">in this world, the government is corrupted and money is nonexistent. do you think you can gain others trust and build your way up by trading?</p>
-              </div>
-              <div class="project-image trustfall">
-                <video class="f-video" src="assets/projects/tf-demo.mp4" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
-                <img class="f-hand" src="assets/projects/tf-hand.webp" alt="" loading="lazy" decoding="async" />
-                <img class="f-cover" src="assets/projects/tf-cover.webp" alt="Holographic marketplace interface projected from a wrist device in Trustfall" loading="lazy" decoding="async" />
-              </div>
-            </article>
           </section>
         </main>
       </div>
@@ -1496,13 +1442,13 @@
       });
 
       (function () {
-        // ---- box that trails the cursor: "explore!" on projects with a case study page, "coming soon!" on projects without a page yet ----
+        // ---- box that trails the cursor over each project thumbnail: "explore!" ----
         if (window.matchMedia("(hover: hover)").matches) {
-          document.querySelectorAll(".project-image.tcc, .project-image.app28, .project-image.gauge, .project-image.trustfall").forEach(function (card) {
+          document.querySelectorAll(".project-image.tcc, .project-image.app28, .project-image.gauge").forEach(function (card) {
             var pill = document.createElement("span");
             pill.className = "pill";
             pill.setAttribute("aria-hidden", "true");
-            pill.textContent = card.classList.contains("trustfall") ? "coming soon!" : "explore!";
+            pill.textContent = "explore!";
             card.appendChild(pill);
             var tx = 0, ty = 0, x = 0, y = 0, raf = 0;
             function place() {
@@ -1536,7 +1482,7 @@
       })();
 
       /* =========================================================
-         PROJECT VIDEOS (tcc, 28ish, gauge, trustfall): play while you hover the project,
+         PROJECT VIDEOS (tcc, 28ish, gauge): play while you hover the project,
          or while the card is on screen on touch devices. Off for reduced motion.
          ========================================================= */
       (function () {
@@ -1649,23 +1595,6 @@
               resetVideo(ev);
               app28.classList.remove("is-playing");
               clearCaps();
-            }
-          );
-        }
-
-        // ---- trustfall: fade from the cover to the looping color demo ----
-        var tf = document.querySelector(".trustfall");
-        if (tf) {
-          var fv = tf.querySelector("video");
-          bind(
-            tf,
-            function () {
-              tf.classList.add("is-playing");
-              startVideo(fv);
-            },
-            function () {
-              resetVideo(fv);
-              tf.classList.remove("is-playing");
             }
           );
         }
