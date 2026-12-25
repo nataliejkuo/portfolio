@@ -825,6 +825,21 @@
        .pg-badge{right:6px;bottom:6px;font-size:11px}
       }
 
+      /* comic reader: the cover sits alone in the middle; the book slides over as the first page turns */
+      .pg-stage .pg-book.pg-cover {
+        transform: translateX(calc(-25% - 0.5px));
+      }
+
+      .pg-stage .pg-book.pg-slide {
+        transition: transform 0.7s cubic-bezier(0.45, 0.05, 0.35, 1);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pg-stage .pg-book.pg-slide {
+          transition: none;
+        }
+      }
+
       /* =========================================================
          REDUCED MOTION: no sparkles, no zoom, instant transitions
          ========================================================= */
@@ -1212,7 +1227,8 @@
             if (kind === "comic") {
               if (wide()) {
                 const sp = spreads()[page];
-                book(sp);
+                const bk = book(sp);
+                if (sp[0] < 0) bk.classList.add("pg-cover"); // cover alone: centered on screen
                 const ks = sp.filter((k) => k >= 0);
                 pn.textContent =
                   (ks.length > 1
@@ -1248,11 +1264,23 @@
                 lf = leafOn(b.children[1], cur[1], nx[0], "left center");
                 from = 0;
                 to = -180;
+                // leaving the centered cover: the book slides over while the page turns
+                if (cur[0] < 0) {
+                  b.classList.add("pg-cover");
+                  void b.offsetWidth;
+                  b.classList.add("pg-slide");
+                  b.classList.remove("pg-cover");
+                }
               } else {
                 const b = book([nx[0], cur[1]]);
                 lf = leafOn(b.children[0], cur[0], nx[1], "right center");
                 from = 0;
                 to = 180;
+                // back to the cover: slide the book back to the center
+                if (nx[0] < 0) {
+                  void b.offsetWidth;
+                  b.classList.add("pg-slide", "pg-cover");
+                }
               }
             } else {
               if (dir > 0) {
