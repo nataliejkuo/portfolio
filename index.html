@@ -269,7 +269,7 @@
         -webkit-user-select: none;
       }
 
-      /* "click and drag" hint: light blue, smallest size, above the pieces (same as the canvas);
+      /* "drag to play" hint: light blue, smallest size, above the pieces (same as the canvas);
          fades in once the drop is over and away again on the first grab */
       .drag-hint {
         position: absolute;
@@ -1281,7 +1281,7 @@
       </button>
 
       <!-- tells people they can move the pieces: shows once the drop is over, fades away on the first grab -->
-      <p class="drag-hint" aria-hidden="true">click and drag</p>
+      <p class="drag-hint" aria-hidden="true">drag to play</p>
     </section>
 
     <!-- ===================== HOME ===================== -->
@@ -2159,7 +2159,7 @@
           setTimeout(toHome, skipped || reduceMotion ? 150 : 600);
         }
 
-        // "click and drag" hint fades away on the first grab after the drop
+        // "drag to play" hint fades away on the first grab after the drop
         sec.addEventListener("pointerdown", function () {
           if (sec.classList.contains("is-done")) sec.classList.add("dragged");
         });
