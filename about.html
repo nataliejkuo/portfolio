@@ -748,12 +748,11 @@
       .ab-col { display: flex; flex-direction: column; gap: clamp(12px, 1.25vw, 18px); }
       .ab-ph { margin: 0; outline: none; }
       .ab-ph img { display: block; width: 100%; height: auto; }
-      /* caption: the number shows, the line appears on hover / keyboard focus */
+      /* caption: the line appears on hover / keyboard focus (always shown on touch and phones) */
       .ab-cap { height: calc(3 * 1.5em); margin-top: 8px; overflow: hidden; font-size: clamp(11px, 0.95vw, 14px); line-height: 1.5; color: #1F5EF0; }
       .ab-ph:hover .ab-t,
       .ab-ph:focus-visible .ab-t { position: static; width: auto; height: auto; overflow: visible; clip: auto; clip-path: none; white-space: normal; }
       .ab-ph:focus-visible img { outline: 2px solid var(--color-primary); outline-offset: 3px; }
-      .ab-n { color: var(--color-primary); }
 
       /* touch screens and phones: captions always show */
       @media (hover: none), (max-width: 860px) {
@@ -916,16 +915,16 @@
             <p class="ab-out">outside of design, you can find me…</p>
             <div class="ab-gal" id="gallery">
               <div class="ab-col">
-              <figure class="ab-ph" tabindex="0"><img src="assets/about/renji.webp" width="1100" height="1466" alt="My cat Renji grabbing a fish toy" loading="lazy" decoding="async"><figcaption class="ab-cap"><span class="ab-n">01.</span><span class="ab-t"> play with my silly cat renji! he’s very friendly and likes to play.</span></figcaption></figure>
-              <figure class="ab-ph" tabindex="0"><img src="assets/about/dance.webp" width="640" height="761" alt="Dancing with a group on stage" loading="lazy" decoding="async"><figcaption class="ab-cap"><span class="ab-n">04.</span><span class="ab-t"> learning the latest dance trends! i like getting involved with the dance community and keeps me moving.</span></figcaption></figure>
+              <figure class="ab-ph" tabindex="0" data-n="1"><img src="assets/about/renji.webp" width="1100" height="1466" alt="My cat Renji grabbing a fish toy" loading="lazy" decoding="async"><figcaption class="ab-cap"><span class="ab-t">play with my silly cat renji! he’s very friendly and likes to play.</span></figcaption></figure>
+              <figure class="ab-ph" tabindex="0" data-n="4"><img src="assets/about/dance.webp" width="640" height="761" alt="Dancing with a group on stage" loading="lazy" decoding="async"><figcaption class="ab-cap"><span class="ab-t">learning the latest dance trends! i like getting involved with the dance community and keeps me moving.</span></figcaption></figure>
               </div>
               <div class="ab-col">
-              <figure class="ab-ph" tabindex="0"><img src="assets/about/icecream.webp" width="1100" height="1466" alt="Two cups of ice cream held up in a cafe with string lights" loading="lazy" decoding="async"><figcaption class="ab-cap"><span class="ab-n">02.</span><span class="ab-t"> eat a sweet treat with my friends - especially ice cream :D</span></figcaption></figure>
-              <figure class="ab-ph" tabindex="0"><img src="assets/about/pandas.webp" width="640" height="310" alt="A row of panda plushies on a bed" loading="lazy" decoding="async"><figcaption class="ab-cap"><span class="ab-n">05.</span><span class="ab-t"> adding a new panda to my collection (not all shown). don’t tell my mom i got another one…</span></figcaption></figure>
+              <figure class="ab-ph" tabindex="0" data-n="2"><img src="assets/about/icecream.webp" width="1100" height="1466" alt="Two cups of ice cream held up in a cafe with string lights" loading="lazy" decoding="async"><figcaption class="ab-cap"><span class="ab-t">eat a sweet treat with my friends - especially ice cream :D</span></figcaption></figure>
+              <figure class="ab-ph" tabindex="0" data-n="5"><img src="assets/about/pandas.webp" width="640" height="310" alt="A row of panda plushies on a bed" loading="lazy" decoding="async"><figcaption class="ab-cap"><span class="ab-t">adding a new panda to my collection (not all shown). don’t tell my mom i got another one…</span></figcaption></figure>
               </div>
               <div class="ab-col">
-              <figure class="ab-ph" tabindex="0"><img src="assets/about/journal.webp" width="1100" height="1466" alt="Stickers, snack wrappers and washi tape for junk journaling" loading="lazy" decoding="async"><figcaption class="ab-cap"><span class="ab-n">03.</span><span class="ab-t"> collecting scraps and junk journaling! anything cute or memorable, i will not hesitate to add it to my journal.</span></figcaption></figure>
-              <figure class="ab-ph" tabindex="0"><img src="assets/about/swim.webp" width="809" height="393" alt="Swimming butterfly in a pool" loading="lazy" decoding="async"><figcaption class="ab-cap"><span class="ab-n">06.</span><span class="ab-t"> go for a swim! fun fact: i have been swimming competitively for 10 years!</span></figcaption></figure>
+              <figure class="ab-ph" tabindex="0" data-n="3"><img src="assets/about/journal.webp" width="1100" height="1466" alt="Stickers, snack wrappers and washi tape for junk journaling" loading="lazy" decoding="async"><figcaption class="ab-cap"><span class="ab-t">collecting scraps and junk journaling! anything cute or memorable, i will not hesitate to add it to my journal.</span></figcaption></figure>
+              <figure class="ab-ph" tabindex="0" data-n="6"><img src="assets/about/swim.webp" width="809" height="393" alt="Swimming butterfly in a pool" loading="lazy" decoding="async"><figcaption class="ab-cap"><span class="ab-t">go for a swim! fun fact: i have been swimming competitively for 10 years!</span></figcaption></figure>
               </div>
             </div>
           </section>
@@ -993,12 +992,12 @@
       var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 
-      // Photo gallery: deal the photos (01-06, in reading order) into 3 columns, or 2 on phones
+      // Photo gallery: deal the photos (data-n 1-6, in reading order) into 3 columns, or 2 on phones
       (function () {
         var gal = document.getElementById("gallery");
         var cols = Array.prototype.slice.call(gal.querySelectorAll(".ab-col"));
         var figs = Array.prototype.slice.call(gal.querySelectorAll(".ab-ph")).sort(function (a, b) {
-          return parseInt(a.querySelector(".ab-n").textContent, 10) - parseInt(b.querySelector(".ab-n").textContent, 10);
+          return a.dataset.n - b.dataset.n;
         });
         var phone = window.matchMedia("(max-width: 860px)");
         function deal() {
