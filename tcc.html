@@ -1607,7 +1607,7 @@
       .zv-seek { flex: 1; min-width: 80px; margin: 0; accent-color: #2668ff; cursor: var(--cursor-point), pointer; }
       .zv-seek:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
       .zv-time { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
-      @media (max-width: 860px) { .zv-bar { gap: 8px; padding: 8px 10px; font-size: 12px; } }
+      @media (max-width: 860px) { .zv-bar { gap: 8px; padding: 8px 10px; font-size: 11px; } }
       /* click to zoom */
       .cs-main .zoomable { cursor: var(--cursor-point), zoom-in; }
       .cs-main .zoomable:focus-visible { outline: 2px solid #2668ff; outline-offset: 3px; }
@@ -1637,7 +1637,9 @@
 /* no flicker: the plain face stays solid until the smile has fully faded in */
 .avatar-link .avatar-default{transition:none}.avatar-link:hover .avatar-default,.avatar-link:focus-visible .avatar-default{transition:opacity 0s linear var(--duration)}
     
-</style>
+      /* SMALL11: small text on mobile is 11px */
+      @media (max-width: 860px) { .ba-hint, .ba-tag, .cs-main p.label, .decision span { font-size: 11px; } }
+    </style>
   </head>
 
   <body>

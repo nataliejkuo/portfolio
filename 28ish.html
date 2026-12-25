@@ -1607,7 +1607,7 @@
       .zv-seek { flex: 1; min-width: 80px; margin: 0; accent-color: #2668ff; cursor: var(--cursor-point), pointer; }
       .zv-seek:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
       .zv-time { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
-      @media (max-width: 860px) { .zv-bar { gap: 8px; padding: 8px 10px; font-size: 12px; } }
+      @media (max-width: 860px) { .zv-bar { gap: 8px; padding: 8px 10px; font-size: 11px; } }
       /* click to zoom */
       .cs-main .zoomable { cursor: var(--cursor-point), zoom-in; }
       .cs-main .zoomable:focus-visible { outline: 2px solid #2668ff; outline-offset: 3px; }
@@ -1716,14 +1716,14 @@
         .e28 .insights { grid-template-columns: 1fr; gap: 10px; }
         .e28 .insights li { min-height: 0; flex-direction: row; align-items: center; }
         .e28 .sprints { gap: 8px; }
-        .e28 .sprint { padding: 0 10px; font-size: 12px; }
-        .e28 .sprints p { font-size: 12px; }
+        .e28 .sprint { padding: 0 10px; font-size: 11px; }
+        .e28 .sprints p { font-size: 11px; }
         .e28 .trio { gap: 10px; }
-        .e28 .trio figcaption { font-size: 12px; }
+        .e28 .trio figcaption { font-size: 11px; }
         .e28 .flows { grid-template-columns: 1fr; }
         .e28 .lofi { grid-template-columns: 1fr 1fr; }
         .e28 .dd-row { gap: 8px; }
-        .e28 .dd-side figcaption { font-size: 12px; }
+        .e28 .dd-side figcaption { font-size: 11px; }
         .e28 .feature .cs-block { order: 0; }
         .e28 .phone { width: 200px; padding: 6px; border-radius: 30px; }
         .e28 .phone video.cs-video { border-radius: 24px; }
@@ -1739,7 +1739,9 @@
       .zoom-overlay > .zo-crop img { display: block; width: 100%; height: 100%; object-fit: cover; }
       .cs-main .e28-claim { margin: 0 0 calc(8 * var(--u)); }
     
-</style>
+      /* SMALL11: small text on mobile is 11px */
+      @media (max-width: 860px) { .ba-hint, .ba-tag, .cs-main p.label, .decision span { font-size: 11px; } }
+    </style>
   </head>
 
   <body>
