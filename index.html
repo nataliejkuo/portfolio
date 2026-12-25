@@ -269,6 +269,41 @@
         -webkit-user-select: none;
       }
 
+      /* "click and drag" hint: centered in the empty space above the pieces (set by the script), light blue, smallest size; fades in once the drop is over */
+      .drag-hint {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        margin: 0;
+        transform: translate(-50%, -50%);
+        color: var(--color-secondary);
+        font-family: var(--font-mono);
+        font-size: max(11px, calc(11 * var(--u))); /* smallest body size */
+        line-height: 1.3;
+        white-space: nowrap;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.4s linear;
+      }
+
+      .intro.is-done .drag-hint {
+        opacity: 1;
+      }
+
+      .drag-hint .touch {
+        display: none;
+      }
+
+      @media (hover: none) {
+        .drag-hint .mouse {
+          display: none;
+        }
+
+        .drag-hint .touch {
+          display: inline;
+        }
+      }
+
       /* "replay animation" box, top right, same look as the "explore!" box */
       .replay {
         position: absolute;
@@ -1226,6 +1261,9 @@
     <!-- ===================== INTRO: falling name =====================
          Click, tap, or press Escape / Enter / Tab to skip. Pieces are draggable afterwards. -->
     <section class="intro" id="intro" aria-label="intro animation: natalie kuo, hiring? looking for full time! Drag the pieces around. Press escape to skip.">
+      <!-- tells people they can move the pieces; shows once the drop is over -->
+      <p class="drag-hint" aria-hidden="true"><span class="mouse">click and drag</span><span class="touch">tap and drag</span></p>
+
       <div class="piece" data-k="natalie" aria-hidden="true">
         <img src="assets/intro/natalie.svg" alt="" />
       </div>
@@ -2118,9 +2156,26 @@
             put(bodies[k]);
           }
           mouth.style.opacity = 1;
+          placeHint();
           sec.classList.add("is-done");
           setTimeout(toHome, skipped || reduceMotion ? 150 : 600);
         }
+
+        // "click and drag" hint: centered in the empty space above the landed pieces
+        var hint = sec.querySelector(".drag-hint");
+        function placeHint() {
+          if (!hint) return;
+          var box = sec.getBoundingClientRect();
+          var top = box.height;
+          sec.querySelectorAll(".piece").forEach(function (el) {
+            var r = el.getBoundingClientRect();
+            if (r.height) top = Math.min(top, r.top - box.top);
+          });
+          hint.style.top = Math.max(top / 2, 40) + "px";
+        }
+        window.addEventListener("resize", function () {
+          if (sec.classList.contains("is-done")) placeHint();
+        });
 
         // mass + spin resistance from the piece's pixel mask
         function body(b) {
