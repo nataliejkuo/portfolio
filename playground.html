@@ -80,7 +80,7 @@
         /* Recreates the Figma noise texture: fine blue grain over the off-white page */
         --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.15 0 0 0 0 0.41 0 0 0 0 1 0 0 0 1.1 -0.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
-        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease: ease-out; /* one easing for every transition */
         --duration: 220ms;
 
         /* Custom cursors: arrow, pointing hand for links and the tcc thumbnail (the other projects have no pages yet), open/closed hand for dragging the intro pieces.
@@ -292,13 +292,13 @@
         inset: 0;
         width: 100%;
         height: 100%;
-        transition: opacity var(--duration);
+        transition: opacity var(--duration) var(--ease);
       }
 
       .avatar-hover,
       .bubble {
         opacity: 0;
-        transition: opacity var(--duration);
+        transition: opacity var(--duration) var(--ease);
       }
 
       .avatar-link:hover .avatar-hover,
@@ -379,7 +379,7 @@
         border: 1px solid var(--color-primary);
         border-radius: 50%;
         background: var(--color-white);
-        transition: transform var(--duration);
+        transition: transform var(--duration) var(--ease);
       }
 
       a.nav-item:hover .stop,
@@ -774,15 +774,15 @@
       .pg-n{opacity:1}
       .pg-media{position:relative;display:block;width:100%;aspect-ratio:var(--ar);padding:0;margin:0;border:0;border-radius:0;overflow:hidden;background:#2668FF;font:inherit;color:inherit}
       .pg-media img,.pg-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-      .pg-media img{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+      .pg-media img{transition:transform 0.7s ease-out}
       .pg-media:hover img{transform:scale(1.03)}
-      .pg-media video{opacity:0;transition:opacity .25s linear}
-      .pg-media img.pg-sl{opacity:0;transition:opacity .6s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+      .pg-media video{opacity:0;transition:opacity 0.7s ease-out}
+      .pg-media img.pg-sl{opacity:0;transition:opacity 0.7s ease-out,transform 0.7s ease-out}
       .pg-media img.pg-sl.pg-show{opacity:1}
-      .pg-media video.pg-tl{opacity:0;transition:opacity .6s ease}
+      .pg-media video.pg-tl{opacity:0;transition:opacity 0.7s ease-out}
       .pg-media video.pg-tl.pg-show{opacity:1}
       .pg-media.pg-on video{opacity:1}
-      .pg-play{position:absolute;left:8px;bottom:8px;width:22px;height:22px;padding:5px;box-sizing:border-box;background:#FAFBFF;transition:opacity .2s}
+      .pg-play{position:absolute;left:8px;bottom:8px;width:22px;height:22px;padding:5px;box-sizing:border-box;background:#FAFBFF;transition:opacity .2s ease-out}
       .pg-media.pg-on .pg-play{opacity:0}
       .pg-badge{position:absolute;right:8px;bottom:8px;padding:3px 7px 4px;background:#FAFBFF;color:#2668FF;font-size:max(11px,calc(11 * var(--u)));line-height:1.3;white-space:nowrap}
       .pg-media:focus-visible{outline:2px solid #FAFBFF;outline-offset:3px}
@@ -807,7 +807,7 @@
       .pg-cn button{width:40px;height:40px;border:0;border-radius:0;background:#FAFBFF;color:#2668FF;font:400 18px/1 'Space Mono',monospace;padding:0}
       .pg-x:focus-visible,.pg-cn button:focus-visible{outline:2px solid #FAFBFF;outline-offset:3px}
       .pg-stage .pg-page{cursor:inherit}
-      @media (hover: hover) and (pointer: fine) and (min-width: 861px){.pg-cap{opacity:0;transition:opacity .2s ease}.pg-it:hover .pg-cap,.pg-it:focus-within .pg-cap{opacity:1}}
+      @media (hover: hover) and (pointer: fine) and (min-width: 861px){.pg-cap{opacity:0;transition:opacity .2s ease-out}.pg-it:hover .pg-cap,.pg-it:focus-within .pg-cap{opacity:1}}
       @media (prefers-reduced-motion: reduce){.pg-cap{transition:none}}
       .pg-stage .pg-book{display:flex;gap:2px;align-items:stretch;perspective:2200px}
       .pg-stage .pg-slot{position:relative;transform-style:preserve-3d}
@@ -873,7 +873,7 @@
       ::view-transition-old(root),
       ::view-transition-new(root) {
         animation-duration: 0.25s;
-        animation-timing-function: ease;
+        animation-timing-function: ease-out;
       }
 
       @media (prefers-reduced-motion: reduce) {

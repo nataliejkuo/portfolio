@@ -80,7 +80,7 @@
         /* Recreates the Figma noise texture: fine blue grain over the off-white page */
         --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.15 0 0 0 0 0.41 0 0 0 0 1 0 0 0 1.1 -0.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
-        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease: ease-out; /* one easing for every transition */
         --duration: 220ms;
 
         /* Custom cursors: arrow, pointing hand for links and the tcc thumbnail (the other projects have no pages yet), open/closed hand for dragging the intro pieces.
@@ -292,13 +292,13 @@
         inset: 0;
         width: 100%;
         height: 100%;
-        transition: opacity var(--duration);
+        transition: opacity var(--duration) var(--ease);
       }
 
       .avatar-hover,
       .bubble {
         opacity: 0;
-        transition: opacity var(--duration);
+        transition: opacity var(--duration) var(--ease);
       }
 
       .avatar-link:hover .avatar-hover,
@@ -379,7 +379,7 @@
         border: 1px solid var(--color-primary);
         border-radius: 50%;
         background: var(--color-white);
-        transition: transform var(--duration);
+        transition: transform var(--duration) var(--ease);
       }
 
       a.nav-item:hover .stop,
@@ -805,7 +805,7 @@
       ::view-transition-old(root),
       ::view-transition-new(root) {
         animation-duration: 0.25s;
-        animation-timing-function: ease;
+        animation-timing-function: ease-out;
       }
 
       @media (prefers-reduced-motion: reduce) {

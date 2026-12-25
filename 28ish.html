@@ -83,7 +83,7 @@
         /* Recreates the Figma noise texture: fine blue grain over the off-white page */
         --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.15 0 0 0 0 0.41 0 0 0 0 1 0 0 0 1.1 -0.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
-        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease: ease-out; /* one easing for every transition */
         --duration: 220ms;
 
         /* Custom cursors: arrow, plus open/closed hand for dragging the intro pieces.
@@ -300,13 +300,13 @@
         inset: 0;
         width: 100%;
         height: 100%;
-        transition: opacity var(--duration);
+        transition: opacity var(--duration) var(--ease);
       }
 
       .avatar-hover,
       .bubble {
         opacity: 0;
-        transition: opacity var(--duration);
+        transition: opacity var(--duration) var(--ease);
       }
 
       .avatar-link:hover .avatar-hover,
@@ -395,7 +395,7 @@
         border: 1px solid var(--color-primary);
         border-radius: 50%;
         background: var(--color-white);
-        transition: transform var(--duration);
+        transition: transform var(--duration) var(--ease);
       }
 
       a.nav-item:hover .stop,
@@ -451,7 +451,7 @@
 
       .marker .stop {
         margin: 0;
-        transition: background-color var(--duration), opacity var(--duration), transform var(--duration);
+        transition: background-color var(--duration) var(--ease), opacity var(--duration) var(--ease), transform var(--duration) var(--ease);
       }
 
       .marker .here {
@@ -461,7 +461,7 @@
         height: 100%;
         opacity: 0;
         transform: scale(0.4) rotate(-45deg);
-        transition: opacity var(--duration), transform 400ms var(--ease);
+        transition: opacity var(--duration) var(--ease), transform 400ms var(--ease);
       }
 
       .nav-item.is-done .stop {
@@ -1511,7 +1511,7 @@
       .ba-modal .ba-notes { display: flex; flex-direction: column; gap: 8px; height: auto !important; }
       .ba-modal .ba-notes li { position: static; display: flex; gap: 10px; font-size: 15px; }
       .ba-modal .ba-notes .ba-num { display: inline-grid; }
-      .ba-close { display: block; margin: -6px -8px 10px auto; padding: 4px 12px; border: 1px solid var(--color-primary); border-radius: 99px; background: var(--color-primary); color: var(--color-white); font: 13px var(--font-mono); transition: background .15s, color .15s; }
+      .ba-close { display: block; margin: -6px -8px 10px auto; padding: 4px 12px; border: 1px solid var(--color-primary); border-radius: 99px; background: var(--color-primary); color: var(--color-white); font: 13px var(--font-mono); transition: background .15s ease-out, color .15s ease-out; }
       .ba-close:hover, .ba-close:focus-visible { background: var(--color-white); color: var(--color-primary); }
       .ba-close:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
       body.ba-locked { overflow: hidden; }
@@ -1522,9 +1522,9 @@
       .next-arrow { display: inline-block; animation: next-nudge 1.6s ease-in-out infinite; }
       @keyframes next-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
       .next-card { position: relative; display: block; aspect-ratio: 551 / 275; overflow: hidden; background: var(--color-primary); }
-      .cs-main .next-card img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+      .cs-main .next-card img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease-out; }
       .next-link:hover .next-card img { transform: scale(1.02); }
-      .next-pill { position: absolute; left: 0; top: 0; padding: calc(5 * var(--u)) calc(11 * var(--u)); border-radius: 0; background: var(--color-white); color: var(--color-primary); font-family: var(--font-mono); font-size: max(11px, calc(11 * var(--u))); white-space: nowrap; pointer-events: none; border: 1.5px solid var(--color-primary); box-shadow: none; font-weight: 400; opacity: 0; transform: translate(var(--px, 0px), var(--py, 0px)); transition: opacity .12s linear; }
+      .next-pill { position: absolute; left: 0; top: 0; padding: calc(5 * var(--u)) calc(11 * var(--u)); border-radius: 0; background: var(--color-white); color: var(--color-primary); font-family: var(--font-mono); font-size: max(11px, calc(11 * var(--u))); white-space: nowrap; pointer-events: none; border: 1.5px solid var(--color-primary); box-shadow: none; font-weight: 400; opacity: 0; transform: translate(var(--px, 0px), var(--py, 0px)); transition: opacity .12s ease-out; }
       .next-card.is-on .next-pill { opacity: 1; }
       .next-link:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; }
       @media (hover: none) { .next-pill { opacity: 1; left: auto; right: 12px; top: auto; bottom: 12px; transform: none; } }
@@ -1534,12 +1534,12 @@
       .next-link { width: min(100%, calc(340 * var(--u))); align-items: flex-end; gap: calc(10 * var(--u)); }
       .next-title { font-size: calc(17 * var(--u)); text-align: right; }
       .next-card { container-type: inline-size; width: 100%; }
-      .cs-main .next-card img.ne-c { position: absolute; left: 0; top: 0; width: 100%; height: auto; max-width: none; object-fit: initial; transform-origin: 50% -2.642%; transform: none; transition: transform .3s cubic-bezier(0, 0, .58, 1); }
+      .cs-main .next-card img.ne-c { position: absolute; left: 0; top: 0; width: 100%; height: auto; max-width: none; object-fit: initial; transform-origin: 50% -2.642%; transform: none; transition: transform 0.7s ease-out; }
       .next-link:hover .next-card img.ne-c { transform: none; }
-      .next-card .ne-v { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; opacity: 0; transition: opacity .15s linear; }
+      .next-card .ne-v { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; opacity: 0; transition: opacity 0.7s ease-out; }
       .cs-main .next-card.ne-p img.ne-c { transform: scale(.4896); }
-      .next-card.ne-p .ne-v { opacity: 1; transition: opacity .2s linear .28s; }
-      .next-card .ne-t { position: absolute; top: 50%; width: 26%; font-family: Coolvetica, "Helvetica Neue", Arial, sans-serif; font-size: 5cqw; line-height: 1.05; color: #FAFBFF; text-align: center; opacity: 0; transform: translateY(-30%); transition: opacity .3s cubic-bezier(0, 0, .58, 1), transform .3s cubic-bezier(0, 0, .58, 1); pointer-events: none; }
+      .next-card.ne-p .ne-v { opacity: 1; transition: opacity 0.7s ease-out .28s; }
+      .next-card .ne-t { position: absolute; top: 50%; width: 26%; font-family: Coolvetica, "Helvetica Neue", Arial, sans-serif; font-size: 5cqw; line-height: 1.05; color: #FAFBFF; text-align: center; opacity: 0; transform: translateY(-30%); transition: opacity 0.7s ease-out, transform 0.7s ease-out; pointer-events: none; }
       .next-card .ne-l { left: 3%; } .next-card .ne-r { right: 3%; }
       .next-card.ne-e1 .ne-e1-t, .next-card.ne-e2 .ne-e2-t, .next-card.ne-e3 .ne-e3-t, .next-card.ne-e4 .ne-e4-t, .next-card.ne-e5 .ne-e5-t { opacity: 1; transform: translateY(-50%); }
       .next-pill { z-index: 2; font-size: max(11px, calc(11 * var(--u))); padding: calc(5 * var(--u)) calc(11 * var(--u)); }
@@ -1617,8 +1617,8 @@
       .cs-main .h-lg { font-size: max(21px, calc(26 * var(--u))); }
       .cs-main .insights { column-gap: calc(64 * var(--u)); }
       @media (max-width: 860px) { .cs-main .insights { column-gap: 0; } }
-      .ba-tag-r { opacity: clamp(0, calc((96 - var(--p)) / 8), 1); transition: opacity .15s; }
-      .ba-tag-l { opacity: clamp(0, calc((var(--p) - 4) / 8), 1); transition: opacity .15s; }
+      .ba-tag-r { opacity: clamp(0, calc((96 - var(--p)) / 8), 1); transition: opacity .15s ease-out; }
+      .ba-tag-l { opacity: clamp(0, calc((var(--p) - 4) / 8), 1); transition: opacity .15s ease-out; }
       .ba-hint { margin: 6px 0 0; font-size: 12px; color: #1f5ef0; }
       @media (max-width: 860px) {
         .ba-side .label { display: block; }
@@ -1757,7 +1757,7 @@
       ::view-transition-old(root),
       ::view-transition-new(root) {
         animation-duration: 0.25s;
-        animation-timing-function: ease;
+        animation-timing-function: ease-out;
       }
 
       @media (prefers-reduced-motion: reduce) {
