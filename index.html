@@ -269,11 +269,13 @@
         -webkit-user-select: none;
       }
 
-      /* "click and drag" hint: centered in the empty space above the pieces (set by the script), light blue, smallest size; fades in once the drop is over */
+      /* "click and drag" hint: light blue, smallest size, above the pieces (same as the canvas);
+         fades in once the drop is over and away again on the first grab */
       .drag-hint {
         position: absolute;
         left: 50%;
-        top: 50%;
+        top: 14%;
+        z-index: 5;
         margin: 0;
         transform: translate(-50%, -50%);
         color: var(--color-secondary);
@@ -290,17 +292,14 @@
         opacity: 1;
       }
 
-      .drag-hint .touch {
-        display: none;
+      .intro.is-done.dragged .drag-hint {
+        opacity: 0;
       }
 
-      @media (hover: none) {
-        .drag-hint .mouse {
-          display: none;
-        }
-
-        .drag-hint .touch {
-          display: inline;
+      @media (max-width: 860px) {
+        .drag-hint {
+          top: 50%;
+          font-size: 11px;
         }
       }
 
@@ -1261,9 +1260,6 @@
     <!-- ===================== INTRO: falling name =====================
          Click, tap, or press Escape / Enter / Tab to skip. Pieces are draggable afterwards. -->
     <section class="intro" id="intro" aria-label="intro animation: natalie kuo, hiring? looking for full time! Drag the pieces around. Press escape to skip.">
-      <!-- tells people they can move the pieces; shows once the drop is over -->
-      <p class="drag-hint" aria-hidden="true"><span class="mouse">click and drag</span><span class="touch">tap and drag</span></p>
-
       <div class="piece" data-k="natalie" aria-hidden="true">
         <img src="assets/intro/natalie.svg" alt="" />
       </div>
@@ -1283,6 +1279,9 @@
         <svg aria-hidden="true" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M3.2 8.6A5 5 0 1 0 4.6 4.1" /><path d="M4.6 1.4v2.9h2.9" /></svg>
         <span>replay animation</span>
       </button>
+
+      <!-- tells people they can move the pieces: shows once the drop is over, fades away on the first grab -->
+      <p class="drag-hint" aria-hidden="true">click and drag</p>
     </section>
 
     <!-- ===================== HOME ===================== -->
@@ -2156,25 +2155,13 @@
             put(bodies[k]);
           }
           mouth.style.opacity = 1;
-          placeHint();
           sec.classList.add("is-done");
           setTimeout(toHome, skipped || reduceMotion ? 150 : 600);
         }
 
-        // "click and drag" hint: centered in the empty space above the landed pieces
-        var hint = sec.querySelector(".drag-hint");
-        function placeHint() {
-          if (!hint) return;
-          var box = sec.getBoundingClientRect();
-          var top = box.height;
-          sec.querySelectorAll(".piece").forEach(function (el) {
-            var r = el.getBoundingClientRect();
-            if (r.height) top = Math.min(top, r.top - box.top);
-          });
-          hint.style.top = Math.max(top / 2, 40) + "px";
-        }
-        window.addEventListener("resize", function () {
-          if (sec.classList.contains("is-done")) placeHint();
+        // "click and drag" hint fades away on the first grab after the drop
+        sec.addEventListener("pointerdown", function () {
+          if (sec.classList.contains("is-done")) sec.classList.add("dragged");
         });
 
         // mass + spin resistance from the piece's pixel mask
@@ -2609,7 +2596,7 @@
           skipped = false;
           fromPage = false;
           lastT = null;
-          sec.classList.remove("is-done");
+          sec.classList.remove("is-done", "dragged");
           replayBtn.blur();
           lock();
           layout();
