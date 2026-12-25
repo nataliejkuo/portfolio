@@ -790,6 +790,30 @@
         }
       }
     
+
+      /* =========================================================
+         PAGE TRANSITIONS: a quick dissolve between pages (same on every page).
+         Browsers without cross-page view transitions just load the page as before.
+         ========================================================= */
+      @view-transition {
+        navigation: auto;
+      }
+
+      html {
+        background-color: var(--color-white); /* the page color shows right away, no white flash */
+      }
+
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation-duration: 0.25s;
+        animation-timing-function: ease;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        @view-transition {
+          navigation: none;
+        }
+      }
 </style>
   </head>
 
