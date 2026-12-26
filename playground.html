@@ -728,6 +728,21 @@
         }
       }
 
+      /* playground footer: same layout, inverted colors (light band, blue text,
+         inverted face) */
+      .playground .footer {
+        background: #d5e2ff;
+        color: #1a4fd6; /* copyright */
+      }
+
+      .playground .footer .links {
+        color: var(--color-primary);
+      }
+
+      .playground .footer :focus-visible {
+        outline-color: var(--color-footer-focus);
+      }
+
       /* =========================================================
          PLAYGROUND PAGE: blue page, white avatar / nav / text
          ========================================================= */
@@ -1050,12 +1065,12 @@
 
       <!-- ===================== FOOTER ===================== -->
       <footer class="footer">
-        <img class="face" src="assets/icons/footer-face.svg" alt="" width="542" height="572" />
+        <img class="face" src="assets/playground/footer-face.webp" alt="" width="542" height="572" />
 
         <div class="footer-row">
           <p class="copyright">nataliekuo@2026</p>
 
-          <img class="face-m" src="assets/icons/footer-face.svg" alt="" width="542" height="572" />
+          <img class="face-m" src="assets/playground/footer-face.webp" alt="" width="542" height="572" />
 
           <ul class="links">
           <li>
@@ -1070,7 +1085,7 @@
           <li>
             <a href="https://drive.google.com/file/d/1kVPXVjoEoYSTWpfhvYxPppUNpqDpOSHZ/view?usp=sharing" target="_blank" rel="noreferrer">
               <span class="underline">resume</span>
-              <img class="arrow" src="assets/icons/arrow-up-right.svg" alt="" width="16" height="16" />
+              <img class="arrow" src="assets/playground/arrow-blue.svg" alt="" width="16" height="16" />
               <span class="visually-hidden"> (opens in a new tab)</span>
             </a>
           </li>
