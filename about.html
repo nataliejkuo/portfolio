@@ -753,6 +753,11 @@
       .ab-col { display: flex; flex-direction: column; gap: clamp(12px, 1.25vw, 18px); }
       .ab-ph { margin: 0; outline: none; }
       .ab-ph img { display: block; width: 100%; height: auto; }
+      /* dance photo: cropped to the same height as the pandas and swim photos
+         next to it (desktop only); the full photo is still in assets/about */
+      @media (min-width: 861px) {
+        .ab-ph img[src$="dance.webp"] { aspect-ratio: 640 / 310; object-fit: cover; object-position: 50% 32%; }
+      }
       /* caption: the line appears on hover / keyboard focus (always shown on touch and phones) */
       .ab-cap { height: calc(3 * 1.5em); margin-top: 8px; overflow: hidden; font-size: clamp(11px, 0.95vw, 14px); line-height: 1.5; color: #1F5EF0; }
       .ab-ph:hover .ab-t,
