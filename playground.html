@@ -728,52 +728,6 @@
         }
       }
 
-      /* playground footer: light blue band, blue text, inverted face */
-      .playground .footer {
-        background: #d5e2ff;
-        color: #1a4fd6; /* copyright */
-      }
-
-      .playground .footer .links {
-        color: var(--color-primary);
-      }
-
-      .playground .footer :focus-visible {
-        outline-color: var(--color-footer-focus);
-      }
-
-      /* white copy of the text row, shown only where it crosses the blue face
-         (phones). The mask is the face's blue areas, in the same box as the face. */
-      .pg-ft-w {
-        display: none;
-      }
-
-      @media (max-width: 860px) {
-        .playground .footer-row {
-          bottom: 20px;
-        }
-
-        .pg-ft-w {
-          display: block;
-          position: absolute;
-          inset: 0;
-          pointer-events: none;
-          color: var(--color-white);
-          -webkit-mask: url("assets/playground/footer-mask.png") 1vw -42vw / 82.5vw 87.1vw no-repeat;
-          mask: url("assets/playground/footer-mask.png") 1vw -42vw / 82.5vw 87.1vw no-repeat;
-        }
-
-        .playground .pg-ft-w .links {
-          color: inherit; /* white, not the links' blue */
-        }
-
-        .pg-ft-w .links > li > span {
-          display: inline-flex;
-          align-items: flex-start;
-          padding-top: 26px; /* same as the real links, so the baselines line up */
-        }
-      }
-
       /* =========================================================
          PLAYGROUND PAGE: blue page, white avatar / nav / text
          ========================================================= */
@@ -1033,7 +987,7 @@
 
       <!-- ===================== FOOTER ===================== -->
       <footer class="footer">
-        <img class="face" src="assets/playground/footer-face.webp" alt="" width="542" height="572" />
+        <img class="face" src="assets/icons/footer-face.svg" alt="" width="542" height="572" />
 
         <div class="footer-row">
           <p class="copyright">nataliekuo@2026</p>
@@ -1051,22 +1005,11 @@
           <li>
             <a href="https://drive.google.com/file/d/1kVPXVjoEoYSTWpfhvYxPppUNpqDpOSHZ/view?usp=sharing" target="_blank" rel="noreferrer">
               <span class="underline">resume</span>
-              <img class="arrow" src="assets/playground/arrow-blue.svg" alt="" width="16" height="16" />
+              <img class="arrow" src="assets/icons/arrow-up-right.svg" alt="" width="16" height="16" />
               <span class="visually-hidden"> (opens in a new tab)</span>
             </a>
           </li>
           </ul>
-        </div>
-        <!-- white copy of the row for where the text crosses the blue face (phones only) -->
-        <div class="pg-ft-w" aria-hidden="true">
-          <div class="footer-row">
-            <p class="copyright">nataliekuo@2026</p>
-            <ul class="links">
-              <li><span><span class="underline">linkedin</span></span></li>
-              <li><span><span class="underline">email</span></span></li>
-              <li><span><span class="underline">resume</span><img class="arrow" src="assets/icons/arrow-up-right.svg" alt="" width="16" height="16" /></span></li>
-            </ul>
-          </div>
         </div>
       </footer>
     </div>
