@@ -624,9 +624,13 @@
 
       /* full-card video: the dashboard window sits at the hover box spot, then the
          camera zooms on the whole window (like the phones on gauge and 28ish) */
-      .t-video {
+      .project-image.tcc .t-video {
         opacity: 0;
-        transition: opacity 0.7s ease-out;
+        /* starts sized and placed so its window sits exactly on the blue cover box,
+           then zooms out with the box while fading to color (like gauge) */
+        transform-origin: 0 0;
+        transform: translate(-12.81%, 21.03%) scale(1.5759);
+        transition: opacity 0.7s ease-out, transform 0.7s ease-out;
       }
 
       .tcc.is-playing .t-box {
@@ -637,8 +641,7 @@
 
       .project-image.tcc.is-playing .t-video {
         opacity: 1;
-        /* quick crossfade as the zoom settles; the video starts playing at the same moment */
-        transition: opacity 0.2s ease-out 0.6s;
+        transform: none;
       }
 
       /* ---------- "explore!" box: sits next to the cursor over the project thumbnails ---------- */
@@ -698,7 +701,11 @@
         height: 100%;
         object-fit: cover;
         opacity: 0;
-        transition: opacity 0.7s ease-out;
+        /* starts scaled so its phone sits exactly on the blue cover phone, then
+           shrinks with the cover while fading to color (like gauge) */
+        transform-origin: 50% -5.553%;
+        transform: scale(2.0425);
+        transition: opacity 0.7s ease-out, transform 0.7s ease-out;
       }
 
       .app28.is-playing .e-cover {
@@ -707,8 +714,7 @@
 
       .project-image.app28.is-playing .e-video {
         opacity: 1;
-        /* quick crossfade as the phone settles; the video starts playing at the same moment */
-        transition: opacity 0.2s ease-out 0.6s;
+        transform: none;
       }
 
       /* captions: one at a time, switched by the script as the video plays */
@@ -1658,7 +1664,7 @@
               if (eOn) return;
               eOn = true;
               app28.classList.add("is-playing");
-              startVideo(ev, 600);
+              startVideo(ev);
               eRaf = requestAnimationFrame(eTick);
             },
             function () {
@@ -1679,7 +1685,7 @@
             tcc,
             function () {
               tcc.classList.add("is-playing");
-              startVideo(tv, 600);
+              startVideo(tv);
             },
             function () {
               resetVideo(tv);
