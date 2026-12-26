@@ -742,25 +742,35 @@
         outline-color: var(--color-footer-focus);
       }
 
+      /* white copy of the text row, shown only where it crosses the blue face
+         (phones). The mask is the face's blue areas, in the same box as the face. */
+      .pg-ft-w {
+        display: none;
+      }
+
       @media (max-width: 860px) {
-        .playground .footer {
-          height: calc(19.2vw + 40px);
-        }
-
-        /* 40px strip at the bottom: over the face, under the text */
-        .playground .footer::after {
-          content: "";
-          position: absolute;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          height: 40px;
-          background: #d5e2ff;
-        }
-
         .playground .footer-row {
-          z-index: 1;
-          bottom: 14px;
+          bottom: 20px;
+        }
+
+        .pg-ft-w {
+          display: block;
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          color: var(--color-white);
+          -webkit-mask: url("assets/playground/footer-mask.png") 1vw -42vw / 82.5vw 87.1vw no-repeat;
+          mask: url("assets/playground/footer-mask.png") 1vw -42vw / 82.5vw 87.1vw no-repeat;
+        }
+
+        .playground .pg-ft-w .links {
+          color: inherit; /* white, not the links' blue */
+        }
+
+        .pg-ft-w .links > li > span {
+          display: inline-flex;
+          align-items: flex-start;
+          padding-top: 26px; /* same as the real links, so the baselines line up */
         }
       }
 
@@ -1046,6 +1056,17 @@
             </a>
           </li>
           </ul>
+        </div>
+        <!-- white copy of the row for where the text crosses the blue face (phones only) -->
+        <div class="pg-ft-w" aria-hidden="true">
+          <div class="footer-row">
+            <p class="copyright">nataliekuo@2026</p>
+            <ul class="links">
+              <li><span><span class="underline">linkedin</span></span></li>
+              <li><span><span class="underline">email</span></span></li>
+              <li><span><span class="underline">resume</span><img class="arrow" src="assets/icons/arrow-up-right.svg" alt="" width="16" height="16" /></span></li>
+            </ul>
+          </div>
         </div>
       </footer>
     </div>
