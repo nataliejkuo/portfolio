@@ -1833,7 +1833,38 @@
           navigation: none;
         }
       }
-</style>
+      /* MOBILE FOOTER: small whole face peeking up in the middle of the row */
+      .face-m {
+        display: none;
+      }
+
+      @media (max-width: 860px) {
+        .footer > .face {
+          display: none;
+        }
+
+        .footer-row {
+          bottom: 20px;
+        }
+
+        .face-m {
+          display: block;
+          flex: 0 1 21vw;
+          width: 21vw;
+          min-width: 0;
+          height: auto;
+          max-width: none;
+          align-self: flex-end;
+          margin-top: -600px; /* doesn't change the row height or move the baseline */
+          transform: translateY(calc(26% + 20px)); /* lower edge meets the band bottom, just under the smile */
+          pointer-events: none;
+        }
+
+        .links {
+          font-size: clamp(12px, calc((100cqw - 130px) / 16), 16px);
+        }
+      }
+    </style>
   </head>
 
   <body>
@@ -2103,6 +2134,8 @@
 
         <div class="footer-row">
           <p class="copyright">nataliekuo@2026</p>
+
+          <img class="face-m" src="assets/icons/footer-face.svg" alt="" width="542" height="572" />
 
           <ul class="links">
           
