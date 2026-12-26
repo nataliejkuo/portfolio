@@ -1770,12 +1770,35 @@
           navigation: none;
         }
       }
-      /* MOBILE FOOTER: small whole face peeking up in the middle of the row */
+      /* MOBILE FOOTER (phones, <=600px): small whole face peeking up in the middle
+         of the row. Tablets (601-860px) keep the original desktop footer. */
       .face-m {
         display: none;
       }
 
-      @media (max-width: 860px) {
+      @media (min-width: 601px) and (max-width: 860px) {
+        .footer {
+          height: calc(179 * var(--u));
+          font-size: max(12px, calc(12 * var(--u)));
+        }
+
+        .face {
+          left: calc(202 * var(--u));
+          top: calc(-224 * var(--u));
+          width: calc(542.4 * var(--u));
+          height: calc(572 * var(--u));
+        }
+
+        .footer-row {
+          bottom: calc(16 * var(--u));
+        }
+
+        .links {
+          font-size: clamp(12px, calc((100cqw - 130px) / 10.5), max(22px, calc(32 * var(--u))));
+        }
+      }
+
+      @media (max-width: 600px) {
         .footer > .face {
           display: none;
         }
