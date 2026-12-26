@@ -1263,6 +1263,15 @@
         .links {
           font-size: clamp(12px, calc((100cqw - 130px) / 16), 16px);
         }
+
+        /* links never shrink (the face gives way instead), so the arrow
+           stays inside the 20px right margin */
+        .footer-row .links,
+        .footer-row .links > li,
+        .footer-row .links a,
+        .footer-row .links a > * {
+          flex-shrink: 0;
+        }
       }
     </style>
   </head>
