@@ -1539,12 +1539,12 @@
       .next-link { width: min(100%, calc(340 * var(--u))); align-items: flex-end; gap: calc(10 * var(--u)); }
       .next-title { font-size: calc(17 * var(--u)); text-align: right; }
       .next-card { container-type: inline-size; width: 100%; }
-      .cs-main .next-card img.ne-c { position: absolute; left: 0; top: 0; width: 100%; height: auto; max-width: none; object-fit: initial; transform-origin: 50% -2.642%; transform: none; transition: transform 0.7s ease-out; }
+      .cs-main .next-card img.ne-c { position: absolute; left: 0; top: 0; width: 100%; height: auto; max-width: none; object-fit: initial; transform-origin: 50% -2.642%; transform: none; transition: transform 0.5s ease-out; }
       .next-link:hover .next-card img.ne-c { transform: none; }
-      .next-card .ne-v { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; opacity: 0; transition: opacity 0.7s ease-out; }
+      .next-card .ne-v { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; opacity: 0; transform-origin: 50% -5.553%; transform: scale(2.0425); transition: opacity 0.5s ease-out, transform 0.5s ease-out; } /* starts on the blue cover phone, shrinks with it while fading to color (like gauge) */
       .cs-main .next-card.ne-p img.ne-c { transform: scale(.4896); }
-      .next-card.ne-p .ne-v { opacity: 1; transition: opacity 0.7s ease-out .28s; }
-      .next-card .ne-t { position: absolute; top: 50%; width: 26%; font-family: Coolvetica, "Helvetica Neue", Arial, sans-serif; font-size: 5cqw; line-height: 1.05; color: #FAFBFF; text-align: center; opacity: 0; transform: translateY(-30%); transition: opacity 0.7s ease-out, transform 0.7s ease-out; pointer-events: none; }
+      .next-card.ne-p .ne-v { opacity: 1; transform: none; }
+      .next-card .ne-t { position: absolute; top: 50%; width: 26%; font-family: Coolvetica, "Helvetica Neue", Arial, sans-serif; font-size: 5cqw; line-height: 1.05; color: #FAFBFF; text-align: center; opacity: 0; transform: translateY(-30%); transition: opacity 0.5s ease-out, transform 0.5s ease-out; pointer-events: none; }
       .next-card .ne-l { left: 3%; } .next-card .ne-r { right: 3%; }
       .next-card.ne-e1 .ne-e1-t, .next-card.ne-e2 .ne-e2-t, .next-card.ne-e3 .ne-e3-t, .next-card.ne-e4 .ne-e4-t, .next-card.ne-e5 .ne-e5-t { opacity: 1; transform: translateY(-50%); }
       .next-pill { z-index: 2; font-size: max(11px, calc(11 * var(--u))); padding: calc(5 * var(--u)) calc(11 * var(--u)); }

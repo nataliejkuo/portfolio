@@ -607,7 +607,7 @@
         border-radius: 2.29% / 3.22%;
         overflow: hidden;
         background: var(--color-white);
-        transition: left 0.7s ease-out, top 0.7s ease-out, width 0.7s ease-out;
+        transition: left 0.5s ease-out, top 0.5s ease-out, width 0.5s ease-out;
       }
 
       .project-image.tcc .t-box img,
@@ -624,9 +624,13 @@
 
       /* full-card video: the dashboard window sits at the hover box spot, then the
          camera zooms on the whole window (like the phones on gauge and 28ish) */
-      .t-video {
+      .project-image.tcc .t-video {
         opacity: 0;
-        transition: opacity 0.7s ease-out;
+        /* starts sized and placed so its window sits exactly on the blue cover box,
+           then zooms out with the box while fading to color (like gauge) */
+        transform-origin: 0 0;
+        transform: translate(-12.81%, 21.03%) scale(1.5759);
+        transition: opacity 0.5s ease-out, transform 0.5s ease-out;
       }
 
       .tcc.is-playing .t-box {
@@ -637,7 +641,7 @@
 
       .project-image.tcc.is-playing .t-video {
         opacity: 1;
-        transition: opacity 0.7s ease-out 0.28s;
+        transform: none;
       }
 
       /* ---------- "explore!" box: sits next to the cursor over the project thumbnails ---------- */
@@ -687,7 +691,7 @@
         height: auto;
         max-width: none;
         transform-origin: 50% -2.642%;
-        transition: transform 0.7s ease-out;
+        transition: transform 0.5s ease-out;
       }
 
       .project-image.app28 .e-video {
@@ -697,7 +701,11 @@
         height: 100%;
         object-fit: cover;
         opacity: 0;
-        transition: opacity 0.7s ease-out;
+        /* starts scaled so its phone sits exactly on the blue cover phone, then
+           shrinks with the cover while fading to color (like gauge) */
+        transform-origin: 50% -5.553%;
+        transform: scale(2.0425);
+        transition: opacity 0.5s ease-out, transform 0.5s ease-out;
       }
 
       .app28.is-playing .e-cover {
@@ -706,7 +714,7 @@
 
       .project-image.app28.is-playing .e-video {
         opacity: 1;
-        transition: opacity 0.7s ease-out 0.28s;
+        transform: none;
       }
 
       /* captions: one at a time, switched by the script as the video plays */
@@ -721,7 +729,7 @@
         text-align: center;
         opacity: 0;
         transform: translateY(-30%);
-        transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        transition: opacity 0.5s ease-out, transform 0.5s ease-out;
       }
 
       .e-left {
@@ -756,7 +764,7 @@
         top: 7.27%;
         width: 49%;
         aspect-ratio: 556 / 1084;
-        transition: left 0.7s ease-out, top 0.7s ease-out, width 0.7s ease-out;
+        transition: left 0.5s ease-out, top 0.5s ease-out, width 0.5s ease-out;
       }
 
       .project-image.gauge .g-box img,
@@ -775,7 +783,7 @@
         opacity: 0;
         /* clip the video to the phone's outline so no blue box shows around it */
         clip-path: inset(1.23% 3.35% 1.47% 2.87% round 14.4% / 7.4%);
-        transition: opacity 0.7s ease-out;
+        transition: opacity 0.5s ease-out;
       }
 
       .gauge.is-playing .g-box {
@@ -796,7 +804,7 @@
         color: var(--color-white);
         text-align: center;
         white-space: nowrap;
-        transition: left 0.7s ease-out, top 0.7s ease-out, opacity 0.7s ease-out;
+        transition: left 0.5s ease-out, top 0.5s ease-out, opacity 0.5s ease-out;
       }
 
       .g-swipe {
@@ -1573,14 +1581,19 @@
             card.addEventListener("focusout", stop);
           }
         }
-        function startVideo(video) {
+        // delay (ms): wait for the zoom to settle so the video's first frame lines up
+        function startVideo(video, delay) {
+          clearTimeout(video._nkT);
           try {
             video.currentTime = 0;
           } catch (e) {}
-          var p = video.play();
-          if (p && p.catch) p.catch(function () {});
+          video._nkT = setTimeout(function () {
+            var p = video.play();
+            if (p && p.catch) p.catch(function () {});
+          }, delay || 0);
         }
         function resetVideo(video) {
+          clearTimeout(video._nkT);
           video.pause();
           try {
             video.currentTime = 0;
