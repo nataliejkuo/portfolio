@@ -80,7 +80,7 @@
         /* Recreates the Figma noise texture: fine blue grain over the off-white page */
         --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.15 0 0 0 0 0.41 0 0 0 0 1 0 0 0 1.1 -0.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
-        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease: ease-out; /* one easing for every transition */
         --duration: 220ms;
 
         /* Custom cursors: arrow, pointing hand for links and the tcc thumbnail (the other projects have no pages yet), open/closed hand for dragging the intro pieces.
@@ -292,13 +292,13 @@
         inset: 0;
         width: 100%;
         height: 100%;
-        transition: opacity var(--duration);
+        transition: opacity var(--duration) var(--ease);
       }
 
       .avatar-hover,
       .bubble {
         opacity: 0;
-        transition: opacity var(--duration);
+        transition: opacity var(--duration) var(--ease);
       }
 
       .avatar-link:hover .avatar-hover,
@@ -379,7 +379,7 @@
         border: 1px solid var(--color-primary);
         border-radius: 50%;
         background: var(--color-white);
-        transition: transform var(--duration);
+        transition: transform var(--duration) var(--ease);
       }
 
       a.nav-item:hover .stop,
@@ -694,15 +694,15 @@
         }
 
         .footer {
-          height: 175px;
+          height: 19.2vw;
           font-size: 12px;
         }
 
         .face {
-          left: -9px;
-          top: -128px;
-          width: 409px;
-          height: 432px;
+          left: 1vw;
+          top: -42vw;
+          width: 82.5vw;
+          height: 87.1vw;
         }
 
 
@@ -720,6 +720,11 @@
 
         .links a {
           padding-top: 26px; /* 44px tall tap target, baseline stays put */
+        }
+
+        /* resume arrow: bottom on the text baseline, top at the x-height */
+        .links .arrow {
+          margin-top: 0.33em;
         }
       }
 
@@ -748,12 +753,16 @@
       .ab-col { display: flex; flex-direction: column; gap: clamp(12px, 1.25vw, 18px); }
       .ab-ph { margin: 0; outline: none; }
       .ab-ph img { display: block; width: 100%; height: auto; }
-      /* caption: the number shows, the line appears on hover / keyboard focus */
+      /* dance photo: cropped about 20% shorter than the original
+         (desktop only); the full photo is still in assets/about */
+      @media (min-width: 861px) {
+        .ab-ph img[src$="dance.webp"] { aspect-ratio: 640 / 610; object-fit: cover; object-position: 50% 30%; }
+      }
+      /* caption: the line appears on hover / keyboard focus (always shown on touch and phones) */
       .ab-cap { height: calc(3 * 1.5em); margin-top: 8px; overflow: hidden; font-size: clamp(11px, 0.95vw, 14px); line-height: 1.5; color: #1F5EF0; }
       .ab-ph:hover .ab-t,
       .ab-ph:focus-visible .ab-t { position: static; width: auto; height: auto; overflow: visible; clip: auto; clip-path: none; white-space: normal; }
       .ab-ph:focus-visible img { outline: 2px solid var(--color-primary); outline-offset: 3px; }
-      .ab-n { color: var(--color-primary); }
 
       /* touch screens and phones: captions always show */
       @media (hover: none), (max-width: 860px) {
@@ -766,11 +775,11 @@
         .ab-me { position: static; height: auto; aspect-ratio: 316 / 408; }
         .ab-bio { font-size: clamp(14px, 3.8vw, 16px); }
         .ab-role { font-size: clamp(15px, 4.3vw, 17px); }
-        .ab-d { font-size: clamp(12px, 3.3vw, 14px); }
-        .ab-lab { font-size: 12px; }
+        .ab-d { font-size: clamp(11px, 3.3vw, 14px); }
+        .ab-lab { font-size: 11px; }
         .ab-out { font-size: clamp(15px, 4.1vw, 17px); }
         .ab-gal { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-        .ab-cap { height: auto; font-size: 12px; }
+        .ab-cap { height: auto; font-size: 11px; }
       }
 
       /* =========================================================
@@ -790,15 +799,94 @@
         }
       }
     
-      /* back-to-top square above the footer (her ask): in normal flow so it never covers content */
-.nk-btt-row{display:flex;justify-content:flex-end;padding:calc(24 * var(--u)) calc(30 * var(--u)) calc(18 * var(--u))}
-.nk-btt{width:max(28px, calc(41 * var(--u)));height:max(28px, calc(41 * var(--u)));display:flex;align-items:center;justify-content:center;flex:none;background:#2668FF;color:#FAFBFF;border:0;border-radius:0;padding:0;margin:0;transition:background-color .15s ease}
-.nk-btt svg{width:46%;height:46%;display:block}
-.nk-btt:hover,.nk-btt:focus-visible{background:#78ABFF}
-.nk-btt:focus-visible{outline:2px solid #12307A;outline-offset:2px}
-@media (max-width:860px){.nk-btt-row{padding:20px 20px 12px}.nk-btt{width:44px;height:44px}}
-@media (prefers-reduced-motion:reduce){.nk-btt{transition:none}}
-</style>
+
+      /* =========================================================
+         PAGE TRANSITIONS: a quick dissolve between pages (same on every page).
+         Browsers without cross-page view transitions just load the page as before.
+         ========================================================= */
+      @view-transition {
+        navigation: auto;
+      }
+
+      html {
+        background-color: var(--color-white); /* the page color shows right away, no white flash */
+      }
+
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation-duration: 0.25s;
+        animation-timing-function: ease-out;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        @view-transition {
+          navigation: none;
+        }
+      }
+      /* MOBILE FOOTER (phones, <=600px): small whole face peeking up in the middle
+         of the row. Tablets (601-860px) keep the original desktop footer. */
+      .face-m {
+        display: none;
+      }
+
+      @media (min-width: 601px) and (max-width: 860px) {
+        .footer {
+          height: calc(179 * var(--u));
+          font-size: max(12px, calc(12 * var(--u)));
+        }
+
+        .face {
+          left: calc(202 * var(--u));
+          top: calc(-224 * var(--u));
+          width: calc(542.4 * var(--u));
+          height: calc(572 * var(--u));
+        }
+
+        .footer-row {
+          bottom: calc(16 * var(--u));
+        }
+
+        .links {
+          font-size: clamp(12px, calc((100cqw - 130px) / 10.5), max(22px, calc(32 * var(--u))));
+        }
+      }
+
+      @media (max-width: 600px) {
+        .footer > .face {
+          display: none;
+        }
+
+        .footer-row {
+          bottom: 20px;
+        }
+
+        .face-m {
+          display: block;
+          flex: 0 1 21vw;
+          width: 21vw;
+          min-width: 0;
+          height: auto;
+          max-width: none;
+          align-self: flex-end;
+          margin-top: -600px; /* doesn't change the row height or move the baseline */
+          transform: translateY(calc(26% + 20px)); /* lower edge meets the band bottom, just under the smile */
+          pointer-events: none;
+        }
+
+        .links {
+          font-size: clamp(12px, calc((100cqw - 130px) / 16), 16px);
+        }
+
+        /* links never shrink (the face gives way instead), so the arrow
+           stays inside the 20px right margin */
+        .footer-row .links,
+        .footer-row .links > li,
+        .footer-row .links a,
+        .footer-row .links a > * {
+          flex-shrink: 0;
+        }
+      }
+    </style>
   </head>
 
   <body>
@@ -900,16 +988,16 @@
             <p class="ab-out">outside of design, you can find me…</p>
             <div class="ab-gal" id="gallery">
               <div class="ab-col">
-              <figure class="ab-ph" tabindex="0"><img src="assets/about/renji.webp" width="1100" height="1466" alt="My cat Renji grabbing a fish toy" loading="lazy" decoding="async"><figcaption class="ab-cap"><span class="ab-n">01.</span><span class="ab-t"> play with my silly cat renji! he’s very friendly and likes to play.</span></figcaption></figure>
-              <figure class="ab-ph" tabindex="0"><img src="assets/about/dance.webp" width="640" height="761" alt="Dancing with a group on stage" loading="lazy" decoding="async"><figcaption class="ab-cap"><span class="ab-n">04.</span><span class="ab-t"> learning the latest dance trends! i like getting involved with the dance community and keeps me moving.</span></figcaption></figure>
+              <figure class="ab-ph" tabindex="0" data-n="1"><img src="assets/about/renji.webp" width="1100" height="1466" alt="My cat Renji grabbing a fish toy" loading="lazy" decoding="async"><figcaption class="ab-cap"><span class="ab-t">play with my silly cat renji! he’s very friendly and likes to play.</span></figcaption></figure>
+              <figure class="ab-ph" tabindex="0" data-n="4"><img src="assets/about/dance.webp" width="640" height="761" alt="Dancing with a group on stage" loading="lazy" decoding="async"><figcaption class="ab-cap"><span class="ab-t">learning the latest dance trends! i like getting involved with the dance community and keeps me moving.</span></figcaption></figure>
               </div>
               <div class="ab-col">
-              <figure class="ab-ph" tabindex="0"><img src="assets/about/icecream.webp" width="1100" height="1466" alt="Two cups of ice cream held up in a cafe with string lights" loading="lazy" decoding="async"><figcaption class="ab-cap"><span class="ab-n">02.</span><span class="ab-t"> eat a sweet treat with my friends - especially ice cream :D</span></figcaption></figure>
-              <figure class="ab-ph" tabindex="0"><img src="assets/about/pandas.webp" width="640" height="310" alt="A row of panda plushies on a bed" loading="lazy" decoding="async"><figcaption class="ab-cap"><span class="ab-n">05.</span><span class="ab-t"> adding a new panda to my collection (not all shown). don’t tell my mom i got another one…</span></figcaption></figure>
+              <figure class="ab-ph" tabindex="0" data-n="2"><img src="assets/about/icecream.webp" width="1100" height="1466" alt="Two cups of ice cream held up in a cafe with string lights" loading="lazy" decoding="async"><figcaption class="ab-cap"><span class="ab-t">eat a sweet treat with my friends - especially ice cream :D</span></figcaption></figure>
+              <figure class="ab-ph" tabindex="0" data-n="5"><img src="assets/about/pandas.webp" width="640" height="310" alt="A row of panda plushies on a bed" loading="lazy" decoding="async"><figcaption class="ab-cap"><span class="ab-t">adding a new panda to my collection (not all shown). don’t tell my mom i got another one…</span></figcaption></figure>
               </div>
               <div class="ab-col">
-              <figure class="ab-ph" tabindex="0"><img src="assets/about/journal.webp" width="1100" height="1466" alt="Stickers, snack wrappers and washi tape for junk journaling" loading="lazy" decoding="async"><figcaption class="ab-cap"><span class="ab-n">03.</span><span class="ab-t"> collecting scraps and junk journaling! anything cute or memorable, i will not hesitate to add it to my journal.</span></figcaption></figure>
-              <figure class="ab-ph" tabindex="0"><img src="assets/about/swim.webp" width="809" height="393" alt="Swimming butterfly in a pool" loading="lazy" decoding="async"><figcaption class="ab-cap"><span class="ab-n">06.</span><span class="ab-t"> go for a swim! fun fact: i have been swimming competitively for 10 years!</span></figcaption></figure>
+              <figure class="ab-ph" tabindex="0" data-n="3"><img src="assets/about/journal.webp" width="1100" height="1466" alt="Stickers, snack wrappers and washi tape for junk journaling" loading="lazy" decoding="async"><figcaption class="ab-cap"><span class="ab-t">collecting scraps and junk journaling! anything cute or memorable, i will not hesitate to add it to my journal.</span></figcaption></figure>
+              <figure class="ab-ph" tabindex="0" data-n="6"><img src="assets/about/swim.webp" width="809" height="393" alt="Swimming butterfly in a pool" loading="lazy" decoding="async"><figcaption class="ab-cap"><span class="ab-t">go for a swim! fun fact: i have been swimming competitively for 10 years!</span></figcaption></figure>
               </div>
             </div>
           </section>
@@ -917,12 +1005,13 @@
       </div>
 
       <!-- ===================== FOOTER ===================== -->
-      <div class="nk-btt-row"><button type="button" class="nk-btt" id="back-to-top" aria-label="back to top"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13.5V2.5M3 7.5l5-5 5 5" /></svg></button></div>
       <footer class="footer">
         <img class="face" src="assets/icons/footer-face.svg" alt="" width="542" height="572" />
 
         <div class="footer-row">
           <p class="copyright">nataliekuo@2026</p>
+
+          <img class="face-m" src="assets/icons/footer-face.svg" alt="" width="542" height="572" />
 
           <ul class="links">
           <li>
@@ -977,18 +1066,13 @@
          ========================================================= */
       var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      // "back to top": scroll to the top of the page
-      document.getElementById("back-to-top").addEventListener("click", function () {
-        document.getElementById("home").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
-        document.getElementById("main").focus({ preventScroll: true });
-      });
 
-      // Photo gallery: deal the photos (01-06, in reading order) into 3 columns, or 2 on phones
+      // Photo gallery: deal the photos (data-n 1-6, in reading order) into 3 columns, or 2 on phones
       (function () {
         var gal = document.getElementById("gallery");
         var cols = Array.prototype.slice.call(gal.querySelectorAll(".ab-col"));
         var figs = Array.prototype.slice.call(gal.querySelectorAll(".ab-ph")).sort(function (a, b) {
-          return parseInt(a.querySelector(".ab-n").textContent, 10) - parseInt(b.querySelector(".ab-n").textContent, 10);
+          return a.dataset.n - b.dataset.n;
         });
         var phone = window.matchMedia("(max-width: 860px)");
         function deal() {

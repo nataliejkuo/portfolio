@@ -83,7 +83,7 @@
         /* Recreates the Figma noise texture: fine blue grain over the off-white page */
         --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.15 0 0 0 0 0.41 0 0 0 0 1 0 0 0 1.1 -0.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
-        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease: ease-out; /* one easing for every transition */
         --duration: 220ms;
 
         /* Custom cursors: arrow, plus open/closed hand for dragging the intro pieces.
@@ -300,13 +300,13 @@
         inset: 0;
         width: 100%;
         height: 100%;
-        transition: opacity var(--duration);
+        transition: opacity var(--duration) var(--ease);
       }
 
       .avatar-hover,
       .bubble {
         opacity: 0;
-        transition: opacity var(--duration);
+        transition: opacity var(--duration) var(--ease);
       }
 
       .avatar-link:hover .avatar-hover,
@@ -395,7 +395,7 @@
         border: 1px solid var(--color-primary);
         border-radius: 50%;
         background: var(--color-white);
-        transition: transform var(--duration);
+        transition: transform var(--duration) var(--ease);
       }
 
       a.nav-item:hover .stop,
@@ -451,7 +451,7 @@
 
       .marker .stop {
         margin: 0;
-        transition: background-color var(--duration), opacity var(--duration), transform var(--duration);
+        transition: background-color var(--duration) var(--ease), opacity var(--duration) var(--ease), transform var(--duration) var(--ease);
       }
 
       .marker .here {
@@ -461,7 +461,7 @@
         height: 100%;
         opacity: 0;
         transform: scale(0.4) rotate(-45deg);
-        transition: opacity var(--duration), transform 400ms var(--ease);
+        transition: opacity var(--duration) var(--ease), transform 0.7s ease-out;
       }
 
       .nav-item.is-done .stop {
@@ -1165,15 +1165,15 @@
         }
 
         .footer {
-          height: 175px;
+          height: 19.2vw;
           font-size: 12px;
         }
 
         .face {
-          left: -9px;
-          top: -128px;
-          width: 409px;
-          height: 432px;
+          left: 1vw;
+          top: -42vw;
+          width: 82.5vw;
+          height: 87.1vw;
         }
 
 
@@ -1191,6 +1191,11 @@
 
         .links a {
           padding-top: 26px; /* 44px tall tap target, baseline stays put */
+        }
+
+        /* resume arrow: bottom on the text baseline, top at the x-height */
+        .links .arrow {
+          margin-top: 0.33em;
         }
 
         /* ---------- case study on phones + small tablets ---------- */
@@ -1511,7 +1516,7 @@
       .ba-modal .ba-notes { display: flex; flex-direction: column; gap: 8px; height: auto !important; }
       .ba-modal .ba-notes li { position: static; display: flex; gap: 10px; font-size: 15px; }
       .ba-modal .ba-notes .ba-num { display: inline-grid; }
-      .ba-close { display: block; margin: -6px -8px 10px auto; padding: 4px 12px; border: 1px solid var(--color-primary); border-radius: 99px; background: var(--color-primary); color: var(--color-white); font: 13px var(--font-mono); transition: background .15s, color .15s; }
+      .ba-close { display: block; margin: -6px -8px 10px auto; padding: 4px 12px; border: 1px solid var(--color-primary); border-radius: 99px; background: var(--color-primary); color: var(--color-white); font: 13px var(--font-mono); transition: background .15s ease-out, color .15s ease-out; }
       .ba-close:hover, .ba-close:focus-visible { background: var(--color-white); color: var(--color-primary); }
       .ba-close:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
       body.ba-locked { overflow: hidden; }
@@ -1522,9 +1527,9 @@
       .next-arrow { display: inline-block; animation: next-nudge 1.6s ease-in-out infinite; }
       @keyframes next-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
       .next-card { position: relative; display: block; aspect-ratio: 551 / 275; overflow: hidden; background: var(--color-primary); }
-      .cs-main .next-card img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+      .cs-main .next-card img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease-out; }
       .next-link:hover .next-card img { transform: scale(1.02); }
-      .next-pill { position: absolute; left: 0; top: 0; padding: calc(5 * var(--u)) calc(11 * var(--u)); border-radius: 0; background: var(--color-white); color: var(--color-primary); font-family: var(--font-mono); font-size: max(11px, calc(11 * var(--u))); white-space: nowrap; pointer-events: none; border: 1.5px solid var(--color-primary); box-shadow: none; font-weight: 400; opacity: 0; transform: translate(var(--px, 0px), var(--py, 0px)); transition: opacity .12s linear; }
+      .next-pill { position: absolute; left: 0; top: 0; padding: calc(5 * var(--u)) calc(11 * var(--u)); border-radius: 0; background: var(--color-white); color: var(--color-primary); font-family: var(--font-mono); font-size: max(11px, calc(11 * var(--u))); white-space: nowrap; pointer-events: none; border: 1.5px solid var(--color-primary); box-shadow: none; font-weight: 400; opacity: 0; transform: translate(var(--px, 0px), var(--py, 0px)); transition: opacity .12s ease-out; }
       .next-card.is-on .next-pill { opacity: 1; }
       .next-link:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; }
       @media (hover: none) { .next-pill { opacity: 1; left: auto; right: 12px; top: auto; bottom: 12px; transform: none; } }
@@ -1534,12 +1539,12 @@
       .next-link { width: min(100%, calc(340 * var(--u))); align-items: flex-end; gap: calc(10 * var(--u)); }
       .next-title { font-size: calc(17 * var(--u)); text-align: right; }
       .next-card { container-type: inline-size; width: 100%; }
-      .cs-main .next-card img.ne-c { position: absolute; left: 0; top: 0; width: 100%; height: auto; max-width: none; object-fit: initial; transform-origin: 50% -2.642%; transform: none; transition: transform .3s cubic-bezier(0, 0, .58, 1); }
+      .cs-main .next-card img.ne-c { position: absolute; left: 0; top: 0; width: 100%; height: auto; max-width: none; object-fit: initial; transform-origin: 50% -2.642%; transform: none; transition: transform 0.7s ease-out; }
       .next-link:hover .next-card img.ne-c { transform: none; }
-      .next-card .ne-v { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; opacity: 0; transition: opacity .15s linear; }
+      .next-card .ne-v { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; opacity: 0; transition: opacity 0.7s ease-out; }
       .cs-main .next-card.ne-p img.ne-c { transform: scale(.4896); }
-      .next-card.ne-p .ne-v { opacity: 1; transition: opacity .2s linear .28s; }
-      .next-card .ne-t { position: absolute; top: 50%; width: 26%; font-family: Coolvetica, "Helvetica Neue", Arial, sans-serif; font-size: 5cqw; line-height: 1.05; color: #FAFBFF; text-align: center; opacity: 0; transform: translateY(-30%); transition: opacity .3s cubic-bezier(0, 0, .58, 1), transform .3s cubic-bezier(0, 0, .58, 1); pointer-events: none; }
+      .next-card.ne-p .ne-v { opacity: 1; transition: opacity 0.7s ease-out .28s; }
+      .next-card .ne-t { position: absolute; top: 50%; width: 26%; font-family: Coolvetica, "Helvetica Neue", Arial, sans-serif; font-size: 5cqw; line-height: 1.05; color: #FAFBFF; text-align: center; opacity: 0; transform: translateY(-30%); transition: opacity 0.7s ease-out, transform 0.7s ease-out; pointer-events: none; }
       .next-card .ne-l { left: 3%; } .next-card .ne-r { right: 3%; }
       .next-card.ne-e1 .ne-e1-t, .next-card.ne-e2 .ne-e2-t, .next-card.ne-e3 .ne-e3-t, .next-card.ne-e4 .ne-e4-t, .next-card.ne-e5 .ne-e5-t { opacity: 1; transform: translateY(-50%); }
       .next-pill { z-index: 2; font-size: max(11px, calc(11 * var(--u))); padding: calc(5 * var(--u)) calc(11 * var(--u)); }
@@ -1607,7 +1612,7 @@
       .zv-seek { flex: 1; min-width: 80px; margin: 0; accent-color: #2668ff; cursor: var(--cursor-point), pointer; }
       .zv-seek:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
       .zv-time { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
-      @media (max-width: 860px) { .zv-bar { gap: 8px; padding: 8px 10px; font-size: 12px; } }
+      @media (max-width: 860px) { .zv-bar { gap: 8px; padding: 8px 10px; font-size: 11px; } }
       /* click to zoom */
       .cs-main .zoomable { cursor: var(--cursor-point), zoom-in; }
       .cs-main .zoomable:focus-visible { outline: 2px solid #2668ff; outline-offset: 3px; }
@@ -1617,8 +1622,8 @@
       .cs-main .h-lg { font-size: max(21px, calc(26 * var(--u))); }
       .cs-main .insights { column-gap: calc(64 * var(--u)); }
       @media (max-width: 860px) { .cs-main .insights { column-gap: 0; } }
-      .ba-tag-r { opacity: clamp(0, calc((96 - var(--p)) / 8), 1); transition: opacity .15s; }
-      .ba-tag-l { opacity: clamp(0, calc((var(--p) - 4) / 8), 1); transition: opacity .15s; }
+      .ba-tag-r { opacity: clamp(0, calc((96 - var(--p)) / 8), 1); transition: opacity .15s ease-out; }
+      .ba-tag-l { opacity: clamp(0, calc((var(--p) - 4) / 8), 1); transition: opacity .15s ease-out; }
       .ba-hint { margin: 6px 0 0; font-size: 12px; color: #1f5ef0; }
       @media (max-width: 860px) {
         .ba-side .label { display: block; }
@@ -1637,15 +1642,96 @@
 /* no flicker: the plain face stays solid until the smile has fully faded in */
 .avatar-link .avatar-default{transition:none}.avatar-link:hover .avatar-default,.avatar-link:focus-visible .avatar-default{transition:opacity 0s linear var(--duration)}
     
-      /* back-to-top square above the footer (her ask): in normal flow so it never covers content */
-.nk-btt-row{display:flex;justify-content:flex-end;padding:calc(24 * var(--u)) calc(30 * var(--u)) calc(18 * var(--u))}
-.nk-btt{width:max(28px, calc(41 * var(--u)));height:max(28px, calc(41 * var(--u)));display:flex;align-items:center;justify-content:center;flex:none;background:#2668FF;color:#FAFBFF;border:0;border-radius:0;padding:0;margin:0;transition:background-color .15s ease}
-.nk-btt svg{width:46%;height:46%;display:block}
-.nk-btt:hover,.nk-btt:focus-visible{background:#78ABFF}
-.nk-btt:focus-visible{outline:2px solid #12307A;outline-offset:2px}
-@media (max-width:860px){.nk-btt-row{padding:20px 20px 12px}.nk-btt{width:44px;height:44px}}
-@media (prefers-reduced-motion:reduce){.nk-btt{transition:none}}
-</style>
+      /* SMALL11: small text on mobile is 11px */
+      @media (max-width: 860px) { .ba-hint, .ba-tag, .cs-main p.label, .decision span { font-size: 11px; } }
+    
+      /* =========================================================
+         PAGE TRANSITIONS: a quick dissolve between pages (same on every page).
+         Browsers without cross-page view transitions just load the page as before.
+         ========================================================= */
+      @view-transition {
+        navigation: auto;
+      }
+
+      html {
+        background-color: var(--color-white); /* the page color shows right away, no white flash */
+      }
+
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation-duration: 0.25s;
+        animation-timing-function: ease-out;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        @view-transition {
+          navigation: none;
+        }
+      }
+      /* MOBILE FOOTER (phones, <=600px): small whole face peeking up in the middle
+         of the row. Tablets (601-860px) keep the original desktop footer. */
+      .face-m {
+        display: none;
+      }
+
+      @media (min-width: 601px) and (max-width: 860px) {
+        .footer {
+          height: calc(179 * var(--u));
+          font-size: max(12px, calc(12 * var(--u)));
+        }
+
+        .face {
+          left: calc(202 * var(--u));
+          top: calc(-224 * var(--u));
+          width: calc(542.4 * var(--u));
+          height: calc(572 * var(--u));
+        }
+
+        .footer-row {
+          bottom: calc(16 * var(--u));
+        }
+
+        .links {
+          font-size: clamp(12px, calc((100cqw - 130px) / 10.5), max(22px, calc(32 * var(--u))));
+        }
+      }
+
+      @media (max-width: 600px) {
+        .footer > .face {
+          display: none;
+        }
+
+        .footer-row {
+          bottom: 20px;
+        }
+
+        .face-m {
+          display: block;
+          flex: 0 1 21vw;
+          width: 21vw;
+          min-width: 0;
+          height: auto;
+          max-width: none;
+          align-self: flex-end;
+          margin-top: -600px; /* doesn't change the row height or move the baseline */
+          transform: translateY(calc(26% + 20px)); /* lower edge meets the band bottom, just under the smile */
+          pointer-events: none;
+        }
+
+        .links {
+          font-size: clamp(12px, calc((100cqw - 130px) / 16), 16px);
+        }
+
+        /* links never shrink (the face gives way instead), so the arrow
+           stays inside the 20px right margin */
+        .footer-row .links,
+        .footer-row .links > li,
+        .footer-row .links a,
+        .footer-row .links a > * {
+          flex-shrink: 0;
+        }
+      }
+    </style>
   </head>
 
   <body>
@@ -1777,17 +1863,17 @@
               </div>
               <div>
                 <dt>role</dt>
-                <dd>product designer<br>staff portal</dd>
+                <dd>product designer</dd>
               </div>
               <div>
                 <dt>tools</dt>
-                <dd>figma&nbsp; figjam<br>figma make<br>claude ai</dd>
+                <dd>figma<br>figjam<br>figma make<br>claude ai</dd>
               </div>
             </dl>
             <div class="stats glance">
               <p class="stat"><span class="stat-num">the problem</span><span>TCC staff ran respite events across My99Balloons and spreadsheets, which led to volunteer mismatches on event days.</span></p>
               <p class="stat"><span class="stat-num">my role</span><span>I focused on the staff portal with another designer. With my PM, I built the design system + component library.</span></p>
-              <p class="stat stat-wide"><span class="stat-num">the outcome</span><span>In usability tests, staff confidence in 1:1 matching went from 7.5 to 10, and in reviewing registrations from 7.5–8 to 9.5. TCC’s CEO said the project “far exceeded our expectations.”</span></p>
+              <p class="stat stat-wide"><span class="stat-num">the outcome</span><span>In usability tests, staff confidence in 1:1 matching went from 7.5 to 10, and in reviewing registrations from 7.75 to 9.5. TCC’s CEO said the project “far exceeded our expectations.”</span></p>
             </div>
           </div>
 
@@ -2007,7 +2093,7 @@
                 <h4 class="h-sm decision"><span>decision 2 — review registration</span></h4>
                 <div class="stats dstats">
                   <p class="stat stat-wide"><span class="stat-num">friction point</span><span>Staff weren’t able to identify the missing information on Event Readiness, and clicked “Add Note” first.</span></p>
-                  <p class="stat"><span class="stat-num">7.5–8 → 9.5</span><span>confidence level from 1–10</span></p>
+                  <p class="stat"><span class="stat-num">7.75 → 9.5</span><span>confidence level from 1–10</span></p>
                   <p class="stat"><span class="stat-num">primary action + status</span><span>changes</span></p>
                 </div>
                 <div class="ba-wrap">
@@ -2115,7 +2201,7 @@
               <h3 class="h-lg">Staff felt more confident in the redesign.</h3>
               <div class="stats">
                 <p class="stat"><span class="stat-num">7.5 → 10</span><span>staff confidence in 1:1 matching, rated 1–10 in usability tests</span></p>
-                <p class="stat"><span class="stat-num">7.5–8 → 9.5</span><span>staff confidence in reviewing registrations, rated 1–10 in usability tests</span></p>
+                <p class="stat"><span class="stat-num">7.75 → 9.5</span><span>staff confidence in reviewing registrations, rated 1–10 in usability tests</span></p>
               </div>
             </div>
             <div class="cs-block">
@@ -2159,8 +2245,8 @@
                 <h3 class="h-lg">What I’d do differently.</h3>
                 <p>No project goes perfectly smoothly, especially in design. I worked with an amazing team of 8 designers, and I’m proud of what we built in 17 weeks. What I’d carry forward:</p>
                 <ul class="takeaways">
-                  <li><b>01. Plan user testing early.</b> Our 2 staff sessions drove the biggest changes, so I’d book them from day one.</li>
-                  <li><b>02. Keep terminology simple.</b> Check every label with the people who use it, especially in AI-made prototypes.</li>
+                  <li><b>01. Plan user testing early:</b> our team was not able to schedule care recipients in time, so set up user testing earlier.</li>
+                  <li><b>02. Keep terminology simple:</b> Check every label with the people who use it, especially in AI-made prototypes.</li>
                 </ul>
                 <div class="pair team">
                   <img src="assets/tcc/team-call.webp" width="1800" height="1092" loading="lazy" decoding="async" alt="The TCC design team on a video call.">
@@ -2189,12 +2275,13 @@
       </div>
 
       
-      <div class="nk-btt-row"><button type="button" class="nk-btt" id="back-to-top" aria-label="back to top"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13.5V2.5M3 7.5l5-5 5 5" /></svg></button></div>
       <footer class="footer">
         <img class="face" src="assets/icons/footer-face.svg" alt="" width="542" height="572">
 
         <div class="footer-row">
           <p class="copyright">nataliekuo@2026</p>
+
+          <img class="face-m" src="assets/icons/footer-face.svg" alt="" width="542" height="572" />
 
           <ul class="links">
           
@@ -2324,11 +2411,6 @@
         update();
       })();
 
-      // "back to top": scroll to the top of the page
-      document.getElementById("back-to-top").addEventListener("click", function () {
-        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
-        document.getElementById("main").focus({ preventScroll: true });
-      });
 
       /* =========================================================
          SPARKLES: star trail behind the cursor + 6-star burst on click,

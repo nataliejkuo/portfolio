@@ -80,7 +80,7 @@
         /* Recreates the Figma noise texture: fine blue grain over the off-white page */
         --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.15 0 0 0 0 0.41 0 0 0 0 1 0 0 0 1.1 -0.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
-        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease: ease-out; /* one easing for every transition */
         --duration: 220ms;
 
         /* Custom cursors: arrow, pointing hand for links and the tcc thumbnail (the other projects have no pages yet), open/closed hand for dragging the intro pieces.
@@ -269,55 +269,43 @@
         -webkit-user-select: none;
       }
 
-      /* "replay animation" box, top right, same look as the "coming soon!" box */
-      .replay {
+      /* "drag to play" hint: light blue, smallest size, top center above the pieces;
+         fades in once the drop is over and away again on the first grab */
+      .drag-hint {
         position: absolute;
-        top: calc(30 * var(--u));
-        right: calc(30 * var(--u));
-        z-index: 6;
-        display: inline-flex;
-        align-items: center;
-        gap: calc(6 * var(--u));
-        padding: calc(5 * var(--u)) calc(11 * var(--u));
-        border: 1.5px solid var(--color-primary);
-        background: var(--color-white);
-        color: var(--color-primary);
+        left: 50%;
+        top: calc(30 * var(--u)); /* same line as the old replay box, centered across the screen */
+        z-index: 5;
+        margin: 0;
+        padding: calc(5 * var(--u)) 0;
+        border: 1.5px solid transparent;
+        transform: translateX(-50%);
+        color: var(--color-secondary);
         font-family: var(--font-mono);
         font-size: max(11px, calc(11 * var(--u))); /* smallest body size */
         line-height: 1.3;
         white-space: nowrap;
+        pointer-events: none;
         opacity: 0;
-        visibility: hidden;
-        transition: opacity 0.2s linear, visibility 0s linear 0.2s, background-color 0.15s, color 0.15s;
+        transition: opacity 0.7s ease-out;
       }
 
-      .replay svg {
-        flex: none;
-        width: max(10px, calc(10 * var(--u)));
-        height: max(10px, calc(10 * var(--u)));
-      }
-
-      .intro.is-done .replay {
+      .intro.is-done .drag-hint {
         opacity: 1;
-        visibility: visible;
-        transition: opacity 0.2s linear, visibility 0s, background-color 0.15s, color 0.15s;
       }
 
-      .replay:hover {
-        background: var(--color-primary);
-        color: var(--color-white);
-      }
-
-      .replay:focus-visible {
-        outline: 2px solid var(--color-primary);
-        outline-offset: 2px;
+      .intro.is-done.dragged .drag-hint {
+        opacity: 0;
       }
 
       @media (max-width: 860px) {
-        .replay {
+        .drag-hint {
           top: 16px;
-          right: 20px;
+          display: flex;
+          align-items: center;
           min-height: 32px;
+          box-sizing: border-box;
+          font-size: 11px;
         }
       }
 
@@ -402,13 +390,13 @@
         inset: 0;
         width: 100%;
         height: 100%;
-        transition: opacity var(--duration);
+        transition: opacity var(--duration) var(--ease);
       }
 
       .avatar-hover,
       .bubble {
         opacity: 0;
-        transition: opacity var(--duration);
+        transition: opacity var(--duration) var(--ease);
       }
 
       .avatar-link:hover .avatar-hover,
@@ -489,7 +477,7 @@
         border: 1px solid var(--color-primary);
         border-radius: 50%;
         background: var(--color-white);
-        transition: transform var(--duration);
+        transition: transform var(--duration) var(--ease);
       }
 
       a.nav-item:hover .stop,
@@ -600,10 +588,10 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform 400ms var(--ease);
+        transition: transform 0.7s ease-out;
       }
 
-      .project-image:not(.gauge):not(.tcc):not(.trustfall):not(.app28):hover img {
+      .project-image:not(.gauge):not(.tcc):not(.app28):hover img {
         transform: scale(1.03);
       }
 
@@ -619,7 +607,7 @@
         border-radius: 2.29% / 3.22%;
         overflow: hidden;
         background: var(--color-white);
-        transition: left 0.3s cubic-bezier(0, 0, 0.58, 1), top 0.3s cubic-bezier(0, 0, 0.58, 1), width 0.3s cubic-bezier(0, 0, 0.58, 1);
+        transition: left 0.7s ease-out, top 0.7s ease-out, width 0.7s ease-out;
       }
 
       .project-image.tcc .t-box img,
@@ -638,7 +626,7 @@
          camera zooms on the whole window (like the phones on gauge and 28ish) */
       .t-video {
         opacity: 0;
-        transition: opacity 0.2s ease-out;
+        transition: opacity 0.7s ease-out;
       }
 
       .tcc.is-playing .t-box {
@@ -649,10 +637,10 @@
 
       .project-image.tcc.is-playing .t-video {
         opacity: 1;
-        transition: opacity 0.25s ease-out 0.28s;
+        transition: opacity 0.7s ease-out 0.28s;
       }
 
-      /* ---------- "coming soon!" box: sits next to the cursor over projects without a page yet ---------- */
+      /* ---------- "explore!" box: sits next to the cursor over the project thumbnails ---------- */
       .pill {
         position: absolute;
         left: 0;
@@ -669,7 +657,7 @@
         pointer-events: none;
         opacity: 0;
         transform: translate(var(--px, 0px), var(--py, 0px));
-        transition: opacity 0.12s linear;
+        transition: opacity 0.12s ease-out;
       }
 
       .pill-on .pill {
@@ -699,7 +687,7 @@
         height: auto;
         max-width: none;
         transform-origin: 50% -2.642%;
-        transition: transform 0.3s cubic-bezier(0, 0, 0.58, 1);
+        transition: transform 0.7s ease-out;
       }
 
       .project-image.app28 .e-video {
@@ -709,7 +697,7 @@
         height: 100%;
         object-fit: cover;
         opacity: 0;
-        transition: opacity 0.15s linear;
+        transition: opacity 0.7s ease-out;
       }
 
       .app28.is-playing .e-cover {
@@ -718,7 +706,7 @@
 
       .project-image.app28.is-playing .e-video {
         opacity: 1;
-        transition: opacity 0.2s linear 0.28s;
+        transition: opacity 0.7s ease-out 0.28s;
       }
 
       /* captions: one at a time, switched by the script as the video plays */
@@ -733,7 +721,7 @@
         text-align: center;
         opacity: 0;
         transform: translateY(-30%);
-        transition: opacity 0.3s cubic-bezier(0, 0, 0.58, 1), transform 0.3s cubic-bezier(0, 0, 0.58, 1);
+        transition: opacity 0.7s ease-out, transform 0.7s ease-out;
       }
 
       .e-left {
@@ -753,47 +741,6 @@
         transform: translateY(-50%);
       }
 
-      /* ---------- trustfall card: cover fades to the color demo on hover ----------
-         Layers: video (fills the card), color hand on top, blue cover on top of both. */
-      .project-image.trustfall .f-video,
-      .project-image.trustfall .f-cover {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        max-width: none;
-        object-fit: cover;
-      }
-
-      .project-image.trustfall .f-hand {
-        position: absolute;
-        left: 0;
-        top: 80.9%;
-        width: 55%;
-        height: auto;
-        max-width: none;
-      }
-
-      .trustfall .f-video,
-      .trustfall .f-hand {
-        opacity: 0;
-        transition: opacity 0.3s cubic-bezier(0, 0, 0.58, 1);
-      }
-
-      .trustfall .f-cover {
-        opacity: 1;
-        transition: opacity 0.3s cubic-bezier(0, 0, 0.58, 1);
-      }
-
-      .trustfall.is-playing .f-video,
-      .trustfall.is-playing .f-hand {
-        opacity: 1;
-      }
-
-      .trustfall.is-playing .f-cover {
-        opacity: 0;
-      }
-
       /* ---------- gauge card: plays the app demo video on hover ----------
          The phone shrinks, the video fades in over the cover image, and the
          captions slide in at set times in the video (see the GAUGE script).
@@ -809,7 +756,7 @@
         top: 7.27%;
         width: 49%;
         aspect-ratio: 556 / 1084;
-        transition: left 0.3s cubic-bezier(0, 0, 0.58, 1), top 0.3s cubic-bezier(0, 0, 0.58, 1), width 0.3s cubic-bezier(0, 0, 0.58, 1);
+        transition: left 0.7s ease-out, top 0.7s ease-out, width 0.7s ease-out;
       }
 
       .project-image.gauge .g-box img,
@@ -828,7 +775,7 @@
         opacity: 0;
         /* clip the video to the phone's outline so no blue box shows around it */
         clip-path: inset(1.23% 3.35% 1.47% 2.87% round 14.4% / 7.4%);
-        transition: opacity 0.3s cubic-bezier(0, 0, 0.58, 1);
+        transition: opacity 0.7s ease-out;
       }
 
       .gauge.is-playing .g-box {
@@ -849,7 +796,7 @@
         color: var(--color-white);
         text-align: center;
         white-space: nowrap;
-        transition: left 0.3s cubic-bezier(0, 0, 0.58, 1), top 0.3s cubic-bezier(0, 0, 0.58, 1), opacity 0.3s cubic-bezier(0, 0, 0.58, 1);
+        transition: left 0.7s ease-out, top 0.7s ease-out, opacity 0.7s ease-out;
       }
 
       .g-swipe {
@@ -1173,7 +1120,7 @@
 
         .tags {
           gap: 6px;
-          font-size: 12px;
+          font-size: 11px;
           line-height: 18px;
         }
 
@@ -1188,15 +1135,15 @@
         }
 
         .footer {
-          height: 175px;
+          height: 19.2vw;
           font-size: 12px;
         }
 
         .face {
-          left: -9px;
-          top: -128px;
-          width: 409px;
-          height: 432px;
+          left: 1vw;
+          top: -42vw;
+          width: 82.5vw;
+          height: 87.1vw;
         }
 
 
@@ -1214,6 +1161,11 @@
 
         .links a {
           padding-top: 26px; /* 44px tall tap target, baseline stays put */
+        }
+
+        /* resume arrow: bottom on the text baseline, top at the x-height */
+        .links .arrow {
+          margin-top: 0.33em;
         }
       }
 
@@ -1234,15 +1186,94 @@
         }
       }
     
-      /* back-to-top square above the footer (her ask): in normal flow so it never covers content */
-.nk-btt-row{display:flex;justify-content:flex-end;padding:calc(24 * var(--u)) calc(30 * var(--u)) calc(18 * var(--u))}
-.nk-btt{width:max(28px, calc(41 * var(--u)));height:max(28px, calc(41 * var(--u)));display:flex;align-items:center;justify-content:center;flex:none;background:#2668FF;color:#FAFBFF;border:0;border-radius:0;padding:0;margin:0;transition:background-color .15s ease}
-.nk-btt svg{width:46%;height:46%;display:block}
-.nk-btt:hover,.nk-btt:focus-visible{background:#78ABFF}
-.nk-btt:focus-visible{outline:2px solid #12307A;outline-offset:2px}
-@media (max-width:860px){.nk-btt-row{padding:20px 20px 12px}.nk-btt{width:44px;height:44px}}
-@media (prefers-reduced-motion:reduce){.nk-btt{transition:none}}
-</style>
+
+      /* =========================================================
+         PAGE TRANSITIONS: a quick dissolve between pages (same on every page).
+         Browsers without cross-page view transitions just load the page as before.
+         ========================================================= */
+      @view-transition {
+        navigation: auto;
+      }
+
+      html {
+        background-color: var(--color-white); /* the page color shows right away, no white flash */
+      }
+
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation-duration: 0.25s;
+        animation-timing-function: ease-out;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        @view-transition {
+          navigation: none;
+        }
+      }
+      /* MOBILE FOOTER (phones, <=600px): small whole face peeking up in the middle
+         of the row. Tablets (601-860px) keep the original desktop footer. */
+      .face-m {
+        display: none;
+      }
+
+      @media (min-width: 601px) and (max-width: 860px) {
+        .footer {
+          height: calc(179 * var(--u));
+          font-size: max(12px, calc(12 * var(--u)));
+        }
+
+        .face {
+          left: calc(202 * var(--u));
+          top: calc(-224 * var(--u));
+          width: calc(542.4 * var(--u));
+          height: calc(572 * var(--u));
+        }
+
+        .footer-row {
+          bottom: calc(16 * var(--u));
+        }
+
+        .links {
+          font-size: clamp(12px, calc((100cqw - 130px) / 10.5), max(22px, calc(32 * var(--u))));
+        }
+      }
+
+      @media (max-width: 600px) {
+        .footer > .face {
+          display: none;
+        }
+
+        .footer-row {
+          bottom: 20px;
+        }
+
+        .face-m {
+          display: block;
+          flex: 0 1 21vw;
+          width: 21vw;
+          min-width: 0;
+          height: auto;
+          max-width: none;
+          align-self: flex-end;
+          margin-top: -600px; /* doesn't change the row height or move the baseline */
+          transform: translateY(calc(26% + 20px)); /* lower edge meets the band bottom, just under the smile */
+          pointer-events: none;
+        }
+
+        .links {
+          font-size: clamp(12px, calc((100cqw - 130px) / 16), 16px);
+        }
+
+        /* links never shrink (the face gives way instead), so the arrow
+           stays inside the 20px right margin */
+        .footer-row .links,
+        .footer-row .links > li,
+        .footer-row .links a,
+        .footer-row .links a > * {
+          flex-shrink: 0;
+        }
+      }
+    </style>
   </head>
 
   <body>
@@ -1265,11 +1296,8 @@
         <img src="assets/intro/speech.svg" alt="" />
       </div>
 
-      <!-- shows once the drop is over (scroll back up to see it) -->
-      <button type="button" class="replay" id="replay">
-        <svg aria-hidden="true" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M3.2 8.6A5 5 0 1 0 4.6 4.1" /><path d="M4.6 1.4v2.9h2.9" /></svg>
-        <span>replay animation</span>
-      </button>
+      <!-- tells people they can move the pieces: shows once the drop is over, fades away on the first grab -->
+      <p class="drag-hint" aria-hidden="true">drag to play!</p>
     </section>
 
     <!-- ===================== HOME ===================== -->
@@ -1366,7 +1394,7 @@
           <section aria-label="selected work">
             <article class="project">
               <div class="project-text">
-                <h2 class="project-title">01. tennessee caregiver coalition</h2>
+                <h2 class="project-title">tennessee caregiver coalition</h2>
                 <p class="tags"><span>product designer</span><span>client work</span></p>
                 <p class="project-desc">designing a centralized website for tcc’s volunteer group respite program for their staff, caregivers, and volunteers</p>
               </div>
@@ -1380,8 +1408,8 @@
 
             <article class="project">
               <div class="project-text">
-                <h2 class="project-title">02. 28ish</h2>
-                <p class="tags"><span>product designer</span><span>client work</span><span>developer collaboration</span></p>
+                <h2 class="project-title">28ish</h2>
+                <p class="tags"><span>lead ui/ux designer</span><span>client work</span><span>developer collaboration</span></p>
                 <p class="project-desc">building a menstrual cycle experience that brings clarity, empowerment, and intuitive insights to users</p>
               </div>
               <a href="28ish.html" class="project-image app28" aria-label="28ish, view case study">
@@ -1397,8 +1425,8 @@
 
             <article class="project">
               <div class="project-text">
-                <h2 class="project-title">03. gauge</h2>
-                <p class="tags"><span>product designer (ui/ux)</span><span>developer collaboration</span></p>
+                <h2 class="project-title">gauge</h2>
+                <p class="tags"><span>ui/ux designer</span><span>developer collaboration</span></p>
                 <p class="project-desc">got a hot take? spark debates, build communities, and drive meaningful interaction on this hot social media app</p>
               </div>
               <a href="gauge.html" class="project-image gauge" aria-label="gauge, view case study">
@@ -1411,30 +1439,18 @@
                 <span class="g-text g-stand" aria-hidden="true">and see where you stand!</span>
               </a>
             </article>
-
-            <article class="project">
-              <div class="project-text">
-                <h2 class="project-title">04. trustfall marketplace</h2>
-                <p class="tags"><span>3d modeling</span><span>product designer</span><span>fantasy world</span></p>
-                <p class="project-desc">in this world, the government is corrupted and money is nonexistent. do you think you can gain others trust and build your way up by trading?</p>
-              </div>
-              <div class="project-image trustfall">
-                <video class="f-video" src="assets/projects/tf-demo.mp4" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
-                <img class="f-hand" src="assets/projects/tf-hand.webp" alt="" loading="lazy" decoding="async" />
-                <img class="f-cover" src="assets/projects/tf-cover.webp" alt="Holographic marketplace interface projected from a wrist device in Trustfall" loading="lazy" decoding="async" />
-              </div>
-            </article>
           </section>
         </main>
       </div>
 
       <!-- ===================== FOOTER ===================== -->
-      <div class="nk-btt-row"><button type="button" class="nk-btt" id="back-to-top" aria-label="back to top"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13.5V2.5M3 7.5l5-5 5 5" /></svg></button></div>
       <footer class="footer">
         <img class="face" src="assets/icons/footer-face.svg" alt="" width="542" height="572" />
 
         <div class="footer-row">
           <p class="copyright">nataliekuo@2026</p>
+
+          <img class="face-m" src="assets/icons/footer-face.svg" alt="" width="542" height="572" />
 
           <ul class="links">
           <li>
@@ -1489,20 +1505,15 @@
          ========================================================= */
       var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      // "back to top": scroll to the top of the home section (just below the intro)
-      document.getElementById("back-to-top").addEventListener("click", function () {
-        document.getElementById("home").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
-        document.getElementById("main").focus({ preventScroll: true });
-      });
 
       (function () {
-        // ---- box that trails the cursor: "explore!" on projects with a case study page, "coming soon!" on projects without a page yet ----
+        // ---- box that trails the cursor over each project thumbnail: "explore!" ----
         if (window.matchMedia("(hover: hover)").matches) {
-          document.querySelectorAll(".project-image.tcc, .project-image.app28, .project-image.gauge, .project-image.trustfall").forEach(function (card) {
+          document.querySelectorAll(".project-image.tcc, .project-image.app28, .project-image.gauge").forEach(function (card) {
             var pill = document.createElement("span");
             pill.className = "pill";
             pill.setAttribute("aria-hidden", "true");
-            pill.textContent = card.classList.contains("trustfall") ? "coming soon!" : "explore!";
+            pill.textContent = "explore!";
             card.appendChild(pill);
             var tx = 0, ty = 0, x = 0, y = 0, raf = 0;
             function place() {
@@ -1536,7 +1547,7 @@
       })();
 
       /* =========================================================
-         PROJECT VIDEOS (tcc, 28ish, gauge, trustfall): play while you hover the project,
+         PROJECT VIDEOS (tcc, 28ish, gauge): play while you hover the project,
          or while the card is on screen on touch devices. Off for reduced motion.
          ========================================================= */
       (function () {
@@ -1649,23 +1660,6 @@
               resetVideo(ev);
               app28.classList.remove("is-playing");
               clearCaps();
-            }
-          );
-        }
-
-        // ---- trustfall: fade from the cover to the looping color demo ----
-        var tf = document.querySelector(".trustfall");
-        if (tf) {
-          var fv = tf.querySelector("video");
-          bind(
-            tf,
-            function () {
-              tf.classList.add("is-playing");
-              startVideo(fv);
-            },
-            function () {
-              resetVideo(fv);
-              tf.classList.remove("is-playing");
             }
           );
         }
@@ -1908,7 +1902,6 @@
         var lastT = null;
         // arriving from a case study's "back" link (index.html#home) skips the intro
         var fromPage = location.hash === "#home";
-        var replayBtn = document.getElementById("replay");
         var skipped = fromPage;
         var held = null;
         var z = 10;
@@ -2182,6 +2175,11 @@
           sec.classList.add("is-done");
           setTimeout(toHome, skipped || reduceMotion ? 150 : 600);
         }
+
+        // "drag to play" hint fades away on the first grab after the drop
+        sec.addEventListener("pointerdown", function () {
+          if (sec.classList.contains("is-done")) sec.classList.add("dragged");
+        });
 
         // mass + spin resistance from the piece's pixel mask
         function body(b) {
@@ -2605,23 +2603,6 @@
         }
         Promise.race([ready, timeout]).then(play);
 
-        // "replay animation": drop everything again from the top, then scroll back to home
-        replayBtn.addEventListener("click", function (e) {
-          e.stopPropagation(); // not a "skip" click on the intro
-          if (!bodies) return;
-          held = null;
-          bodies = null;
-          scrolled = false;
-          skipped = false;
-          fromPage = false;
-          lastT = null;
-          sec.classList.remove("is-done");
-          replayBtn.blur();
-          lock();
-          layout();
-          build();
-          play();
-        });
       })();
     </script>
   </body>

@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Natalie Kuo's playground: coming soon." />
-    <meta name="theme-color" content="#FAFBFF" />
+    <meta name="description" content="Natalie Kuo&#x27;s playground: sketches, posters, games, 3D models, builds, app demos and photos." />
+    <meta name="theme-color" content="#2668FF" />
     <title>playground · natalie kuo</title>
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <!-- link preview (LinkedIn, iMessage, Slack, X...) -->
@@ -12,7 +12,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="natalie kuo" />
     <meta property="og:title" content="playground · natalie kuo" />
-    <meta property="og:description" content="Natalie Kuo's playground: coming soon." />
+    <meta property="og:description" content="Natalie Kuo&#x27;s playground: sketches, posters, games, 3D models, builds, app demos and photos." />
     <meta property="og:url" content="https://www.nataliekuo.me/playground.html" />
     <meta property="og:image" content="https://www.nataliekuo.me/assets/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -80,7 +80,7 @@
         /* Recreates the Figma noise texture: fine blue grain over the off-white page */
         --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.15 0 0 0 0 0.41 0 0 0 0 1 0 0 0 1.1 -0.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
-        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease: ease-out; /* one easing for every transition */
         --duration: 220ms;
 
         /* Custom cursors: arrow, pointing hand for links and the tcc thumbnail (the other projects have no pages yet), open/closed hand for dragging the intro pieces.
@@ -292,13 +292,13 @@
         inset: 0;
         width: 100%;
         height: 100%;
-        transition: opacity var(--duration);
+        transition: opacity var(--duration) var(--ease);
       }
 
       .avatar-hover,
       .bubble {
         opacity: 0;
-        transition: opacity var(--duration);
+        transition: opacity var(--duration) var(--ease);
       }
 
       .avatar-link:hover .avatar-hover,
@@ -379,7 +379,7 @@
         border: 1px solid var(--color-primary);
         border-radius: 50%;
         background: var(--color-white);
-        transition: transform var(--duration);
+        transition: transform var(--duration) var(--ease);
       }
 
       a.nav-item:hover .stop,
@@ -454,20 +454,7 @@
         pointer-events: none;
       }
 
-      .back-to-top {
-        position: absolute;
-        top: calc(30 * var(--u));
-        right: calc(30 * var(--u));
-        display: flex;
-        align-items: center;
-        gap: calc(5 * var(--u));
-        min-height: 24px;
-      }
 
-      .back-to-top img {
-        width: calc(7 * var(--u));
-        height: calc(8 * var(--u));
-      }
 
       /* Bottom row: copyright on the left, links on the right, always sharing
          one baseline. Gaps and text only shrink when the row runs out of space. */
@@ -707,28 +694,18 @@
         }
 
         .footer {
-          height: 175px;
+          height: 19.2vw;
           font-size: 12px;
         }
 
         .face {
-          left: -9px;
-          top: -128px;
-          width: 409px;
-          height: 432px;
+          left: 1vw;
+          top: -42vw;
+          width: 82.5vw;
+          height: 87.1vw;
         }
 
-        .back-to-top {
-          top: -7px;
-          right: 20px; /* same 20px side margin as the page */
-          min-height: 44px;
-          gap: 5px;
-        }
 
-        .back-to-top img {
-          width: 7px;
-          height: 8px;
-        }
 
         .footer-row {
           left: 20px; /* same 20px side margins as the page */
@@ -744,72 +721,143 @@
         .links a {
           padding-top: 26px; /* 44px tall tap target, baseline stays put */
         }
+
+        /* resume arrow: bottom on the text baseline, top at the x-height */
+        .links .arrow {
+          margin-top: 0.33em;
+        }
       }
 
-      /* =========================================================
-         PLAYGROUND PAGE: one screen, no scrolling, no footer
-         ========================================================= */
-
-      html,
-      body {
-        height: 100%;
-        overflow: hidden;
+      /* playground footer: same layout, inverted colors (light band, blue text,
+         inverted face) */
+      .playground .footer {
+        background: #d5e2ff;
+        color: #1a4fd6; /* copyright */
       }
 
-      .playground .home {
-        height: 100vh;
-        height: 100dvh;
-        min-height: 0;
-        overflow: hidden;
-      }
-
-      .playground .layout {
-        height: 100%;
-        padding-bottom: 0;
-      }
-
-      .pg {
-        align-self: stretch;
-        min-height: 0;
-        align-items: center;
-        justify-content: center;
-        gap: 0;
-        padding: 0 0 clamp(40px, 12vh, 140px);
-        text-align: center;
+      .playground .footer .links {
         color: var(--color-primary);
       }
 
-      .pg-cones { display: block; width: clamp(150px, 16.8vw, 270px); height: auto; }
-      .pg h1 { margin: clamp(2px, 0.4vw, 6px) 0 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 3.5vw, 58px); line-height: 1; letter-spacing: -0.01em; color: var(--color-primary); }
-      .pg-sub { margin: clamp(10px, 1.2vw, 18px) 0 0; font-size: clamp(11px, 0.95vw, 14px); line-height: 1; color: #1F5EF0; }
+      .playground .footer :focus-visible {
+        outline-color: var(--color-footer-focus);
+      }
 
-      .pg-panda { position: absolute; z-index: 1; right: clamp(16px, 3.5vw, 64px); bottom: 0; width: clamp(140px, 17vw, 300px); aspect-ratio: 971 / 570; pointer-events: none; }
-      .pg-panda img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-      .pg-f1 { animation: pg-a 1s steps(1, end) infinite; }
-      .pg-f2 { visibility: hidden; animation: pg-b 1s steps(1, end) infinite; }
-      @keyframes pg-a { 0% { visibility: visible; } 50% { visibility: hidden; } }
-      @keyframes pg-b { 0% { visibility: hidden; } 50% { visibility: visible; } }
+      /* =========================================================
+         PLAYGROUND PAGE: blue page, white avatar / nav / text
+         ========================================================= */
+
+      body.playground {
+        color: var(--color-white);
+        background-color: var(--color-primary);
+      }
+
+      .playground .mobile-bar {
+        background-color: var(--color-primary);
+      }
+
+      .playground .stop {
+        border-color: var(--color-white);
+        background: var(--color-primary);
+      }
+
+      .playground :focus-visible {
+        outline-color: var(--color-white);
+      }
+
+      .playground .skip-link {
+        color: var(--color-primary);
+        background: var(--color-white);
+      }
+
+      /* two layouts of the same pieces: 3 per row on desktop, the phone rows at 860px and below */
+      .pg-m {
+        display: none !important;
+      }
 
       @media (max-width: 860px) {
-        .playground .layout {
-          display: flex;
-          flex-direction: column;
-          height: auto;
-          flex: 1 1 auto;
-          min-height: 0;
+        .pg-d {
+          display: none !important;
         }
 
-        .pg {
-          flex: 1 1 auto;
-          padding: 24px 20px calc(25vw + 24px);
+        .pg-m {
+          display: flex !important;
         }
+      }
 
-        .pg-panda { right: clamp(12px, 5vw, 32px); width: clamp(150px, 42vw, 230px); }
+      /* ---- playground (blue page, her template) ---- */
+      .pg-sub{margin:calc(-20 * var(--u)) 0 0;font-size:max(11px,calc(11 * var(--u)));line-height:1.5;color:#FAFBFF}
+      .pg-grid{display:flex;flex-direction:column;gap:calc(22 * var(--u))}
+      .pg-row{display:flex;align-items:flex-start;gap:calc(8 * var(--u))}
+      .pg-it{flex:var(--ar) 1 0;min-width:0;margin:0;display:flex;flex-direction:column;gap:calc(6 * var(--u))}
+      .pg-cap{font-size:max(11px,calc(11 * var(--u)));line-height:1.35;color:#FAFBFF}
+      .pg-n{opacity:1}
+      .pg-media{position:relative;display:block;width:100%;aspect-ratio:var(--ar);padding:0;margin:0;border:0;border-radius:0;overflow:hidden;background:#2668FF;font:inherit;color:inherit}
+      .pg-media img,.pg-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+      .pg-media img{transition:transform 0.7s ease-out}
+      .pg-media:hover img{transform:scale(1.03)}
+      .pg-media video{opacity:0;transition:opacity 0.7s ease-out}
+      .pg-media img.pg-sl{opacity:0;transition:opacity 0.7s ease-out,transform 0.7s ease-out}
+      .pg-media img.pg-sl.pg-show{opacity:1}
+      .pg-media video.pg-tl{opacity:0;transition:opacity 0.7s ease-out}
+      .pg-media video.pg-tl.pg-show{opacity:1}
+      .pg-media.pg-on video{opacity:1}
+      .pg-play{position:absolute;left:8px;bottom:8px;width:22px;height:22px;padding:5px;box-sizing:border-box;background:#FAFBFF;transition:opacity .2s ease-out}
+      .pg-media.pg-on .pg-play{opacity:0}
+      .pg-badge{position:absolute;right:8px;bottom:8px;padding:3px 7px 4px;background:#FAFBFF;color:#2668FF;font-size:max(11px,calc(11 * var(--u)));line-height:1.3;white-space:nowrap}
+      .pg-media:focus-visible{outline:2px solid #FAFBFF;outline-offset:3px}
+      .pg-lb{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(18,48,122,.94)}
+      .pg-lb[hidden]{display:none}
+      .pg-stage{max-width:min(88vw,1200px);max-height:82vh;display:flex;align-items:center;justify-content:center;perspective:1800px}
+      .pg-stage img,.pg-stage video{display:block;max-width:min(88vw,1200px);max-height:82vh;width:auto;height:auto}
+      .pg-stage .pg-page{transform-origin:left center;backface-visibility:hidden}
+      .pg-flip-out{animation:pg-out .35s ease-out forwards}
+      .pg-flip-in{animation:pg-in .35s ease-out}
+      .pg-flip-back-out{animation:pg-bout .35s ease-out forwards}
+      .pg-flip-back-in{animation:pg-bin .35s ease-out}
+      @keyframes pg-out{to{transform:rotateY(-90deg)}}
+      @keyframes pg-in{from{transform:rotateY(90deg)}to{transform:rotateY(0)}}
+      @keyframes pg-bout{to{transform:rotateY(90deg)}}
+      @keyframes pg-bin{from{transform:rotateY(-90deg)}to{transform:rotateY(0)}}
+      @media (prefers-reduced-motion: reduce){.pg-flip-out,.pg-flip-in,.pg-flip-back-out,.pg-flip-back-in{animation:none}.pg-media img{transition:none}}
+      .pg-x{position:absolute;top:16px;right:16px;width:40px;height:40px;border:0;border-radius:0;background:#FAFBFF;color:#2668FF;font:400 26px/1 'Space Mono',monospace;padding:0}
+      .pg-x:hover,.pg-cn button:hover{background:#78ABFF;color:#FAFBFF}
+      .pg-cn{display:flex;align-items:center;gap:14px;color:#FAFBFF;font-family:'Space Mono',monospace;font-size:13px}
+      .pg-cn[hidden]{display:none}
+      .pg-cn button{width:40px;height:40px;border:0;border-radius:0;background:#FAFBFF;color:#2668FF;font:400 18px/1 'Space Mono',monospace;padding:0}
+      .pg-x:focus-visible,.pg-cn button:focus-visible{outline:2px solid #FAFBFF;outline-offset:3px}
+      .pg-stage .pg-page{cursor:inherit}
+      @media (hover: hover) and (pointer: fine) and (min-width: 861px){.pg-cap{opacity:0;transition:opacity .2s ease-out}.pg-it:hover .pg-cap,.pg-it:focus-within .pg-cap{opacity:1}}
+      @media (prefers-reduced-motion: reduce){.pg-cap{transition:none}}
+      .pg-stage .pg-book{display:flex;gap:2px;align-items:stretch;perspective:2200px}
+      .pg-stage .pg-slot{position:relative;transform-style:preserve-3d}
+      .pg-stage .pg-slot>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
+      .pg-stage .pg-leaf{position:absolute;inset:0;z-index:2;transform-style:preserve-3d;will-change:transform}
+      .pg-stage .pg-leaf>img,.pg-stage .pg-leaf>div{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+      .pg-stage .pg-leaf>.pg-b{transform:rotateY(180deg)}
+      .pg-stage .pg-leaf>.pg-f{box-shadow:0 0 18px rgba(0,0,0,.18)}
+      @media (max-width: 860px){
+       .pg-sub{margin:-12px 0 0;font-size:11px}
+       .pg-grid{gap:18px}.pg-row{gap:6px}.pg-it{gap:5px}
+       .pg-cap{font-size:11px}
+       .pg-row.pg-solo .pg-it{flex:0 0 66%}
+       .pg-play{left:6px;bottom:6px;width:20px;height:20px}
+       .pg-badge{right:6px;bottom:6px;font-size:11px}
+      }
+
+      /* comic reader: the cover sits alone in the middle; the book slides over as the first page turns */
+      .pg-stage .pg-book.pg-cover {
+        transform: translateX(calc(-25% - 0.5px));
+      }
+
+      .pg-stage .pg-book.pg-slide {
+        transition: transform 0.7s ease-out;
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .pg-f1,
-        .pg-f2 { animation: none; }
+        .pg-stage .pg-book.pg-slide {
+          transition: none;
+        }
       }
 
       /* =========================================================
@@ -828,6 +876,94 @@
           transition-duration: 0.01ms !important;
         }
       }
+    
+
+      /* =========================================================
+         PAGE TRANSITIONS: a quick dissolve between pages (same on every page).
+         Browsers without cross-page view transitions just load the page as before.
+         ========================================================= */
+      @view-transition {
+        navigation: auto;
+      }
+
+      html {
+        background-color: var(--color-white); /* the page color shows right away, no white flash */
+      }
+
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation-duration: 0.25s;
+        animation-timing-function: ease-out;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        @view-transition {
+          navigation: none;
+        }
+      }
+      /* MOBILE FOOTER (phones, <=600px): small whole face peeking up in the middle
+         of the row. Tablets (601-860px) keep the original desktop footer. */
+      .face-m {
+        display: none;
+      }
+
+      @media (min-width: 601px) and (max-width: 860px) {
+        .footer {
+          height: calc(179 * var(--u));
+          font-size: max(12px, calc(12 * var(--u)));
+        }
+
+        .face {
+          left: calc(202 * var(--u));
+          top: calc(-224 * var(--u));
+          width: calc(542.4 * var(--u));
+          height: calc(572 * var(--u));
+        }
+
+        .footer-row {
+          bottom: calc(16 * var(--u));
+        }
+
+        .links {
+          font-size: clamp(12px, calc((100cqw - 130px) / 10.5), max(22px, calc(32 * var(--u))));
+        }
+      }
+
+      @media (max-width: 600px) {
+        .footer > .face {
+          display: none;
+        }
+
+        .footer-row {
+          bottom: 20px;
+        }
+
+        .face-m {
+          display: block;
+          flex: 0 1 21vw;
+          width: 21vw;
+          min-width: 0;
+          height: auto;
+          max-width: none;
+          align-self: flex-end;
+          margin-top: -600px; /* doesn't change the row height or move the baseline */
+          transform: translateY(calc(26% + 20px)); /* lower edge meets the band bottom, just under the smile */
+          pointer-events: none;
+        }
+
+        .links {
+          font-size: clamp(12px, calc((100cqw - 130px) / 16), 16px);
+        }
+
+        /* links never shrink (the face gives way instead), so the arrow
+           stays inside the 20px right margin */
+        .footer-row .links,
+        .footer-row .links > li,
+        .footer-row .links a,
+        .footer-row .links a > * {
+          flex-shrink: 0;
+        }
+      }
     </style>
   </head>
 
@@ -840,7 +976,7 @@
       <!-- Mobile only: sticky top bar with horizontal train-line nav -->
       <header class="mobile-bar">
         <a href="index.html#home" class="mobile-avatar" aria-label="natalie kuo, home">
-          <img src="assets/icons/avatar.svg" alt="" width="32" height="36" />
+          <img src="assets/playground/av-white.svg" alt="" width="32" height="36" />
         </a>
         <nav aria-label="Main" class="train">
           <span class="track" aria-hidden="true"></span>
@@ -859,7 +995,7 @@
             </li>
             <li>
               <a href="playground.html" aria-current="page" class="nav-item">
-                <span class="marker"><img class="here" src="assets/icons/star-selected.svg" alt="" /></span>
+                <span class="marker"><img class="here" src="assets/playground/star-white.svg" alt="" /></span>
                 <span class="label"><span class="underline">playground</span></span>
               </a>
             </li>
@@ -880,9 +1016,9 @@
         <!-- Desktop sidebar: avatar + vertical train-line nav -->
         <header class="sidebar">
           <a href="index.html#home" class="avatar-link" aria-label="natalie kuo, home">
-            <img class="avatar-default" src="assets/icons/avatar.svg" alt="" width="88" height="98" />
-            <img class="avatar-hover" src="assets/icons/avatar-hover.svg" alt="" width="88" height="98" />
-            <span class="bubble"><img src="assets/intro/speech.svg" alt="" width="383" height="112" /></span>
+            <img class="avatar-default" src="assets/playground/av-white.svg" alt="" width="88" height="98" />
+            <img class="avatar-hover" src="assets/playground/av-white-smile.svg" alt="" width="88" height="98" />
+            <span class="bubble"><img src="assets/playground/speech-inverted.svg" alt="" width="383" height="112" /></span>
           </a>
 
           <nav aria-label="Main" class="train">
@@ -902,7 +1038,7 @@
               </li>
               <li>
                 <a href="playground.html" aria-current="page" class="nav-item">
-                  <img class="here" src="assets/icons/star-selected.svg" alt="" />
+                  <img class="here" src="assets/playground/star-white.svg" alt="" />
                   <span class="underline">playground</span>
                 </a>
               </li>
@@ -917,19 +1053,48 @@
           </nav>
         </header>
 
-        <main id="main" tabindex="-1" class="main pg">
-          <img class="pg-cones" src="assets/playground/construction.webp" width="642" height="363" alt="" />
-          <h1>under construction...</h1>
-          <p class="pg-sub">will be live soon!</p>
+        <main id="main" tabindex="-1" class="main">
+          <h1 class="title">[playground]</h1>
+          <p class="pg-sub">a little bit of everything!</p>
+          <div class="pg-grid pg-d"><div class="pg-row"><figure class="pg-it" style="--ar:0.7500"><button type="button" class="pg-media" aria-label="wreckcon flyer. click to enlarge" data-src="assets/playground/wreckcon.webp" data-w="1050" data-h="1400" data-alt="WreckCon Pretty Derby flyer with a frog in a jockey outfit and race sign-up details"><img src="assets/playground/wreckcon.webp" width="1050" height="1400" alt="WreckCon Pretty Derby flyer with a frog in a jockey outfit and race sign-up details" loading="lazy" decoding="async"></button><figcaption class="pg-cap">wreckcon flyer</figcaption></figure><figure class="pg-it" style="--ar:1.7439"><button type="button" class="pg-media" aria-label="trustfall market: ar fantasy world, video. click to enlarge" data-src="assets/playground/trustfall-poster.webp" data-w="1280" data-h="734" data-alt="Trustfall market AR marketplace screen floating over a hand" data-video="assets/playground/trustfall.mp4"><img src="assets/playground/trustfall-poster.webp" width="1280" height="734" alt="Trustfall market AR marketplace screen floating over a hand" loading="lazy" decoding="async"><video class="pg-v" src="assets/playground/trustfall.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption class="pg-cap">trustfall market: ar fantasy world</figcaption></figure><figure class="pg-it" style="--ar:1.9355"><button type="button" class="pg-media" aria-label="animal crossing inspired in maya. click to enlarge" data-src="assets/playground/animalcrossing.webp" data-w="1800" data-h="930" data-alt="Animal Crossing style 3D scene modeled in Maya: a red-roofed house, a tree and a character"><img src="assets/playground/animalcrossing.webp" width="1800" height="930" alt="Animal Crossing style 3D scene modeled in Maya: a red-roofed house, a tree and a character" loading="lazy" decoding="async"></button><figcaption class="pg-cap">animal crossing inspired in maya</figcaption></figure></div><div class="pg-row"><figure class="pg-it" style="--ar:1.7778"><button type="button" class="pg-media" aria-label="pixel platform game using c, video. click to enlarge" data-src="assets/playground/pixel-poster.webp" data-w="1280" data-h="720" data-alt="Pixel platform game level with a teal mountain, a snowman and a polar bear" data-video="assets/playground/pixel.mp4"><img src="assets/playground/pixel-poster.webp" width="1280" height="720" alt="Pixel platform game level with a teal mountain, a snowman and a polar bear" loading="lazy" decoding="async"><video class="pg-v" src="assets/playground/pixel.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption class="pg-cap">pixel platform game using c</figcaption></figure><figure class="pg-it" style="--ar:1.5000"><button type="button" class="pg-media" aria-label="calligraphy room mid-size model, slideshow of 3 photos and a timelapse. click to enlarge" data-src="assets/playground/callig1.webp" data-w="1620" data-h="1080" data-alt="Mid-size model of a calligraphy room with paper screens and pink cushions" data-gal="1"><img src="assets/playground/callig1.webp" width="1620" height="1080" alt="Mid-size model of a calligraphy room with paper screens and pink cushions" loading="lazy" decoding="async"><img class="pg-sl" src="assets/playground/callig2.webp" width="1620" height="1080" alt="" loading="lazy" decoding="async"><img class="pg-sl" src="assets/playground/callig3.webp" width="1620" height="1080" alt="" loading="lazy" decoding="async"><video class="pg-tl" src="assets/playground/callig-tl.mp4" muted playsinline preload="metadata" aria-hidden="true"></video></button><figcaption class="pg-cap">calligraphy room mid-size model</figcaption></figure><figure class="pg-it" style="--ar:0.7729"><button type="button" class="pg-media" aria-label="blender slice of life comic. click to read" data-src="assets/playground/comic1.webp" data-w="1082" data-h="1400" data-alt="Cover page of the Blender comic &quot;Maia’s Cells&quot;" data-comic="1"><img src="assets/playground/comic1.webp" width="1082" height="1400" alt="Cover page of the Blender comic &quot;Maia’s Cells&quot;" loading="lazy" decoding="async"><span class="pg-badge" aria-hidden="true">click to read</span></button><figcaption class="pg-cap">blender slice of life comic</figcaption></figure></div><div class="pg-row"><figure class="pg-it" style="--ar:1.4579"><button type="button" class="pg-media" aria-label="intueri (figbuild 2026): intuition app, video. click to enlarge" data-src="assets/playground/intueri-poster.webp" data-w="1280" data-h="878" data-alt="&quot;You can now track your intuition with Intueri&quot; title over soft color blobs" data-video="assets/playground/intueri.mp4"><img src="assets/playground/intueri-poster.webp" width="1280" height="878" alt="&quot;You can now track your intuition with Intueri&quot; title over soft color blobs" loading="lazy" decoding="async"><video class="pg-v" src="assets/playground/intueri.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption class="pg-cap">intueri (figbuild 2026): intuition app</figcaption></figure><figure class="pg-it" style="--ar:0.8000"><button type="button" class="pg-media" aria-label="bits of good post. click to enlarge" data-src="assets/playground/bitsofgood.webp" data-w="1120" data-h="1400" data-alt="Bits of Good &quot;Spring 2026 applications now open&quot; poster with a smiling yellow block character"><img src="assets/playground/bitsofgood.webp" width="1120" height="1400" alt="Bits of Good &quot;Spring 2026 applications now open&quot; poster with a smiling yellow block character" loading="lazy" decoding="async"></button><figcaption class="pg-cap">bits of good post</figcaption></figure><figure class="pg-it" style="--ar:2.1667"><button type="button" class="pg-media" aria-label="alien dungeon crawler game, video. click to enlarge" data-src="assets/playground/alien-poster.webp" data-w="1040" data-h="480" data-alt="Top-down pixel dungeon with an alien hero and score counter" data-video="assets/playground/alien.mp4"><img src="assets/playground/alien-poster.webp" width="1040" height="480" alt="Top-down pixel dungeon with an alien hero and score counter" loading="lazy" decoding="async"><video class="pg-v" src="assets/playground/alien.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption class="pg-cap">alien dungeon crawler game</figcaption></figure></div><div class="pg-row"><figure class="pg-it" style="--ar:0.7500"><button type="button" class="pg-media" aria-label="hexlabs post. click to enlarge" data-src="assets/playground/hexlabs.webp" data-w="1050" data-h="1400" data-alt="HackGT 12 &quot;midnight at the museum&quot; mentor registration poster in a museum hallway"><img src="assets/playground/hexlabs.webp" width="1050" height="1400" alt="HackGT 12 &quot;midnight at the museum&quot; mentor registration poster in a museum hallway" loading="lazy" decoding="async"></button><figcaption class="pg-cap">hexlabs post</figcaption></figure><figure class="pg-it" style="--ar:1.4579"><button type="button" class="pg-media" aria-label="sudsy!: educational laundry app, video. click to enlarge" data-src="assets/playground/sudsy-poster.webp" data-w="1280" data-h="878" data-alt="&quot;Introducing... Sudsy!&quot; title on a light blue background" data-video="assets/playground/sudsy.mp4"><img src="assets/playground/sudsy-poster.webp" width="1280" height="878" alt="&quot;Introducing... Sudsy!&quot; title on a light blue background" loading="lazy" decoding="async"><video class="pg-v" src="assets/playground/sudsy.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption class="pg-cap">sudsy!: educational laundry app</figcaption></figure><figure class="pg-it" style="--ar:1.5102"><button type="button" class="pg-media" aria-label="industrial design sketch. click to enlarge" data-src="assets/playground/sketch-id.webp" data-w="1400" data-h="927" data-alt="Marker sketch of a hand pressing a blue device onto a blue pad"><img src="assets/playground/sketch-id.webp" width="1400" height="927" alt="Marker sketch of a hand pressing a blue device onto a blue pad" loading="lazy" decoding="async"></button><figcaption class="pg-cap">industrial design sketch</figcaption></figure></div><div class="pg-row"><figure class="pg-it" style="--ar:1.4060"><button type="button" class="pg-media" aria-label="rotten tomatoes website redesign, video. click to enlarge" data-src="assets/playground/rotten.webp" data-w="1600" data-h="1138" data-alt="Rotten Tomatoes redesign page for &quot;A Shaun the Sheep Movie: Farmageddon&quot;" data-video="assets/playground/rottenv.mp4"><img src="assets/playground/rotten.webp" width="1600" height="1138" alt="Rotten Tomatoes redesign page for &quot;A Shaun the Sheep Movie: Farmageddon&quot;" loading="lazy" decoding="async"><video class="pg-v" src="assets/playground/rottenv.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption class="pg-cap">rotten tomatoes website redesign</figcaption></figure><figure class="pg-it" style="--ar:0.5625"><button type="button" class="pg-media" aria-label="gt bridge using gemini, video. click to enlarge" data-src="assets/playground/bridge-poster.webp" data-w="720" data-h="1280" data-alt="Leafy projection on the underside of the Georgia Tech media bridge" data-video="assets/playground/bridge.mp4"><img src="assets/playground/bridge-poster.webp" width="720" height="1280" alt="Leafy projection on the underside of the Georgia Tech media bridge" loading="lazy" decoding="async"><video class="pg-v" src="assets/playground/bridge.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption class="pg-cap">gt bridge using gemini</figcaption></figure><figure class="pg-it" style="--ar:1.3333"><button type="button" class="pg-media" aria-label="georgia tech library shot on nikon coolpix. click to enlarge" data-src="assets/playground/gtlibrary.webp" data-w="1800" data-h="1350" data-alt="Georgia Tech library building against a blue sky"><img src="assets/playground/gtlibrary.webp" width="1800" height="1350" alt="Georgia Tech library building against a blue sky" loading="lazy" decoding="async"></button><figcaption class="pg-cap">georgia tech library shot on nikon coolpix</figcaption></figure></div><div class="pg-row"><figure class="pg-it" style="--ar:1.3333"><button type="button" class="pg-media" aria-label="miami shot on nikon coolpix. click to enlarge" data-src="assets/playground/miami.webp" data-w="1800" data-h="1350" data-alt="A shaded pond surrounded by tropical plants in Miami"><img src="assets/playground/miami.webp" width="1800" height="1350" alt="A shaded pond surrounded by tropical plants in Miami" loading="lazy" decoding="async"></button><figcaption class="pg-cap">miami shot on nikon coolpix</figcaption></figure><figure class="pg-it" style="--ar:1.5314"><button type="button" class="pg-media" aria-label="amtrak kids mode map. click to enlarge" data-src="assets/playground/amtrak.webp" data-w="2000" data-h="1306" data-alt="Amtrak kids mode map of the northeast with colorful routes and fun facts"><img src="assets/playground/amtrak.webp" width="2000" height="1306" alt="Amtrak kids mode map of the northeast with colorful routes and fun facts" loading="lazy" decoding="async"></button><figcaption class="pg-cap">amtrak kids mode map</figcaption></figure><figure class="pg-it" style="--ar:0.6521"><button type="button" class="pg-media" aria-label="trustfall market sketch. click to enlarge" data-src="assets/playground/sketch-wristband.webp" data-w="913" data-h="1400" data-alt="Annotated sketch of the trustfall market wristband projecting a marketplace screen"><img src="assets/playground/sketch-wristband.webp" width="913" height="1400" alt="Annotated sketch of the trustfall market wristband projecting a marketplace screen" loading="lazy" decoding="async"></button><figcaption class="pg-cap">trustfall market sketch</figcaption></figure></div></div>
+
+          <div class="pg-grid pg-m"><div class="pg-row"><figure class="pg-it" style="--ar:0.7500"><button type="button" class="pg-media" aria-label="wreckcon flyer. click to enlarge" data-src="assets/playground/wreckcon.webp" data-w="1050" data-h="1400" data-alt="WreckCon Pretty Derby flyer with a frog in a jockey outfit and race sign-up details"><img src="assets/playground/wreckcon.webp" width="1050" height="1400" alt="WreckCon Pretty Derby flyer with a frog in a jockey outfit and race sign-up details" loading="lazy" decoding="async"></button><figcaption class="pg-cap">wreckcon flyer</figcaption></figure><figure class="pg-it" style="--ar:0.7729"><button type="button" class="pg-media" aria-label="blender slice of life comic. click to read" data-src="assets/playground/comic1.webp" data-w="1082" data-h="1400" data-alt="Cover page of the Blender comic &quot;Maia’s Cells&quot;" data-comic="1"><img src="assets/playground/comic1.webp" width="1082" height="1400" alt="Cover page of the Blender comic &quot;Maia’s Cells&quot;" loading="lazy" decoding="async"><span class="pg-badge" aria-hidden="true">click to read</span></button><figcaption class="pg-cap">blender slice of life comic</figcaption></figure><figure class="pg-it" style="--ar:0.8000"><button type="button" class="pg-media" aria-label="bits of good post. click to enlarge" data-src="assets/playground/bitsofgood.webp" data-w="1120" data-h="1400" data-alt="Bits of Good &quot;Spring 2026 applications now open&quot; poster with a smiling yellow block character"><img src="assets/playground/bitsofgood.webp" width="1120" height="1400" alt="Bits of Good &quot;Spring 2026 applications now open&quot; poster with a smiling yellow block character" loading="lazy" decoding="async"></button><figcaption class="pg-cap">bits of good post</figcaption></figure></div><div class="pg-row"><figure class="pg-it" style="--ar:1.7439"><button type="button" class="pg-media" aria-label="trustfall market: ar fantasy world, video. click to enlarge" data-src="assets/playground/trustfall-poster.webp" data-w="1280" data-h="734" data-alt="Trustfall market AR marketplace screen floating over a hand" data-video="assets/playground/trustfall.mp4"><img src="assets/playground/trustfall-poster.webp" width="1280" height="734" alt="Trustfall market AR marketplace screen floating over a hand" loading="lazy" decoding="async"><video class="pg-v" src="assets/playground/trustfall.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption class="pg-cap">trustfall market: ar fantasy world</figcaption></figure><figure class="pg-it" style="--ar:1.7778"><button type="button" class="pg-media" aria-label="pixel platform game using c, video. click to enlarge" data-src="assets/playground/pixel-poster.webp" data-w="1280" data-h="720" data-alt="Pixel platform game level with a teal mountain, a snowman and a polar bear" data-video="assets/playground/pixel.mp4"><img src="assets/playground/pixel-poster.webp" width="1280" height="720" alt="Pixel platform game level with a teal mountain, a snowman and a polar bear" loading="lazy" decoding="async"><video class="pg-v" src="assets/playground/pixel.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption class="pg-cap">pixel platform game using c</figcaption></figure></div><div class="pg-row"><figure class="pg-it" style="--ar:1.4579"><button type="button" class="pg-media" aria-label="intueri (figbuild 2026): intuition app, video. click to enlarge" data-src="assets/playground/intueri-poster.webp" data-w="1280" data-h="878" data-alt="&quot;You can now track your intuition with Intueri&quot; title over soft color blobs" data-video="assets/playground/intueri.mp4"><img src="assets/playground/intueri-poster.webp" width="1280" height="878" alt="&quot;You can now track your intuition with Intueri&quot; title over soft color blobs" loading="lazy" decoding="async"><video class="pg-v" src="assets/playground/intueri.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption class="pg-cap">intueri (figbuild 2026): intuition app</figcaption></figure><figure class="pg-it" style="--ar:1.9355"><button type="button" class="pg-media" aria-label="animal crossing inspired in maya. click to enlarge" data-src="assets/playground/animalcrossing.webp" data-w="1800" data-h="930" data-alt="Animal Crossing style 3D scene modeled in Maya: a red-roofed house, a tree and a character"><img src="assets/playground/animalcrossing.webp" width="1800" height="930" alt="Animal Crossing style 3D scene modeled in Maya: a red-roofed house, a tree and a character" loading="lazy" decoding="async"></button><figcaption class="pg-cap">animal crossing inspired in maya</figcaption></figure></div><div class="pg-row"><figure class="pg-it" style="--ar:1.5000"><button type="button" class="pg-media" aria-label="calligraphy room mid-size model, slideshow of 3 photos and a timelapse. click to enlarge" data-src="assets/playground/callig1.webp" data-w="1620" data-h="1080" data-alt="Mid-size model of a calligraphy room with paper screens and pink cushions" data-gal="1"><img src="assets/playground/callig1.webp" width="1620" height="1080" alt="Mid-size model of a calligraphy room with paper screens and pink cushions" loading="lazy" decoding="async"><img class="pg-sl" src="assets/playground/callig2.webp" width="1620" height="1080" alt="" loading="lazy" decoding="async"><img class="pg-sl" src="assets/playground/callig3.webp" width="1620" height="1080" alt="" loading="lazy" decoding="async"><video class="pg-tl" src="assets/playground/callig-tl.mp4" muted playsinline preload="metadata" aria-hidden="true"></video></button><figcaption class="pg-cap">calligraphy room mid-size model</figcaption></figure><figure class="pg-it" style="--ar:1.4579"><button type="button" class="pg-media" aria-label="sudsy!: educational laundry app, video. click to enlarge" data-src="assets/playground/sudsy-poster.webp" data-w="1280" data-h="878" data-alt="&quot;Introducing... Sudsy!&quot; title on a light blue background" data-video="assets/playground/sudsy.mp4"><img src="assets/playground/sudsy-poster.webp" width="1280" height="878" alt="&quot;Introducing... Sudsy!&quot; title on a light blue background" loading="lazy" decoding="async"><video class="pg-v" src="assets/playground/sudsy.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption class="pg-cap">sudsy!: educational laundry app</figcaption></figure></div><div class="pg-row"><figure class="pg-it" style="--ar:2.1667"><button type="button" class="pg-media" aria-label="alien dungeon crawler game, video. click to enlarge" data-src="assets/playground/alien-poster.webp" data-w="1040" data-h="480" data-alt="Top-down pixel dungeon with an alien hero and score counter" data-video="assets/playground/alien.mp4"><img src="assets/playground/alien-poster.webp" width="1040" height="480" alt="Top-down pixel dungeon with an alien hero and score counter" loading="lazy" decoding="async"><video class="pg-v" src="assets/playground/alien.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption class="pg-cap">alien dungeon crawler game</figcaption></figure><figure class="pg-it" style="--ar:1.5102"><button type="button" class="pg-media" aria-label="industrial design sketch. click to enlarge" data-src="assets/playground/sketch-id.webp" data-w="1400" data-h="927" data-alt="Marker sketch of a hand pressing a blue device onto a blue pad"><img src="assets/playground/sketch-id.webp" width="1400" height="927" alt="Marker sketch of a hand pressing a blue device onto a blue pad" loading="lazy" decoding="async"></button><figcaption class="pg-cap">industrial design sketch</figcaption></figure></div><div class="pg-row"><figure class="pg-it" style="--ar:1.4060"><button type="button" class="pg-media" aria-label="rotten tomatoes website redesign, video. click to enlarge" data-src="assets/playground/rotten.webp" data-w="1600" data-h="1138" data-alt="Rotten Tomatoes redesign page for &quot;A Shaun the Sheep Movie: Farmageddon&quot;" data-video="assets/playground/rottenv.mp4"><img src="assets/playground/rotten.webp" width="1600" height="1138" alt="Rotten Tomatoes redesign page for &quot;A Shaun the Sheep Movie: Farmageddon&quot;" loading="lazy" decoding="async"><video class="pg-v" src="assets/playground/rottenv.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption class="pg-cap">rotten tomatoes website redesign</figcaption></figure><figure class="pg-it" style="--ar:1.3333"><button type="button" class="pg-media" aria-label="georgia tech library shot on nikon coolpix. click to enlarge" data-src="assets/playground/gtlibrary.webp" data-w="1800" data-h="1350" data-alt="Georgia Tech library building against a blue sky"><img src="assets/playground/gtlibrary.webp" width="1800" height="1350" alt="Georgia Tech library building against a blue sky" loading="lazy" decoding="async"></button><figcaption class="pg-cap">georgia tech library shot on nikon coolpix</figcaption></figure></div><div class="pg-row"><figure class="pg-it" style="--ar:0.7500"><button type="button" class="pg-media" aria-label="hexlabs post. click to enlarge" data-src="assets/playground/hexlabs.webp" data-w="1050" data-h="1400" data-alt="HackGT 12 &quot;midnight at the museum&quot; mentor registration poster in a museum hallway"><img src="assets/playground/hexlabs.webp" width="1050" height="1400" alt="HackGT 12 &quot;midnight at the museum&quot; mentor registration poster in a museum hallway" loading="lazy" decoding="async"></button><figcaption class="pg-cap">hexlabs post</figcaption></figure><figure class="pg-it" style="--ar:0.5625"><button type="button" class="pg-media" aria-label="gt bridge using gemini, video. click to enlarge" data-src="assets/playground/bridge-poster.webp" data-w="720" data-h="1280" data-alt="Leafy projection on the underside of the Georgia Tech media bridge" data-video="assets/playground/bridge.mp4"><img src="assets/playground/bridge-poster.webp" width="720" height="1280" alt="Leafy projection on the underside of the Georgia Tech media bridge" loading="lazy" decoding="async"><video class="pg-v" src="assets/playground/bridge.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption class="pg-cap">gt bridge using gemini</figcaption></figure><figure class="pg-it" style="--ar:0.6521"><button type="button" class="pg-media" aria-label="trustfall market sketch. click to enlarge" data-src="assets/playground/sketch-wristband.webp" data-w="913" data-h="1400" data-alt="Annotated sketch of the trustfall market wristband projecting a marketplace screen"><img src="assets/playground/sketch-wristband.webp" width="913" height="1400" alt="Annotated sketch of the trustfall market wristband projecting a marketplace screen" loading="lazy" decoding="async"></button><figcaption class="pg-cap">trustfall market sketch</figcaption></figure></div><div class="pg-row"><figure class="pg-it" style="--ar:1.5314"><button type="button" class="pg-media" aria-label="amtrak kids mode map. click to enlarge" data-src="assets/playground/amtrak.webp" data-w="2000" data-h="1306" data-alt="Amtrak kids mode map of the northeast with colorful routes and fun facts"><img src="assets/playground/amtrak.webp" width="2000" height="1306" alt="Amtrak kids mode map of the northeast with colorful routes and fun facts" loading="lazy" decoding="async"></button><figcaption class="pg-cap">amtrak kids mode map</figcaption></figure><figure class="pg-it" style="--ar:1.3333"><button type="button" class="pg-media" aria-label="miami shot on nikon coolpix. click to enlarge" data-src="assets/playground/miami.webp" data-w="1800" data-h="1350" data-alt="A shaded pond surrounded by tropical plants in Miami"><img src="assets/playground/miami.webp" width="1800" height="1350" alt="A shaded pond surrounded by tropical plants in Miami" loading="lazy" decoding="async"></button><figcaption class="pg-cap">miami shot on nikon coolpix</figcaption></figure></div></div>
+
         </main>
       </div>
 
-      <!-- the panda types away in the bottom right corner (two frames, one second each) -->
-      <div class="pg-panda" role="img" aria-label="doodle of natalie as a panda typing on a laptop, labeled me rn">
-        <img class="pg-f1" src="assets/playground/panda1.webp" alt="" width="971" height="570" />
-        <img class="pg-f2" src="assets/playground/panda2.webp" alt="" width="971" height="570" />
-      </div>
+      <!-- ===================== FOOTER ===================== -->
+      <footer class="footer">
+        <img class="face" src="assets/playground/footer-face.webp" alt="" width="542" height="572" />
+
+        <div class="footer-row">
+          <p class="copyright">nataliekuo@2026</p>
+
+          <img class="face-m" src="assets/playground/footer-face.webp" alt="" width="542" height="572" />
+
+          <ul class="links">
+          <li>
+            <a href="https://www.linkedin.com/in/nataliekuo1/" target="_blank" rel="noreferrer">
+              <span class="underline">linkedin</span>
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:nataliejkuo3@gmail.com"><span class="underline">email</span></a>
+          </li>
+          <li>
+            <a href="https://drive.google.com/file/d/1kVPXVjoEoYSTWpfhvYxPppUNpqDpOSHZ/view?usp=sharing" target="_blank" rel="noreferrer">
+              <span class="underline">resume</span>
+              <img class="arrow" src="assets/playground/arrow-blue.svg" alt="" width="16" height="16" />
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+          </ul>
+        </div>
+      </footer>
     </div>
+
+    <div class="pg-lb" role="dialog" aria-modal="true" aria-label="Enlarged media" hidden><button type="button" class="pg-x" aria-label="Close">×</button><div class="pg-stage"></div><div class="pg-cn" hidden><button type="button" class="pg-prev" aria-label="Previous page">←</button><span class="pg-pn" aria-live="polite"></span><button type="button" class="pg-next" aria-label="Next page">→</button></div></div>
 
     <script>
       /* =========================================================
@@ -964,6 +1129,362 @@
 
 
       /* =========================================================
+         PLAYGROUND: videos play while on screen, calligraphy slideshow,
+         click any piece to enlarge, comic opens as a book
+         ========================================================= */
+      (function (d) {
+          const w = d.defaultView;
+          if (!d.querySelector(".pg-grid")) return;
+          const COMIC = [
+            "assets/playground/comic1.webp",
+            "assets/playground/comic2.webp",
+            "assets/playground/comic3.webp",
+            "assets/playground/comic4.webp",
+            "assets/playground/comic5.webp",
+          ];
+          const SLIDES = [
+            "assets/playground/callig1.webp",
+            "assets/playground/callig2.webp",
+            "assets/playground/callig3.webp",
+          ];
+          const SALT = [
+            "Calligraphy room model from the front: paper screen walls painted with misty mountains, tatami floor, a white curved table and pink cushions",
+            "Close-up of the calligraphy room model at table height, with the lattice wall and pink felt cushions",
+            "Calligraphy room model from an angle, with stepping stones in front",
+          ];
+          const reduce = w.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          const hover = w.matchMedia("(hover: hover) and (pointer: fine)").matches;
+          const play = (b, on) => {
+            const v = b.querySelector("video");
+            if (!v) return;
+            if (on) {
+              if (reduce) return;
+              if (!v.getAttribute("src") && v.dataset.s) v.src = v.dataset.s;
+              const p = v.play();
+              if (p) p.catch(() => {});
+              b.classList.add("pg-on");
+            } else {
+              v.pause();
+              b.classList.remove("pg-on");
+            }
+          };
+          const btns = [...d.querySelectorAll(".pg-media")];
+          const lb = d.querySelector(".pg-lb");
+          if (!lb) return;
+          const vis = new Set();
+          let gal = d.querySelector(".pg-media[data-gal]");
+          let gi = 0,
+            gt = null,
+            grunning = 0;
+          let gv = gal && gal.querySelector("video.pg-tl");
+          const N = SLIDES.length;
+          const gshow = (i) => {
+            gi = i;
+            gal
+              .querySelectorAll("img.pg-sl")
+              .forEach((im, j) =>
+                im.classList.toggle(
+                  "pg-show",
+                  j + 1 === i || (i === N && j + 1 === N - 1),
+                ),
+              );
+            if (gv) {
+              if (i === N) {
+                gv.currentTime = 0;
+                gv.classList.add("pg-show");
+                const q = gv.play();
+                if (q) q.catch(() => {});
+              } else {
+                gv.classList.remove("pg-show");
+                gv.pause();
+              }
+            }
+          };
+          const gnext = () => {
+            clearTimeout(gt);
+            if (!grunning) return;
+            const n = gi >= N - 1 ? (gv && gi === N - 1 ? N : 0) : gi + 1;
+            gshow(n === N + 1 ? 0 : n);
+            if (gi < N) gt = setTimeout(gnext, 2000);
+          };
+          d.querySelectorAll("video.pg-tl").forEach((v) =>
+            v.addEventListener("ended", () => {
+              if (grunning && v === gv) {
+                gshow(0);
+                gt = setTimeout(gnext, 2000);
+              }
+            }),
+          );
+          const grun = (on) => {
+            clearTimeout(gt);
+            grunning = on && !reduce ? 1 : 0;
+            if (!grunning) {
+              if (gv) gv.pause();
+              return;
+            }
+            if (gi === N && gv) {
+              const q = gv.play();
+              if (q) q.catch(() => {});
+            } else gt = setTimeout(gnext, 2000);
+          };
+          if ("IntersectionObserver" in w) {
+            const io = new w.IntersectionObserver(
+              (es) =>
+                es.forEach((e) => {
+                  if (e.isIntersecting) vis.add(e.target);
+                  else vis.delete(e.target);
+                  if (e.target.dataset.gal) {
+                    if (e.isIntersecting && e.target !== gal) {
+                      grun(0);
+                      gal = e.target;
+                      gv = gal.querySelector("video.pg-tl");
+                      gshow(0);
+                    }
+                    if (e.target === gal) grun(e.isIntersecting && lb.hidden);
+                  }
+                  else play(e.target, e.isIntersecting);
+                }),
+              { threshold: [0, 0.25], rootMargin: "0px 0px 100px 0px" },
+            );
+            btns.forEach((b) => {
+              if (b.querySelector("video") || b.dataset.gal) io.observe(b);
+            });
+          } else {
+            btns.forEach((b) => play(b, 1));
+            grun(1);
+          }
+          const st = lb.querySelector(".pg-stage"),
+            cn = lb.querySelector(".pg-cn"),
+            pn = lb.querySelector(".pg-pn");
+          let page = 0,
+            busy = 0,
+            opener = null,
+            pages = COMIC,
+            kind = "comic";
+          const wide = () => w.innerWidth > 700;
+          const spreads = () => {
+            const n = COMIC.length,
+              o = [[-1, 0]];
+            for (let i = 1; i < n; i += 2) o.push([i, i + 1 < n ? i + 1 : -1]);
+            return o;
+          };
+          const RAT = "1082 / 1400";
+          const pw = () =>
+            wide()
+              ? "min(calc((min(88vw,1200px) - 2px) / 2), calc(82vh * 1082 / 1400))"
+              : "min(88vw, calc(82vh * 1082 / 1400))";
+          const face = (k, cls) => {
+            const e = d.createElement(k >= 0 ? "img" : "div");
+            e.className = cls || "";
+            if (k >= 0) {
+              e.src = COMIC[k];
+              e.alt = "Comic page " + (k + 1) + " of " + COMIC.length;
+            }
+            return e;
+          };
+          const slot = (k) => {
+            const sl = d.createElement("div");
+            sl.className = "pg-slot";
+            sl.style.width = pw();
+            sl.style.aspectRatio = RAT;
+            if (k >= 0) sl.appendChild(face(k));
+            return sl;
+          };
+          const book = (ks) => {
+            const b = d.createElement("div");
+            b.className = "pg-page pg-book";
+            ks.forEach((k) => b.appendChild(slot(k)));
+            st.innerHTML = "";
+            st.appendChild(b);
+            return b;
+          };
+          const leafOn = (sl, front, back, origin) => {
+            const lf = d.createElement("div");
+            lf.className = "pg-leaf";
+            lf.style.transformOrigin = origin;
+            lf.appendChild(face(front, "pg-f"));
+            const bk = face(back, "pg-b");
+            lf.appendChild(bk);
+            sl.appendChild(lf);
+            return lf;
+          };
+          const show = () => {
+            if (kind === "comic") {
+              if (wide()) {
+                const sp = spreads()[page];
+                const bk = book(sp);
+                if (sp[0] < 0) bk.classList.add("pg-cover"); // cover alone: centered on screen
+                const ks = sp.filter((k) => k >= 0);
+                pn.textContent =
+                  (ks.length > 1
+                    ? "pages " + (ks[0] + 1) + "\u2013" + (ks[1] + 1)
+                    : "page " + (ks[0] + 1)) +
+                  " / " +
+                  COMIC.length;
+              } else {
+                book([page]);
+                pn.textContent = page + 1 + " / " + COMIC.length;
+              }
+              return st.firstChild;
+            }
+            st.innerHTML = "";
+            const i = d.createElement("img");
+            i.className = "pg-page";
+            i.src = pages[page];
+            i.alt = SALT[page];
+            st.appendChild(i);
+            pn.textContent = page + 1 + " / " + pages.length;
+            return i;
+          };
+          const count = () =>
+            kind === "comic" && wide() ? spreads().length : pages.length;
+          const bookFlip = (dir, done) => {
+            let lf, from, to;
+            if (wide()) {
+              const sp = spreads(),
+                cur = sp[page],
+                nx = sp[page + dir];
+              if (dir > 0) {
+                const b = book([cur[0], nx[1]]);
+                lf = leafOn(b.children[1], cur[1], nx[0], "left center");
+                from = 0;
+                to = -180;
+                // leaving the centered cover: the book slides over while the page turns
+                if (cur[0] < 0) {
+                  b.classList.add("pg-cover");
+                  void b.offsetWidth;
+                  b.classList.add("pg-slide");
+                  b.classList.remove("pg-cover");
+                }
+              } else {
+                const b = book([nx[0], cur[1]]);
+                lf = leafOn(b.children[0], cur[0], nx[1], "right center");
+                from = 0;
+                to = 180;
+                // back to the cover: slide the book back to the center
+                if (nx[0] < 0) {
+                  void b.offsetWidth;
+                  b.classList.add("pg-slide", "pg-cover");
+                }
+              }
+            } else {
+              if (dir > 0) {
+                const b = book([page + 1]);
+                lf = leafOn(b.children[0], page, -1, "left center");
+                from = 0;
+                to = -180;
+              } else {
+                const b = book([page]);
+                lf = leafOn(b.children[0], page - 1, -1, "left center");
+                from = -180;
+                to = 0;
+              }
+            }
+            const a = lf.animate(
+              [
+                { transform: "rotateY(" + from + "deg)" },
+                { transform: "rotateY(" + to + "deg)" },
+              ],
+              {
+                duration: 700,
+                easing: "ease-out",
+                fill: "forwards",
+              },
+            );
+            a.onfinish = done;
+            a.oncancel = done;
+          };
+          const flip = (dir) => {
+            if (busy) return;
+            const np = page + dir;
+            if (np < 0 || np >= count()) return;
+            if (reduce || kind !== "comic" || !st.animate) {
+              page = np;
+              show();
+              return;
+            }
+            busy = 1;
+            bookFlip(dir, () => {
+              page = np;
+              show();
+              busy = 0;
+            });
+          };
+          const open = (b) => {
+            opener = b;
+            st.innerHTML = "";
+            cn.hidden = true;
+            if (b.dataset.comic) {
+              pages = COMIC;
+              kind = "comic";
+              page = 0;
+              show();
+              cn.hidden = false;
+            } else if (b.dataset.gal) {
+              pages = SLIDES;
+              kind = "gal";
+              page = Math.min(gi, N - 1);
+              show();
+              cn.hidden = false;
+              grun(0);
+            } else if (b.dataset.video) {
+              const v = d.createElement("video");
+              v.src = b.dataset.video;
+              v.muted = true;
+              v.loop = true;
+              v.playsInline = true;
+              v.autoplay = !reduce;
+              v.controls = true;
+              v.setAttribute("aria-label", b.dataset.alt);
+              st.appendChild(v);
+            } else {
+              const i = d.createElement("img");
+              i.src = b.dataset.src;
+              i.alt = b.dataset.alt;
+              st.appendChild(i);
+            }
+            btns.forEach((x) => play(x, 0));
+            lb.hidden = false;
+            lb.querySelector(".pg-x").focus();
+          };
+          const close = () => {
+            lb.hidden = true;
+            st.innerHTML = "";
+            vis.forEach((x) => {
+              if (x === gal) grun(1);
+              else play(x, 1);
+            });
+            if (opener) opener.focus();
+          };
+          btns.forEach((b) => b.addEventListener("click", () => open(b)));
+          lb.querySelector(".pg-x").addEventListener("click", close);
+          lb.querySelector(".pg-prev").addEventListener("click", (e) => {
+            e.stopPropagation();
+            flip(-1);
+          });
+          lb.querySelector(".pg-next").addEventListener("click", (e) => {
+            e.stopPropagation();
+            flip(1);
+          });
+          lb.addEventListener("click", (e) => {
+            if (e.target === lb) close();
+            else if (
+              !cn.hidden &&
+              e.target.classList &&
+              (e.target.classList.contains("pg-page") ||
+                (e.target.closest && e.target.closest(".pg-book")))
+            )
+              flip(page >= count() - 1 ? -(count() - 1) : 1);
+          });
+          d.addEventListener("keydown", (e) => {
+            if (lb.hidden) return;
+            if (e.key === "Escape") close();
+            else if (!cn.hidden && e.key === "ArrowRight") flip(1);
+            else if (!cn.hidden && e.key === "ArrowLeft") flip(-1);
+          });
+        })(document);
+
+      /* =========================================================
          SPARKLES: star trail behind the cursor + 6-star burst on click,
          everywhere on the page, the intro and footer included
          (mouse/trackpad only, off for reduced motion)
@@ -971,7 +1492,7 @@
       (function () {
         if (reduceMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
         var layer = document.getElementById("sparkles");
-        var STAR = "assets/icons/star-selected.svg";
+        var STAR = "assets/playground/star-white.svg";
         var lastTime = 0;
         var lastX = null;
         var lastY = null;
@@ -990,9 +1511,9 @@
           }, life);
         }
 
-        // white stars over the blue footer
+        // the stars are white everywhere on the blue page
         function tone(e) {
-          return e.target.closest && e.target.closest(".footer") ? " light" : "";
+          return "";
         }
 
         document.addEventListener("mousemove", function (e) {
