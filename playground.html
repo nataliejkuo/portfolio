@@ -728,6 +728,38 @@
         }
       }
 
+      /* playground footer: light blue band, blue text, inverted face */
+      .playground .footer {
+        background: #a7c2ff;
+        color: var(--color-primary);
+      }
+
+      .playground .footer :focus-visible {
+        outline-color: var(--color-footer-focus);
+      }
+
+      @media (max-width: 860px) {
+        .playground .footer {
+          height: calc(19.2vw + 40px);
+        }
+
+        /* 40px strip at the bottom: over the face, under the text */
+        .playground .footer::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          height: 40px;
+          background: #a7c2ff;
+        }
+
+        .playground .footer-row {
+          z-index: 1;
+          bottom: 14px;
+        }
+      }
+
       /* =========================================================
          PLAYGROUND PAGE: blue page, white avatar / nav / text
          ========================================================= */
@@ -987,7 +1019,7 @@
 
       <!-- ===================== FOOTER ===================== -->
       <footer class="footer">
-        <img class="face" src="assets/icons/footer-face.svg" alt="" width="542" height="572" />
+        <img class="face" src="assets/playground/footer-face.webp" alt="" width="542" height="572" />
 
         <div class="footer-row">
           <p class="copyright">nataliekuo@2026</p>
@@ -1005,7 +1037,7 @@
           <li>
             <a href="https://drive.google.com/file/d/1kVPXVjoEoYSTWpfhvYxPppUNpqDpOSHZ/view?usp=sharing" target="_blank" rel="noreferrer">
               <span class="underline">resume</span>
-              <img class="arrow" src="assets/icons/arrow-up-right.svg" alt="" width="16" height="16" />
+              <img class="arrow" src="assets/playground/arrow-blue.svg" alt="" width="16" height="16" />
               <span class="visually-hidden"> (opens in a new tab)</span>
             </a>
           </li>
