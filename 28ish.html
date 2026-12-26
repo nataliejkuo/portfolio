@@ -1543,7 +1543,7 @@
       .next-link:hover .next-card img.ne-c { transform: none; }
       .next-card .ne-v { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; opacity: 0; transition: opacity 0.7s ease-out; }
       .cs-main .next-card.ne-p img.ne-c { transform: scale(.4896); }
-      .next-card.ne-p .ne-v { opacity: 1; transition: opacity 0.7s ease-out .28s; }
+      .next-card.ne-p .ne-v { opacity: 1; transition: opacity 0.2s ease-out .6s; } /* quick crossfade as the phone settles; video starts then */
       .next-card .ne-t { position: absolute; top: 50%; width: 26%; font-family: Coolvetica, "Helvetica Neue", Arial, sans-serif; font-size: 5cqw; line-height: 1.05; color: #FAFBFF; text-align: center; opacity: 0; transform: translateY(-30%); transition: opacity 0.7s ease-out, transform 0.7s ease-out; pointer-events: none; }
       .next-card .ne-l { left: 3%; } .next-card .ne-r { right: 3%; }
       .next-card.ne-e1 .ne-e1-t, .next-card.ne-e2 .ne-e2-t, .next-card.ne-e3 .ne-e3-t, .next-card.ne-e4 .ne-e4-t, .next-card.ne-e5 .ne-e5-t { opacity: 1; transform: translateY(-50%); }
@@ -2502,10 +2502,10 @@
         var v = card.querySelector(".ne-v"); if (!v) return;
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         var cues = [[0.3, 4.2, "ne-e1"], [4.2, 11.7, "ne-e2"], [11.7, 16.45, "ne-e3"], [16.45, 22.7, "ne-e4"], [22.7, 99, "ne-e5"]];
-        var on = false, raf = 0, link = card.closest("a") || card;
+        var on = false, raf = 0, vt = 0, link = card.closest("a") || card;
         function tick() { if (!on) return; var t = v.currentTime; cues.forEach(function (c) { card.classList.toggle(c[2], t >= c[0] && t < c[1]); }); raf = requestAnimationFrame(tick); }
-        function play() { if (on) return; on = true; card.classList.add("ne-p"); try { v.currentTime = 0; } catch (e) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); raf = requestAnimationFrame(tick); }
-        function stop() { on = false; cancelAnimationFrame(raf); v.pause(); try { v.currentTime = 0; } catch (e) {} card.classList.remove("ne-p", "ne-e1", "ne-e2", "ne-e3", "ne-e4", "ne-e5"); }
+        function play() { if (on) return; on = true; card.classList.add("ne-p"); try { v.currentTime = 0; } catch (e) {} clearTimeout(vt); vt = setTimeout(function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); }, 600); raf = requestAnimationFrame(tick); }
+        function stop() { on = false; cancelAnimationFrame(raf); clearTimeout(vt); v.pause(); try { v.currentTime = 0; } catch (e) {} card.classList.remove("ne-p", "ne-e1", "ne-e2", "ne-e3", "ne-e4", "ne-e5"); }
         if (!window.matchMedia("(hover: hover)").matches && window.IntersectionObserver) {
           new IntersectionObserver(function (es) { es.forEach(function (e) { (e.isIntersecting ? play : stop)(); }); }, { threshold: 0.5 }).observe(card);
         } else {
