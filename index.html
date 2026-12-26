@@ -600,14 +600,15 @@
          zooms out (frame 2) and the color video loops until you move away. */
       .t-box {
         position: absolute;
-        left: 15.79%;
-        top: 26.18%;
-        width: 103.36%;
+        /* no zoom on hover: rests at the zoomed-out framing (was left 15.79%, top 26.18%, width 103.36%) */
+        left: 18.15%;
+        top: 3.27%;
+        width: 65.59%;
         aspect-ratio: 569.5 / 405;
         border-radius: 2.29% / 3.22%;
         overflow: hidden;
         background: var(--color-white);
-        transition: left 0.7s ease-out, top 0.7s ease-out, width 0.7s ease-out;
+        transition: left 0.5s ease-out, top 0.5s ease-out, width 0.5s ease-out;
       }
 
       .project-image.tcc .t-box img,
@@ -629,8 +630,8 @@
         /* starts sized and placed so its window sits exactly on the blue cover box,
            then zooms out with the box while fading to color (like gauge) */
         transform-origin: 0 0;
-        transform: translate(-12.81%, 21.03%) scale(1.5759);
-        transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        transform: none; /* with the old opening zoom: translate(-12.81%, 21.03%) scale(1.5759) */
+        transition: opacity 0.5s ease-out, transform 0.5s ease-out;
       }
 
       .tcc.is-playing .t-box {
@@ -691,7 +692,7 @@
         height: auto;
         max-width: none;
         transform-origin: 50% -2.642%;
-        transition: transform 0.7s ease-out;
+        transition: transform 0.5s ease-out;
       }
 
       .project-image.app28 .e-video {
@@ -705,7 +706,7 @@
            shrinks with the cover while fading to color (like gauge) */
         transform-origin: 50% -5.553%;
         transform: scale(2.0425);
-        transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        transition: opacity 0.5s ease-out, transform 0.5s ease-out;
       }
 
       .app28.is-playing .e-cover {
@@ -729,7 +730,7 @@
         text-align: center;
         opacity: 0;
         transform: translateY(-30%);
-        transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        transition: opacity 0.5s ease-out, transform 0.5s ease-out;
       }
 
       .e-left {
@@ -764,7 +765,7 @@
         top: 7.27%;
         width: 49%;
         aspect-ratio: 556 / 1084;
-        transition: left 0.7s ease-out, top 0.7s ease-out, width 0.7s ease-out;
+        transition: left 0.5s ease-out, top 0.5s ease-out, width 0.5s ease-out;
       }
 
       .project-image.gauge .g-box img,
@@ -783,7 +784,7 @@
         opacity: 0;
         /* clip the video to the phone's outline so no blue box shows around it */
         clip-path: inset(1.23% 3.35% 1.47% 2.87% round 14.4% / 7.4%);
-        transition: opacity 0.7s ease-out;
+        transition: opacity 0.5s ease-out;
       }
 
       .gauge.is-playing .g-box {
@@ -804,7 +805,7 @@
         color: var(--color-white);
         text-align: center;
         white-space: nowrap;
-        transition: left 0.7s ease-out, top 0.7s ease-out, opacity 0.7s ease-out;
+        transition: left 0.5s ease-out, top 0.5s ease-out, opacity 0.5s ease-out;
       }
 
       .g-swipe {
