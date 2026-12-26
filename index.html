@@ -600,10 +600,9 @@
          zooms out (frame 2) and the color video loops until you move away. */
       .t-box {
         position: absolute;
-        /* no zoom on hover: rests at the zoomed-out framing (was left 15.79%, top 26.18%, width 103.36%) */
-        left: 18.15%;
-        top: 3.27%;
-        width: 65.59%;
+        left: 15.79%;
+        top: 26.18%;
+        width: 103.36%;
         aspect-ratio: 569.5 / 405;
         border-radius: 2.29% / 3.22%;
         overflow: hidden;
@@ -630,7 +629,7 @@
         /* starts sized and placed so its window sits exactly on the blue cover box,
            then zooms out with the box while fading to color (like gauge) */
         transform-origin: 0 0;
-        transform: none; /* with the old opening zoom: translate(-12.81%, 21.03%) scale(1.5759) */
+        transform: translate(-12.81%, 21.03%) scale(1.5759);
         transition: opacity 0.5s ease-out, transform 0.5s ease-out;
       }
 
