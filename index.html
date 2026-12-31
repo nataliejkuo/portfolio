@@ -1951,8 +1951,8 @@
             for (var pk in bodies || {}) bodies[pk].pk = bodies[pk].inv = undefined;
           }
           // phones: natalie spans the screen. Elsewhere 1300 keeps all four pieces side by side, and
-          // 660 lets short, wide screens (big desktops) grow until the stack nearly fills the height
-          S = ph ? W / 1130 : Math.min(W / 1300, H / 660);
+          // 736 (halfway in size between the old 832 and 660) lets short, wide screens grow a little
+          S = ph ? W / 1130 : Math.min(W / 1300, H / 736);
           Wd = W / S;
           floor = H / S;
           for (var k in els) {
