@@ -1886,6 +1886,26 @@
           }
           return [lo, hi];
         }
+        // ---- phones: bigger pieces in their own stack (natalie along the bottom, kuo on it at the left,
+        //      icon at the right, bubble leaning on kuo against the icon's head) ----
+        var PHONE_SIZE = { natalie: 1, kuo: 1, icon: 1.75, speech: 1.9 }; // relative to natalie
+        var phone = false;
+        var BASE = {};
+        for (var bk in PTS) BASE[bk] = { p: PTS[bk], w: DIM[bk].w, h: DIM[bk].h, W: MASK[bk].W, H: MASK[bk].H };
+        function setPhone(on) {
+          phone = on;
+          for (var k in BASE) {
+            var f = on ? PHONE_SIZE[k] : 1,
+              b = BASE[k];
+            PTS[k] = f === 1 ? b.p : b.p.map(function (v) { return v * f; });
+            DIM[k] = { w: b.w * f, h: b.h * f };
+            MASK[k].W = b.W * f;
+            MASK[k].H = b.H * f;
+            MASK[k].c = 6 * f; // mask cell size
+          }
+        }
+        setPhone(false);
+
         function maskOf(k) {
           var mm = MASK[k];
           if (!mm.bits) {
@@ -1925,7 +1945,14 @@
         function layout() {
           var W = sec.clientWidth,
             H = sec.clientHeight;
-          S = Math.min(W / 1300, H / 832); // 1300 keeps all four pieces side by side on phones
+          var ph = W <= 600 && H > W; // phone held upright
+          if (ph !== phone) {
+            setPhone(ph);
+            for (var pk in bodies || {}) bodies[pk].pk = bodies[pk].inv = undefined;
+          }
+          // phones: natalie spans the screen. Elsewhere 1300 keeps all four pieces side by side, and
+          // 660 lets short, wide screens (big desktops) grow until the stack nearly fills the height
+          S = ph ? W / 1130 : Math.min(W / 1300, H / 660);
           Wd = W / S;
           floor = H / S;
           for (var k in els) {
@@ -1956,7 +1983,7 @@
           var lx = dx * c - dy * n + m.W / 2,
             ly = dx * n + dy * c + m.H / 2;
           if (lx < 0 || ly < 0 || lx >= m.W || ly >= m.H) return false;
-          var i = ((ly / 6) | 0) * m.cw + ((lx / 6) | 0);
+          var i = ((ly / m.c) | 0) * m.cw + ((lx / m.c) | 0);
           return (m.bits[i >> 3] >> (i & 7)) & 1;
         }
         function pts(o) {
@@ -2047,6 +2074,7 @@
 
         // ---------- plan the drop for this screen ----------
         function build() {
+          if (phone) return buildPhone();
           var K = KEYS,
             cx = Wd / 2;
           fin = {};
@@ -2107,6 +2135,49 @@
 
           icon.ease(Math.max(HIT, icon.t), 0.22, fin.icon.x, fin.icon.y, fin.icon.r);
           icon.settle(5);
+
+          mv = { natalie: nat, kuo: kuo, icon: icon, speech: sp };
+          END = Math.max(nat.t, kuo.t, icon.t, sp.t);
+        }
+
+        // phones: natalie along the bottom, kuo on top of it at the left, the icon standing at the right,
+        // the bubble bumps the icon's head (mouth opens) and settles tilted on kuo against the icon
+        function buildPhone() {
+          var cx = Wd / 2;
+          fin = {};
+          fin.natalie = place("natalie", cx, floor - 400, 0, []);
+          var kr = -2,
+            ke = extent("kuo", kr);
+          fin.kuo = place("kuo", -ke[0] + 4, floor - 700, kr, [fin.natalie]);
+          var ir = 4,
+            ie = extent("icon", ir);
+          fin.icon = place("icon", Wd - ie[1] - 4, -400, ir, [fin.natalie, fin.kuo]);
+          // the bubble drops at the left edge and rests on kuo and the icon's head
+          var sr = -30,
+            se = extent("speech", sr);
+          fin.speech = place("speech", -se[0] + 24, -600, sr, [fin.natalie, fin.kuo, fin.icon]);
+
+          var nat = new Mover(cx, -300, 0);
+          nat.drop(0.15, fin.natalie.x, fin.natalie.y, 0);
+          nat.settle(34);
+
+          var kuo = new Mover(fin.kuo.x + 60, -400, 4);
+          kuo.drop(0.75, fin.kuo.x + 30, fin.kuo.y, -5);
+          kuo.hop(fin.kuo.x, fin.kuo.y, fin.kuo.r, 40);
+          kuo.settle(12);
+
+          var icon = new Mover(fin.icon.x, -500, -10);
+          icon.drop(kuo.t - 0.25, fin.icon.x, fin.icon.y, fin.icon.r + 6);
+          icon.hop(fin.icon.x, fin.icon.y, fin.icon.r, 30);
+          icon.settle(10);
+
+          // bubble falls onto the icon's head, then tips back down onto kuo
+          var head = { x: fin.icon.x - 0.25 * DIM.icon.w, y: fin.icon.y - 0.5 * DIM.icon.h - 0.3 * DIM.speech.h };
+          var sp = new Mover(head.x, -400, 0);
+          sp.drop(icon.t + 0.1, head.x, head.y, 8);
+          HIT = sp.t;
+          sp.hop(fin.speech.x, fin.speech.y, fin.speech.r, 50);
+          sp.settle(9);
 
           mv = { natalie: nat, kuo: kuo, icon: icon, speech: sp };
           END = Math.max(nat.t, kuo.t, icon.t, sp.t);
@@ -2181,7 +2252,7 @@
           bodies = {};
           for (var k in fin) {
             var f = fin[k];
-            bodies[k] = { k: k, el: els[k], x: f.x, y: f.y, r: f.r, awake: false, m: f.m };
+            bodies[k] = { k: k, el: els[k], x: f.x, y: f.y, r: f.r, awake: false, m: f.m, ph: phone };
             put(bodies[k]);
           }
           mouth.style.opacity = 1;
@@ -2205,13 +2276,13 @@
               var q = j * m.cw + i;
               if ((m.bits[q >> 3] >> (q & 7)) & 1) {
                 n++;
-                var lx = i * 6 + 3 - m.W / 2,
-                  ly = j * 6 + 3 - m.H / 2;
+                var lx = (i + 0.5) * m.c - m.W / 2,
+                  ly = (j + 0.5) * m.c - m.H / 2;
                 ii += lx * lx + ly * ly;
               }
             }
-          b.inv = 1 / Math.max(1, n * 36);
-          b.iinv = 1 / Math.max(1, ii * 36);
+          b.inv = 1 / Math.max(1, n * m.c * m.c);
+          b.iinv = 1 / Math.max(1, ii * m.c * m.c);
           b.vx = b.vx || 0;
           b.vy = b.vy || 0;
           b.w = b.w || 0;
@@ -2228,8 +2299,8 @@
             dy = y - o.y;
           var lx = dx * c - dy * s + m.W / 2,
             ly = dx * s + dy * c + m.H / 2;
-          var ci = (lx / 6) | 0,
-            cj = (ly / 6) | 0,
+          var ci = (lx / m.c) | 0,
+            cj = (ly / m.c) | 0,
             gx = 0,
             gy = 0;
           for (var j = -2; j <= 2; j++)
@@ -2575,6 +2646,17 @@
           if (!bodies && mv) {
             build();
             if (lastT != null) frame(Math.min(lastT, END));
+          }
+          if (bodies && bodies.natalie.ph !== phone) {
+            build();
+            for (var fk in fin) {
+              var fb = bodies[fk];
+              fb.x = fin[fk].x;
+              fb.y = fin[fk].y;
+              fb.r = fin[fk].r;
+              fb.vx = fb.vy = fb.w = 0;
+              fb.ph = phone;
+            }
           }
           if (bodies) {
             for (var k in bodies) {
