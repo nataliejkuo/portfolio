@@ -806,6 +806,18 @@
       .pg-media.pg-on .pg-play{opacity:0}
       .pg-badge{position:absolute;right:8px;bottom:8px;padding:3px 7px 4px;background:#FAFBFF;color:#2668FF;font-size:max(11px,calc(11 * var(--u)));line-height:1.3;white-space:nowrap}
       .pg-media:focus-visible{outline:2px solid #FAFBFF;outline-offset:3px}
+      /* video posters are blue (like the home project thumbnails) until the color video plays */
+      .pg-media:has(video.pg-v)::after{content:"";position:absolute;inset:0;z-index:1;background:#2668FF;mix-blend-mode:screen;pointer-events:none}
+      .pg-media:has(video.pg-v) > img{filter:grayscale(1) contrast(1.1)}
+      .pg-media video.pg-v{z-index:2}
+      .pg-media .pg-play{z-index:3}
+      /* photos tilt toward the pointer in 3D, with a soft light, like a Spotify album cover */
+      .pg-it:has(.pg-tilt){perspective:900px}
+      .pg-media.pg-tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform 0.5s ease-out,box-shadow 0.5s ease-out}
+      .pg-media.pg-tilting{transition:transform 0.12s ease-out,box-shadow 0.5s ease-out;box-shadow:0 14px 30px rgba(18,48,122,.35)}
+      .pg-media.pg-tilt::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity 0.5s ease-out;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.28),rgba(255,255,255,0) 55%)}
+      .pg-media.pg-tilting::before{opacity:1}
+      .pg-media.pg-tilt:hover img{transform:none}
       .pg-lb{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(18,48,122,.94)}
       .pg-lb[hidden]{display:none}
       .pg-stage{max-width:min(88vw,1200px);max-height:82vh;display:flex;align-items:center;justify-content:center;perspective:1800px}
@@ -1242,7 +1254,9 @@
                     }
                     if (e.target === gal) grun(e.isIntersecting && lb.hidden);
                   }
-                  else play(e.target, e.isIntersecting);
+                  // videos: blue poster at rest; with a mouse they play in color on hover,
+                  // on touch screens they play while on screen
+                  else if (!hover || !e.isIntersecting) play(e.target, e.isIntersecting);
                 }),
               { threshold: [0, 0.25], rootMargin: "0px 0px 100px 0px" },
             );
@@ -1250,7 +1264,7 @@
               if (b.querySelector("video") || b.dataset.gal) io.observe(b);
             });
           } else {
-            btns.forEach((b) => play(b, 1));
+            if (!hover) btns.forEach((b) => play(b, 1));
             grun(1);
           }
           const st = lb.querySelector(".pg-stage"),
@@ -1452,11 +1466,40 @@
             st.innerHTML = "";
             vis.forEach((x) => {
               if (x === gal) grun(1);
-              else play(x, 1);
+              else if (!hover) play(x, 1);
             });
             if (opener) opener.focus();
           };
           btns.forEach((b) => b.addEventListener("click", () => open(b)));
+          // hover: videos play in color; photos tilt toward the pointer (like an album cover)
+          if (hover)
+            btns.forEach((b) => {
+              if (b.querySelector("video.pg-v")) {
+                const on = () => lb.hidden && play(b, 1);
+                const off = () => play(b, 0);
+                b.addEventListener("mouseenter", on);
+                b.addEventListener("mouseleave", off);
+                b.addEventListener("focus", on);
+                b.addEventListener("blur", off);
+              } else if (!reduce) {
+                b.classList.add("pg-tilt");
+                b.addEventListener("pointermove", (e) => {
+                  const r = b.getBoundingClientRect(),
+                    x = (e.clientX - r.left) / r.width - 0.5,
+                    y = (e.clientY - r.top) / r.height - 0.5;
+                  b.style.setProperty("--rx", (-y * 10).toFixed(2) + "deg");
+                  b.style.setProperty("--ry", (x * 10).toFixed(2) + "deg");
+                  b.style.setProperty("--gx", ((x + 0.5) * 100).toFixed(1) + "%");
+                  b.style.setProperty("--gy", ((y + 0.5) * 100).toFixed(1) + "%");
+                  b.classList.add("pg-tilting");
+                });
+                b.addEventListener("pointerleave", () => {
+                  b.classList.remove("pg-tilting");
+                  b.style.setProperty("--rx", "0deg");
+                  b.style.setProperty("--ry", "0deg");
+                });
+              }
+            });
           lb.querySelector(".pg-x").addEventListener("click", close);
           lb.querySelector(".pg-prev").addEventListener("click", (e) => {
             e.stopPropagation();
