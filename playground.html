@@ -806,13 +806,10 @@
       .pg-media.pg-on .pg-play{opacity:0}
       .pg-badge{position:absolute;right:8px;bottom:8px;padding:3px 7px 4px;background:#FAFBFF;color:#2668FF;font-size:max(11px,calc(11 * var(--u)));line-height:1.3;white-space:nowrap}
       .pg-media:focus-visible{outline:2px solid #FAFBFF;outline-offset:3px}
-      /* photos tilt toward the pointer in 3D, with a soft light, like a Spotify album cover */
-      .pg-it:has(.pg-tilt){perspective:900px}
-      .pg-media.pg-tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--ts,1));transition:transform 0.5s ease-out,box-shadow 0.5s ease-out}
-      .pg-media.pg-tilting{--ts:1.05;z-index:2;transition:transform 0.12s ease-out,box-shadow 0.5s ease-out;box-shadow:0 14px 30px rgba(18,48,122,.35)}
-      .pg-media.pg-tilt::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity 0.5s ease-out;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.35),rgba(255,255,255,0) 55%)}
-      .pg-media.pg-tilting::before{opacity:1}
-      .pg-media.pg-tilt:hover img{transform:none}
+      /* photos stay still in the page; the enlarged photo tilts toward the pointer in 3D, like an album cover */
+      .pg-media:not(:has(video)):hover img{transform:none}
+      .pg-stage img.pg-tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform 0.5s ease-out}
+      .pg-stage img.pg-tilting{transition:transform 0.12s ease-out}
       .pg-lb{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(18,48,122,.94)}
       .pg-lb[hidden]{display:none}
       /* enlarged video player (same as the case study pages) */
@@ -1452,6 +1449,7 @@
               i.src = b.dataset.src;
               i.alt = b.dataset.alt;
               st.appendChild(i);
+              if (hover && !reduce) tilt(i);
             }
             btns.forEach((x) => play(x, 0));
             lb.hidden = false;
@@ -1539,6 +1537,23 @@
             sync();
             return wrap;
           }
+          // the enlarged photo tilts toward the pointer (no glare)
+          function tilt(i) {
+            i.classList.add("pg-tilt");
+            i.addEventListener("pointermove", (e) => {
+              const r = i.getBoundingClientRect(),
+                x = (e.clientX - r.left) / r.width - 0.5,
+                y = (e.clientY - r.top) / r.height - 0.5;
+              i.style.setProperty("--rx", (-y * 24).toFixed(2) + "deg");
+              i.style.setProperty("--ry", (x * 24).toFixed(2) + "deg");
+              i.classList.add("pg-tilting");
+            });
+            i.addEventListener("pointerleave", () => {
+              i.classList.remove("pg-tilting");
+              i.style.setProperty("--rx", "0deg");
+              i.style.setProperty("--ry", "0deg");
+            });
+          }
           const close = () => {
             lb.hidden = true;
             st.innerHTML = "";
@@ -1549,28 +1564,6 @@
             if (opener) opener.focus();
           };
           btns.forEach((b) => b.addEventListener("click", () => open(b)));
-          // hover: photos tilt toward the pointer (like an album cover)
-          if (hover && !reduce)
-            btns.forEach((b) => {
-              if (!b.querySelector("video.pg-v")) {
-                b.classList.add("pg-tilt");
-                b.addEventListener("pointermove", (e) => {
-                  const r = b.getBoundingClientRect(),
-                    x = (e.clientX - r.left) / r.width - 0.5,
-                    y = (e.clientY - r.top) / r.height - 0.5;
-                  b.style.setProperty("--rx", (-y * 24).toFixed(2) + "deg");
-                  b.style.setProperty("--ry", (x * 24).toFixed(2) + "deg");
-                  b.style.setProperty("--gx", ((x + 0.5) * 100).toFixed(1) + "%");
-                  b.style.setProperty("--gy", ((y + 0.5) * 100).toFixed(1) + "%");
-                  b.classList.add("pg-tilting");
-                });
-                b.addEventListener("pointerleave", () => {
-                  b.classList.remove("pg-tilting");
-                  b.style.setProperty("--rx", "0deg");
-                  b.style.setProperty("--ry", "0deg");
-                });
-              }
-            });
           lb.querySelector(".pg-x").addEventListener("click", close);
           lb.querySelector(".pg-prev").addEventListener("click", (e) => {
             e.stopPropagation();
