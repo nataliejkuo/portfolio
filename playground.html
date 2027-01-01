@@ -808,9 +808,9 @@
       .pg-media:focus-visible{outline:2px solid #FAFBFF;outline-offset:3px}
       /* photos tilt toward the pointer in 3D, with a soft light, like a Spotify album cover */
       .pg-it:has(.pg-tilt){perspective:900px}
-      .pg-media.pg-tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform 0.5s ease-out,box-shadow 0.5s ease-out}
-      .pg-media.pg-tilting{transition:transform 0.12s ease-out,box-shadow 0.5s ease-out;box-shadow:0 14px 30px rgba(18,48,122,.35)}
-      .pg-media.pg-tilt::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity 0.5s ease-out;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.28),rgba(255,255,255,0) 55%)}
+      .pg-media.pg-tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--ts,1));transition:transform 0.5s ease-out,box-shadow 0.5s ease-out}
+      .pg-media.pg-tilting{--ts:1.05;z-index:2;transition:transform 0.12s ease-out,box-shadow 0.5s ease-out;box-shadow:0 14px 30px rgba(18,48,122,.35)}
+      .pg-media.pg-tilt::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity 0.5s ease-out;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.35),rgba(255,255,255,0) 55%)}
       .pg-media.pg-tilting::before{opacity:1}
       .pg-media.pg-tilt:hover img{transform:none}
       .pg-lb{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(18,48,122,.94)}
@@ -1558,8 +1558,8 @@
                   const r = b.getBoundingClientRect(),
                     x = (e.clientX - r.left) / r.width - 0.5,
                     y = (e.clientY - r.top) / r.height - 0.5;
-                  b.style.setProperty("--rx", (-y * 10).toFixed(2) + "deg");
-                  b.style.setProperty("--ry", (x * 10).toFixed(2) + "deg");
+                  b.style.setProperty("--rx", (-y * 24).toFixed(2) + "deg");
+                  b.style.setProperty("--ry", (x * 24).toFixed(2) + "deg");
                   b.style.setProperty("--gx", ((x + 0.5) * 100).toFixed(1) + "%");
                   b.style.setProperty("--gy", ((y + 0.5) * 100).toFixed(1) + "%");
                   b.classList.add("pg-tilting");
